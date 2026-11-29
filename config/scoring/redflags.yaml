@@ -1,0 +1,22 @@
+# SK-08 Checklist cờ đỏ. Kết quả mỗi mục: FOUND / NOT_FOUND / NOT_CHECKED
+items:
+  - id: RF01
+    name: Chủ sở hữu hưởng lợi cuối cùng không rõ ràng
+  - id: RF02
+    name: Kiện tụng, thi hành án, phá sản
+  - id: RF03
+    name: Danh sách trừng phạt (OFAC / EU / UN / UK)
+  - id: RF04
+    name: Nợ thuế, bị cưỡng chế thuế
+  - id: RF05
+    name: Vi phạm môi trường, an toàn lao động
+  - id: RF06
+    name: Dự án chậm tiến độ / bị thu hồi
+  - id: RF07
+    name: Số liệu công bố không nhất quán giữa các nguồn
+  - id: RF08
+    name: Thay đổi lãnh đạo, cổ đông, trụ sở bất thường
+  - id: RF09
+    name: Truyền thông tiêu cực đáng kể (24 tháng)
+  - id: RF10
+    name: Phụ thuộc lớn vào bên liên quan / giao dịch nội bộ

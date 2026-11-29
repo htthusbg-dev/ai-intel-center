@@ -28,6 +28,7 @@ class Claim:
     language: str = ""            # vi / zh-Hans / zh-Hant / en
     accessed_at: str = ""         # ISO 8601, ví dụ 2026-11-29T10:30:00+07:00
     evidence_path: str = ""       # đường dẫn ảnh chụp/PDF trong evidence/
+    collected_via: str = ""       # websearch / web-fetch / capture / document / manual
     status: str = "UNVERIFIED"    # VERIFIED / UNVERIFIED / ANALYSIS
     confidence: str = "low"       # high / medium / low
     based_on: str = ""            # claim_id căn cứ (bắt buộc với ANALYSIS), cách nhau bởi ;
@@ -65,6 +66,8 @@ def validate_row(c: Claim) -> list[str]:
         errs.append(f"accessed_at không đúng ISO 8601: {c.accessed_at!r}")
     if c.value and not c.period:
         errs.append("số liệu phải ghi kỳ dữ liệu (period)")
+    if c.status == "VERIFIED" and c.collected_via == "websearch":
+        errs.append("VERIFIED không được dựa trên tóm tắt của công cụ tìm kiếm; phải đọc trang/tài liệu gốc")
     if c.status == "VERIFIED" and c.source_tier != "A" and not c.corroborated_by:
         errs.append("VERIFIED cần nguồn hạng A, hoặc corroborated_by với nguồn B độc lập")
     return errs

@@ -52,7 +52,7 @@ def run_qa(pdir: str | Path) -> dict:
         for cid in ids:
             if cid not in claims:
                 issues.append({"type": "dangling", "where": f"dòng {i}", "msg": f"{cid} không có trong sổ"})
-        is_analysis_line = line.lstrip("-*> ").startswith("💡")
+        is_analysis_line = line.lstrip("-*> ").startswith("💡") or (line.startswith("|") and "💡" in line)
         if is_analysis_line and not ids:
             issues.append({"type": "analysis-no-basis", "where": f"dòng {i}",
                            "msg": "Nhận định 💡 không dẫn claim căn cứ"})

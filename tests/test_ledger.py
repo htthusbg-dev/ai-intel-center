@@ -51,3 +51,7 @@ def test_ledger_roundtrip_and_dangling_reference(tmp_path):
     rep = validate_ledger(p)
     assert "C-1" not in rep
     assert any("C-404" in e for e in rep["C-9"])
+
+
+def test_websearch_summary_cannot_be_verified():
+    assert any("tìm kiếm" in e for e in validate_row(fact(collected_via="websearch")))

@@ -165,7 +165,7 @@ def to_xlsx(pdir: Path, claims, qa: dict, out: Path, draft: bool, title: str):
         c.font = Font(bold=True)
 
     head = ["claim_id", "Trạng thái", "Thực thể", "Nội dung", "Giá trị", "Đơn vị", "Kỳ",
-            "Hạng", "Tiêu đề nguồn", "URL", "Ngôn ngữ", "Truy cập", "Bằng chứng",
+            "Hạng", "Tiêu đề nguồn", "URL", "Ngôn ngữ", "Truy cập", "Bằng chứng", "Thu thập qua",
             "Căn cứ", "Đối chứng", "Độ tin cậy", "Ghi chú"]
     ws2 = wb.create_sheet("Sổ bằng chứng")
     ws2.append(head)
@@ -173,12 +173,12 @@ def to_xlsx(pdir: Path, claims, qa: dict, out: Path, draft: bool, title: str):
     for c in claims.values():
         ws2.append([c.claim_id, f"{ICON[c.status]} {STATUS_VI[c.status]}", c.entity, c.statement,
                     c.value, c.unit, c.period, c.source_tier, c.source_title, c.source_url,
-                    c.language, c.accessed_at, c.evidence_path, c.based_on, c.corroborated_by,
+                    c.language, c.accessed_at, c.evidence_path, c.collected_via, c.based_on, c.corroborated_by,
                     c.confidence, c.notes])
         for cell in ws2[ws2.max_row]:
             cell.fill = PatternFill("solid", fgColor=fills[c.status])
             cell.alignment = Alignment(wrap_text=True, vertical="top")
-    widths = [9, 18, 18, 50, 12, 12, 12, 6, 30, 40, 8, 20, 25, 12, 12, 10, 40]
+    widths = [9, 18, 18, 50, 12, 12, 12, 6, 30, 40, 8, 20, 25, 12, 12, 12, 10, 40]
     for i, w in enumerate(widths, 1):
         ws2.column_dimensions[get_column_letter(i)].width = w
     for cell in ws2[1]:
@@ -224,7 +224,9 @@ def to_pptx(blocks, claims, qa: dict, out: Path, draft: bool, title: str):
     def slide(head: str, bullets: list[str]):
         s = prs.slides.add_slide(prs.slide_layouts[5])
         s.shapes.title.text = head
-        s.shapes.title.text_frame.paragraphs[0].font.size = PPt(28)
+        t = s.shapes.title
+        t.left, t.top, t.width, t.height = Inches(0.6), Inches(0.4), Inches(12.1), Inches(1.0)
+        t.text_frame.paragraphs[0].font.size = PPt(28)
         box = s.shapes.add_textbox(Inches(0.6), Inches(1.5), Inches(12.1), Inches(5.6)).text_frame
         box.word_wrap = True
         for i, b in enumerate(bullets[:8]):
@@ -239,6 +241,8 @@ def to_pptx(blocks, claims, qa: dict, out: Path, draft: bool, title: str):
 
     s = prs.slides.add_slide(prs.slide_layouts[0])
     s.shapes.title.text = title
+    for ph, top, h in ((s.shapes.title, 2.0, 1.6), (s.placeholders[1], 3.8, 1.6)):
+        ph.left, ph.top, ph.width, ph.height = Inches(0.8), Inches(top), Inches(11.7), Inches(h)
     st = qa["stats"]
     s.placeholders[1].text = (f"AI Business & Investment Intelligence Center\n"
                               f"{st['claims_total']} claim · ✅ {st['verified']} · ⚠️ {st['unverified']} · 💡 {st['analysis']}"

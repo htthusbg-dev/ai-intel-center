@@ -37,3 +37,21 @@ Mục đích: chụp ảnh/tải PDF gốc làm bằng chứng. Chỉ đọc (GE
 | 12 | baodautu.vn | Tin liên doanh 800 triệu USD | B |
 
 Website chính thức của Geleximco, Chery, Omoda & Jaecoo Việt Nam: **chưa xác minh được tên miền** → sẽ xác minh rồi xin ý kiến riêng.
+
+## Giai đoạn 1 — MVP luồng nghiên cứu đầu-cuối (29/11/2026)
+
+| Mã | Trạng thái | Kết quả | Kiểm chứng |
+|---|---|---|---|
+| P1-01 Intake + Master | ✅ | `src/aiic/intake.py`, skill `/research`, agent AG-00/AG-01 | Nhận diện đúng 10/10 ca mẫu (`tests/test_pipeline.py`) |
+| P1-02 Sổ bằng chứng + bằng chứng | ✅ | `ledger.py` (thêm `collected_via`), `evidence.py` | 100% claim có URL + thời điểm; ảnh chụp trang: **chưa làm được** (mạng chưa mở) |
+| P1-03 Company Researcher + nguồn VN | ✅ | AG-02, `config/sources/` | Ca thử: định danh 5 đối tượng, 0 số liệu thiếu nguồn |
+| P1-04 Fact-check + QA | ✅ | `qa.py`, AG-10, AG-11 | Bắt 5/5 lỗi cài sẵn; trong ca thử bắt 2 lỗi thật |
+| P1-05 Xuất báo cáo | ✅ (vượt phạm vi: cả PDF, PPTX) | `export.py` | Mở được DOCX/XLSX/PDF/PPTX; chặn xuất khi QA chưa đạt |
+| P1-06 Ca thử Chery × Geleximco | ⏳ Chờ nghiệm thu | `projects/20261129-chery-geleximco/output/` | 29 claim (24 dữ kiện ⚠️ + 5 nhận định 💡), 0 ✅ do chưa có nguồn A |
+
+Bổ sung ngoài kế hoạch: khung cho P2–P4 (`multilingual.py`, `finance.py`, `kb.py`, 12 skill, 13 agent, checklist cờ đỏ, khung chấm điểm).
+
+Hạn chế đã biết:
+- Công cụ đọc trang (web-fetch) cũng bị chặn ở cấp mạng → mọi thông tin chỉ từ tóm tắt tìm kiếm; quy tắc mới: tóm tắt tìm kiếm không bao giờ được gắn VERIFIED.
+- Tesseract OCR chưa cài (cần quyền cài gói hệ thống).
+- Repo GitHub chưa có → dữ liệu chỉ nằm trên máy chủ tạm.

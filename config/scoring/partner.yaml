@@ -1,0 +1,9 @@
+# SK-09 Khung chấm điểm đối tác (điểm 1–5). Chủ dự án có thể chỉnh trọng số.
+criteria:
+  - {id: P1, name: Năng lực tài chính, weight: 0.20}
+  - {id: P2, name: Kinh nghiệm & năng lực triển khai, weight: 0.20}
+  - {id: P3, name: Uy tín pháp lý & tuân thủ, weight: 0.15}
+  - {id: P4, name: Phù hợp chiến lược, weight: 0.15}
+  - {id: P5, name: Công nghệ / sản phẩm, weight: 0.10}
+  - {id: P6, name: Minh bạch thông tin, weight: 0.10}
+  - {id: P7, name: Rủi ro địa chính trị / chính sách, weight: 0.10}

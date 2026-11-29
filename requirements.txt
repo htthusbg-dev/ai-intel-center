@@ -12,3 +12,4 @@ jieba
 opencc-python-reimplemented
 pytesseract
 pytest
+-e .
