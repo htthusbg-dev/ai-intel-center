@@ -1,0 +1,39 @@
+# Tiến độ & nghiệm thu
+
+Quyết định của chủ dự án (29/11/2026):
+- Đồng ý dùng repo GitHub riêng tư để lưu trữ.
+- **Mỗi lần mở mạng tới tên miền mới phải xin ý kiến.**
+- Không dùng Google Drive làm mặc định.
+- Báo cáo tiếng Việt, kèm tên gốc Trung/Anh.
+- Ca thử đầu tiên (P1-06): Chery × Geleximco — Nhà máy ô tô GEL-O&J (Omoda & Jaecoo Việt Nam), KCN Hưng Phú, Hưng Yên (khánh thành 29/11/2026 theo báo chí).
+
+## Giai đoạn 0 — Nền tảng
+
+| Mã | Trạng thái | Kết quả | Tiêu chí nghiệm thu |
+|---|---|---|---|
+| P0-01 Repo GitHub riêng tư | ⛔ Chờ | GitHub chưa liên kết tài khoản Claude (HTTP 403). Repo đã `git init` cục bộ. | Push thành công, mở phiên mới còn dữ liệu |
+| P0-02 Hiến chương + quyền hạn | ✅ Xong (chờ nghiệm thu) | `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/guard.py` | Lệnh gửi dữ liệu ra ngoài / đổi quyền bị chặn — kiểm thử `tests/test_guard.py` đạt |
+| P0-03 Môi trường | ✅ Xong một phần | `.venv`, `requirements.txt`, `scripts/setup.sh`, `scripts/check_env.py` → ĐẠT. Thiếu `tesseract` (cần apt, chờ duyệt; chỉ cần ở P3-03) | `check_env.py` báo ĐẠT |
+| P0-04 Danh sách tên miền | ⏳ Chờ ý kiến | Xem bên dưới | Sau khi duyệt, ≥90% truy cập được |
+| P0-05 Khung dự án + thư viện | ✅ Xong (chờ nghiệm thu) | Cấu trúc thư mục, `src/aiic/ledger.py` (sổ bằng chứng có kiểm tra quy tắc), danh mục nguồn `config/sources/` | Đúng cấu trúc; `pytest` 10/10 đạt |
+
+## P0-04 — Đề xuất tên miền cần mở cho ca thử (chờ chủ dự án duyệt)
+
+Mục đích: chụp ảnh/tải PDF gốc làm bằng chứng. Chỉ đọc (GET), không gửi dữ liệu.
+
+| # | Tên miền | Lý do | Hạng |
+|---|---|---|---|
+| 1 | dangkykinhdoanh.gov.vn | Pháp nhân Geleximco, liên doanh GEL-O&J | A |
+| 2 | tracuunnt.gdt.gov.vn | Mã số thuế, trạng thái | A |
+| 3 | hungyen.gov.vn | Chủ trương đầu tư, KCN Hưng Phú | A |
+| 4 | chinhphu.vn | Văn bản, tin chính thức lễ khánh thành | A |
+| 5 | www.hkexnews.hk | Công bố/BCTC của Chery (nếu niêm yết HK — cần kiểm tra) | A |
+| 6 | www.cninfo.com.cn | Công bố liên quan Chery tại A-share (nếu có) | A |
+| 7 | www.gsxt.gov.cn | Đăng ký DN Chery (có thể bị captcha/chặn) | A |
+| 8 | sanctionssearch.ofac.treas.gov | Sàng lọc trừng phạt | A |
+| 9 | theinvestor.vn | Lưu bằng chứng tin vốn đầu tư | B |
+| 10 | nhandan.vn | Lưu bằng chứng tin khởi công | B |
+| 11 | www.vietnam.vn | Lưu bằng chứng tin khánh thành | B |
+| 12 | baodautu.vn | Tin liên doanh 800 triệu USD | B |
+
+Website chính thức của Geleximco, Chery, Omoda & Jaecoo Việt Nam: **chưa xác minh được tên miền** → sẽ xác minh rồi xin ý kiến riêng.

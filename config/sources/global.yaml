@@ -1,0 +1,36 @@
+# Nguồn quốc tế
+sources:
+  - name: SEC EDGAR
+    host: www.sec.gov
+    tier: A
+    note: Yêu cầu User-Agent; dùng tên client chung, không ghi email cá nhân.
+    verified_domain: true
+  - name: GLEIF (mã LEI)
+    host: api.gleif.org
+    tier: A
+    verified_domain: false
+  - name: OFAC Sanctions List Search
+    host: sanctionssearch.ofac.treas.gov
+    tier: A
+    verified_domain: false
+  - name: World Bank Data
+    host: data.worldbank.org
+    tier: A
+    verified_domain: false
+  - name: UN Comtrade
+    host: comtradeplus.un.org
+    tier: A
+    verified_domain: false
+  - name: UNCTAD
+    host: unctad.org
+    tier: B
+    verified_domain: false
+  - name: OpenCorporates
+    host: opencorporates.com
+    tier: C
+    note: Tổng hợp từ sổ đăng ký các nước; đối chiếu với nguồn gốc.
+    verified_domain: false
+  - name: Reuters
+    host: www.reuters.com
+    tier: B
+    verified_domain: false

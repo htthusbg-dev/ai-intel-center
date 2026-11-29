@@ -1,0 +1,77 @@
+# Danh mục nguồn Việt Nam. tier: A/B/C theo Hiến chương mục 2.3
+# verified_domain: false = tên miền chưa kiểm tra trực tiếp, cần xác minh khi mở mạng.
+sources:
+  - name: Cổng thông tin quốc gia về đăng ký doanh nghiệp
+    host: dangkykinhdoanh.gov.vn
+    tier: A
+    use: [pháp nhân, mã số doanh nghiệp, người đại diện, ngành nghề]
+    note: Thông tin cơ bản miễn phí; xem chi tiết có thể thu phí → không tự thanh toán.
+    verified_domain: true
+  - name: Tra cứu người nộp thuế (Tổng cục/Cục Thuế)
+    host: tracuunnt.gdt.gov.vn
+    tier: A
+    use: [mã số thuế, trạng thái hoạt động]
+    verified_domain: false
+  - name: Sở GDCK TP.HCM (HOSE)
+    host: www.hsx.vn
+    tier: A
+    use: [công bố thông tin DN niêm yết, BCTC]
+    verified_domain: false
+  - name: Sở GDCK Hà Nội (HNX)
+    host: www.hnx.vn
+    tier: A
+    use: [công bố thông tin, trái phiếu doanh nghiệp]
+    verified_domain: false
+  - name: Ủy ban Chứng khoán Nhà nước
+    host: www.ssc.gov.vn
+    tier: A
+    use: [xử phạt, công bố thông tin]
+    verified_domain: false
+  - name: Cổng thông tin Chính phủ / Văn bản pháp luật
+    host: chinhphu.vn
+    tier: A
+    use: [chính sách, quyết định chủ trương đầu tư]
+    verified_domain: false
+  - name: Cổng thông tin tỉnh Hưng Yên
+    host: hungyen.gov.vn
+    tier: A
+    use: [dự án đầu tư, KCN trên địa bàn]
+    verified_domain: false
+  - name: Cục Đầu tư nước ngoài (FDI)
+    host: fia.mpi.gov.vn
+    tier: A
+    use: [số liệu FDI]
+    note: Sau sắp xếp bộ ngành 2025 tên miền có thể đã đổi → cần xác minh.
+    verified_domain: false
+  - name: Cơ quan thống kê quốc gia
+    host: www.gso.gov.vn
+    tier: A
+    use: [số liệu vĩ mô, công nghiệp]
+    note: Có thể đã đổi tên miền sau sắp xếp 2025 → cần xác minh.
+    verified_domain: false
+  - name: The Investor (Báo Đầu tư bản tiếng Anh)
+    host: theinvestor.vn
+    tier: B
+    verified_domain: true
+  - name: VnExpress / VnExpress International
+    host: vnexpress.net
+    tier: B
+    verified_domain: true
+  - name: Nhân Dân
+    host: nhandan.vn
+    tier: B
+    verified_domain: true
+  - name: VnEconomy
+    host: vneconomy.vn
+    tier: B
+    verified_domain: true
+  - name: CafeF
+    host: cafef.vn
+    tier: B
+    use: [dữ liệu thị trường, BCTC tóm tắt — đối chiếu lại với nguồn A]
+    verified_domain: true
+  - name: Masothue (trang tổng hợp)
+    host: masothue.com
+    tier: C
+    note: Chỉ dùng để gợi ý; phải đối chiếu với dangkykinhdoanh.gov.vn.
+    verified_domain: true

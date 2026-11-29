@@ -1,0 +1,48 @@
+# Danh mục nguồn Trung Quốc đại lục / Hồng Kông / Đài Loan
+sources:
+  - name: 国家企业信用信息公示系统 (GSXT)
+    host: www.gsxt.gov.cn
+    tier: A
+    use: [đăng ký doanh nghiệp, cổ đông, xử phạt hành chính]
+    note: Có captcha, có thể chặn truy cập từ nước ngoài. KHÔNG vượt captcha.
+    verified_domain: true
+  - name: 巨潮资讯网 (CNINFO) — công bố thông tin DN niêm yết A-share
+    host: www.cninfo.com.cn
+    tier: A
+    verified_domain: true
+  - name: 上海证券交易所
+    host: www.sse.com.cn
+    tier: A
+    verified_domain: false
+  - name: 深圳证券交易所
+    host: www.szse.cn
+    tier: A
+    verified_domain: false
+  - name: 披露易 HKEXnews — công bố DN niêm yết Hồng Kông
+    host: www.hkexnews.hk
+    tier: A
+    verified_domain: true
+  - name: 信用中国
+    host: www.creditchina.gov.cn
+    tier: A
+    use: [danh sách thất tín, xử phạt]
+    verified_domain: false
+  - name: 中国执行信息公开网
+    host: zxgk.court.gov.cn
+    tier: A
+    use: [bị cưỡng chế thi hành án]
+    verified_domain: false
+  - name: 商务部 MOFCOM
+    host: www.mofcom.gov.cn
+    tier: A
+    use: [đầu tư ra nước ngoài, chính sách thương mại]
+    verified_domain: false
+  - name: 公開資訊觀測站 MOPS (Đài Loan)
+    host: mops.twse.com.tw
+    tier: A
+    verified_domain: false
+  - name: 企查查 / 天眼查
+    host: www.qcc.com
+    tier: C
+    note: Dịch vụ thương mại, phần lớn dữ liệu cần trả phí → không tự mua; chỉ đề xuất.
+    verified_domain: false

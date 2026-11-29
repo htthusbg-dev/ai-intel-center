@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/settings.local.json
+.env
+*.key
+# Ảnh chụp/PDF bằng chứng lớn có thể cân nhắc Git LFS sau

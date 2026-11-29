@@ -1,0 +1,14 @@
+python-docx
+openpyxl
+python-pptx
+reportlab
+pdfplumber
+pandas
+requests
+beautifulsoup4
+lxml
+pyyaml
+jieba
+opencc-python-reimplemented
+pytesseract
+pytest
