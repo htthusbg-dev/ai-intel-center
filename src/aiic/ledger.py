@@ -103,6 +103,42 @@ def validate_ledger(path: str | Path) -> dict[str, list[str]]:
     return report
 
 
+def now_iso() -> str:
+    from datetime import timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="seconds")
+
+
+def add_claim(path: str | Path, **kw) -> Claim:
+    """Thêm claim với ID tự tăng; từ chối nếu vi phạm quy tắc."""
+    path = Path(path)
+    claims = read_ledger(path) if path.exists() else []
+    n = max([int(c.claim_id.split("-")[1]) for c in claims if c.claim_id.startswith("C-")] or [0]) + 1
+    kw.setdefault("claim_id", f"C-{n:04d}")
+    if kw.get("status", "UNVERIFIED") != "ANALYSIS":
+        kw.setdefault("accessed_at", now_iso())
+    c = Claim(**kw)
+    errs = validate_row(c)
+    if errs:
+        raise ValueError(f"Claim không hợp lệ: {'; '.join(errs)}")
+    claims.append(c)
+    write_ledger(path, claims)
+    return c
+
+
+def update_claim(path: str | Path, claim_id: str, **changes) -> Claim:
+    claims = read_ledger(path)
+    for c in claims:
+        if c.claim_id == claim_id:
+            for k, v in changes.items():
+                setattr(c, k, v)
+            errs = validate_row(c)
+            if errs:
+                raise ValueError(f"{claim_id}: {'; '.join(errs)}")
+            write_ledger(path, claims)
+            return c
+    raise KeyError(claim_id)
+
+
 if __name__ == "__main__":
     import sys
     rep = validate_ledger(sys.argv[1])
