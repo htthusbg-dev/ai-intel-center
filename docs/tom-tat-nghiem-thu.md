@@ -7,7 +7,7 @@ Mỗi ca: kết quả chính, góp ý tự rà soát, đề xuất nghiệm thu.
 
 | Ca | Mã việc | Đề xuất |
 |---|---|---|
-| 1. Bái Xin / Baixin / Bison | 20261130-baixin | Cần bổ sung đầu vào |
+| 1. Bái Xin = 佰信集团 / Bayshine | 20261130-baixin | Đạt có điều kiện |
 | 2. Chery — thẩm định nhà đầu tư | 20261130-chery-dd | **ĐẠT** |
 | 3. KBC — doanh nghiệp | 20261130-kbc | Đạt có điều kiện |
 | 4. Ngành bán dẫn | 20261130-ban-dan | **ĐẠT** |
@@ -15,9 +15,11 @@ Mỗi ca: kết quả chính, góp ý tự rà soát, đề xuất nghiệm thu.
 | 6. KCN Quảng Trị "của KBC" | 20261130-kcn-quang-tri | Đạt có điều kiện |
 | 7. FDI Quảng Trị | 20261130-fdi-quang-tri | Chưa đạt — cần nguồn A |
 
-# Ca 1 — Bái Xin (Baixin 百信 / Bison)
-- Đã tra bằng tiếng Việt, tiếng Trung, tiếng Anh: không ra doanh nghiệp nào có dự án tại Việt Nam.
-- **Cần:** website, tên đầy đủ (tiếng Anh/tiếng Trung), địa phương đầu tư, hoặc ảnh danh thiếp.
+# Ca 1 — Bái Xin = 佰信集团 / Bayshine Vietnam (28 thông tin: 6 ✅ · 16 ⚠️ · 6 💡)
+- 💡 DN dịch vụ hỗ trợ DN Trung Quốc ra nước ngoài, không phải nhà đầu tư có nhà máy [C-0023].
+- 佰信（越南）有限公司 (Bayshine Vietnam) khai trương 26/6/2025 tại TP.HCM; đối tác Tân Đô, UNILAND (Long An) [C-0001; C-0010; C-0016].
+- Ứng viên MST 0319230664, chỉ từ tóm tắt tìm kiếm [C-0015]. Không có trên UN/EU/UK/OFAC [C-0026].
+- **Góp ý:** nguồn DN đều hạng C; cần xác nhận đúng đối tượng và tra Cổng ĐKDN. **Đề xuất: Đạt có điều kiện.**
 
 # Ca 2 — Chery: thẩm định nhà đầu tư (65 thông tin: 46 ✅ · 11 ⚠️ · 8 💡)
 - Nửa đầu 2026: doanh thu 143.280 triệu NDT, lợi nhuận kỳ 9.016 triệu NDT, giảm khoảng 9% [C-0040; C-0044; C-0058].

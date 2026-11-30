@@ -1,0 +1,29 @@
+{
+ "name": "Bayshine",
+ "hits": 2,
+ "min_score": 90,
+ "quote": "Lookup Results: 2 Found",
+ "rows": [
+  {
+   "name": "BASHKIN, Aleksandr Davidovich",
+   "address": "",
+   "type": "Individual",
+   "programs": "RUSSIA-EO14024",
+   "list": "SDN",
+   "score": "90"
+  },
+  {
+   "name": "BASHKIN, Alexander Davidovich",
+   "address": "",
+   "type": "Individual",
+   "programs": "RUSSIA-EO14024",
+   "list": "SDN",
+   "score": "90"
+  }
+ ],
+ "png": "/home/user/ai-intel-center/projects/20261130-baixin/evidence/ofac/OFAC-Bayshine.png",
+ "txt": "/home/user/ai-intel-center/projects/20261130-baixin/evidence/ofac/OFAC-Bayshine.txt",
+ "accessed_at": "2026-11-30T19:35:16+07:00",
+ "sha256": "47e6fe504fb4b66bdba953177bd24f566c9a9eb79d1eabc662cd7917936c7980",
+ "url": "https://sanctionssearch.ofac.treas.gov/"
+}

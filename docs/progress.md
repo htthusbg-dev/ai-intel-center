@@ -118,7 +118,7 @@ Chủ dự án giao 7 ca qua chat (ghi vào trang giao việc). Kết quả:
 
 | Ca | Lĩnh vực | Mã việc | Trạng thái | Thông tin (✅/⚠️/💡) | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | DN Trung Quốc — "Bái Xin" (Baixin 百信) | 20261130-baixin | Cần bổ sung | — | Không xác định được pháp nhân; chờ chủ dự án cho tên đầy đủ/website |
+| 1 | DN Trung Quốc — "Bái Xin" = 佰信集团 / Bayshine Vietnam | 20261130-baixin | Chờ nghiệm thu | 28 (6/16/6) | DN dịch vụ đưa DN TQ ra nước ngoài; khai trương VN 26/6/2025; MST ứng viên 0319230664 (chưa xác minh); nguồn DN chỉ hạng C |
 | 2 | Thẩm định nhà đầu tư — Chery | 20261130-chery-dd | Chờ nghiệm thu | 65 (46/11/8) | Tái sử dụng 39 claim từ kho tri thức; BC giữa niên độ 2026 HKEX |
 | 3 | Doanh nghiệp — KBC | 20261130-kbc | Chờ nghiệm thu | 35 (11/17/7) | Chung hồ sơ với Ca 5 |
 | 4 | Ngành — bán dẫn | 20261130-ban-dan | Chờ nghiệm thu | 18 (7/6/5) | SIA + QĐ 1018/QĐ-TTg |
