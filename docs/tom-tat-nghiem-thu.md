@@ -3,17 +3,17 @@ title: "Tóm tắt nghiệm thu — 7 ca Giai đoạn 5"
 subtitle: "AI Business & Investment Intelligence Center · 30/11/2026"
 ---
 
-Mỗi ca: kết quả chính, góp ý tự rà soát, đề xuất nghiệm thu. Mã [C-xxxx] tra trong sổ bằng chứng (`projects/<mã việc>/ledger.csv`). Nghiệm thu nhanh bằng nút **Nghiệm thu / Yêu cầu sửa** trên trang giao việc.
+Mỗi ca: kết quả chính, góp ý tự rà soát, đề xuất và kết quả nghiệm thu. **Cả 7 ca đã được chủ dự án nghiệm thu (30/11/2026).** Mã [C-xxxx] tra trong sổ bằng chứng (`projects/<mã việc>/ledger.csv`). Nghiệm thu nhanh bằng nút **Nghiệm thu / Yêu cầu sửa** trên trang giao việc.
 
-| Ca | Mã việc | Đề xuất |
-|---|---|---|
-| 1. Bái Xin = 佰信集团 / Bayshine | 20261130-baixin | Đạt có điều kiện |
-| 2. Chery — thẩm định nhà đầu tư | 20261130-chery-dd | **ĐẠT** |
-| 3. KBC — doanh nghiệp | 20261130-kbc | Đạt có điều kiện |
-| 4. Ngành bán dẫn | 20261130-ban-dan | **ĐẠT** |
-| 5. KBC — tài chính | 20261130-kbc | Đạt có điều kiện |
-| 6. KCN Quảng Trị "của KBC" | 20261130-kcn-quang-tri | Đạt có điều kiện |
-| 7. FDI Quảng Trị | 20261130-fdi-quang-tri | Chưa đạt — cần nguồn A |
+| Ca | Mã việc | Đề xuất | Nghiệm thu |
+|---|---|---|---|
+| 1. Bái Xin = 佰信集团 / Bayshine | 20261130-baixin | Đạt có điều kiện | Hoàn thành |
+| 2. Chery — thẩm định nhà đầu tư | 20261130-chery-dd | **ĐẠT** | Hoàn thành |
+| 3. KBC — doanh nghiệp | 20261130-kbc | Đạt có điều kiện | Hoàn thành |
+| 4. Ngành bán dẫn | 20261130-ban-dan | **ĐẠT** | Hoàn thành |
+| 5. KBC — tài chính | 20261130-kbc | Đạt có điều kiện | Hoàn thành |
+| 6. KCN Quảng Trị "của KBC" | 20261130-kcn-quang-tri | Đạt có điều kiện | Hoàn thành |
+| 7. FDI Quảng Trị (làm lại, bản 2.1) | 20261130-fdi-quang-tri | Đạt có điều kiện | Hoàn thành |
 
 # Ca 1 — Bái Xin = 佰信集团 / Bayshine Vietnam (28 thông tin: 6 ✅ · 16 ⚠️ · 6 💡)
 - 💡 DN dịch vụ hỗ trợ DN Trung Quốc ra nước ngoài, không phải nhà đầu tư có nhà máy [C-0023].
@@ -45,7 +45,8 @@ Mỗi ca: kết quả chính, góp ý tự rà soát, đề xuất nghiệm thu.
 - Đến 12/2025: 4 nhà đầu tư, 51 triệu USD [C-0005]. KBC mới lập KBQ (11/2026), chưa có dự án cụ thể [C-0001; C-0009].
 - **Góp ý:** hồ sơ KCN phủ 67% trường bắt buộc. **Đề xuất: Đạt có điều kiện** — anh/chị xác nhận ý định ban đầu.
 
-# Ca 7 — FDI Quảng Trị (12 thông tin: 0 ✅ · 8 ⚠️ · 4 💡)
-- Sở Tài chính: 15 dự án FDI mới khoảng 298,9 triệu USD (2021 – 3/2026) [C-0001]; KKT, KCN có 18 dự án FDI khoảng 66.000 tỷ đồng [C-0005].
-- Lũy kế 4,3–4,48 tỷ USD, chưa thống nhất [C-0006]; 38 dự án chậm tiến độ [C-0003].
-- **Góp ý:** chưa có nguồn hạng A truy cập được. **Đề xuất: Chưa đạt** — tôi làm lại với số liệu chính thức trên cổng quangtri.gov.vn.
+# Ca 7 — FDI Quảng Trị, bản 2.1 (20 thông tin: 6 ✅ · 9 ⚠️ · 5 💡)
+- Toàn tỉnh: 66 dự án FDI còn hiệu lực, 4,484 tỷ USD (hết quý I/2026, báo cáo giám sát HĐND tỉnh) [C-0001]; 50 dự án đang hoạt động, 16 đang xây dựng [C-0002].
+- KKT, KCN: 19 dự án FDI, khoảng 72.446 tỷ đồng (08/2026) [C-0006]. Ngoài KKT, KCN: 15 dự án mới, gần 299 triệu USD (2021 – quý I/2026) [C-0003].
+- Rủi ro thực thi: 151 dự án chậm tiến độ (đã xác minh nhiều nguồn); Nghị quyết 40/NQ-HĐND ngày 17/7/2026 [C-0010; C-0012; C-0013].
+- **Góp ý:** số lũy kế 4,484 tỷ USD mới có một báo (Báo Đầu tư) nên vẫn ⚠️; cổng HĐND tỉnh không phản hồi. **Đề xuất: Đạt có điều kiện** — gửi PDF báo cáo giám sát HĐND để nâng lên ✅.
