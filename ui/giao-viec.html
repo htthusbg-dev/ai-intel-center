@@ -56,6 +56,16 @@ button.primary { font: 600 15px var(--font-body); background: var(--brand); colo
 button.primary:disabled { opacity: .55; cursor: not-allowed; }
 #formMsg { font-size: 14px; }
 #formMsg.ok { color: var(--ok); } #formMsg.err { color: var(--danger); }
+.review { border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 8px 10px; font-size: 14px; display: grid; gap: 4px; }
+.review b { font-weight: 600; color: var(--brand); }
+.verdict { font-size: 12px; font-weight: 600; }
+.accept-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.accept-row button { font: 600 14px var(--font-body); border-radius: 8px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.accept-row button.ok { background: var(--ok); color: var(--surface); border-color: var(--ok); }
+.accept-row button:disabled { opacity: .55; cursor: not-allowed; }
+.fb { display: grid; gap: 6px; }
+.fb textarea { min-height: 64px; }
+.owner-fb { font-size: 14px; color: var(--muted); }
 
 .list { display: grid; gap: 10px; }
 .task { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 6px; min-width: 0; }
@@ -218,8 +228,42 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
       card.append(meta);
       if (t.notes) card.append(el("div", "meta", "Ghi chú: " + t.notes));
       if (t.result_note) card.append(el("div", "note", t.result_note));
+      if (t.review) {
+        const rv = el("div", "review");
+        const h = el("b", null, "Góp ý tự rà soát" + (t.verdict ? " · Đề xuất: " + t.verdict : ""));
+        rv.append(h, el("div", null, t.review));
+        card.append(rv);
+      }
+      if (t.owner_feedback) card.append(el("div", "owner-fb", "Ý kiến của anh/chị: " + t.owner_feedback));
+      if (t.status === "Chờ nghiệm thu") card.append(acceptControls(t));
       box.append(card);
     }
+  }
+
+  function acceptControls(t) {
+    const wrap = el("div", "fb");
+    const row = el("div", "accept-row");
+    const okBtn = el("button", "ok", "Nghiệm thu"); okBtn.type = "button";
+    const fixBtn = el("button", null, "Yêu cầu sửa"); fixBtn.type = "button";
+    const msg = el("span", "hint"); msg.setAttribute("role", "status");
+    row.append(okBtn, fixBtn, msg);
+    const area = el("textarea"); area.id = "fb-" + t.id; area.placeholder = "Góp ý: cần sửa hoặc bổ sung gì?"; area.hidden = true;
+    const send = el("button", null, "Gửi góp ý"); send.type = "button"; send.hidden = true;
+    wrap.append(row, area, send);
+    const write = async (data, btns) => {
+      if (!db) { msg.textContent = "Chưa kết nối được nơi lưu."; return; }
+      btns.forEach(b => b.disabled = true);
+      try { await db.collection("tasks").doc(t.id).update({ ...data, decided_at: new Date().toISOString() }); }
+      catch (e) { msg.textContent = e && e.code === "permission_denied" ? "Tài khoản này chỉ được xem." : "Chưa lưu được, thử lại."; btns.forEach(b => b.disabled = false); }
+    };
+    okBtn.addEventListener("click", () => write({ status: "Hoàn thành", owner_feedback: "Đã nghiệm thu" }, [okBtn, fixBtn]));
+    fixBtn.addEventListener("click", () => { area.hidden = false; send.hidden = false; area.focus(); });
+    send.addEventListener("click", () => {
+      const v = area.value.trim();
+      if (v.length < 3) { msg.textContent = "Nhập góp ý trước khi gửi."; return; }
+      write({ status: "Cần bổ sung", owner_feedback: v }, [okBtn, fixBtn, send]);
+    });
+    return wrap;
   }
 
   function renderCatalog(items) {
