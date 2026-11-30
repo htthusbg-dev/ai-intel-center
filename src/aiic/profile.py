@@ -47,7 +47,8 @@ def to_markdown(p: dict) -> str:
         if r["claims"]:
             best = r["claims"][0]
             ids = "; ".join(c.claim_id for c in r["claims"][:3])
-            out.append(f"| {label} | {best.statement} | [{ids}] |")
+            mark = "💡 " if any(c.status == "ANALYSIS" for c in r["claims"][:3]) else ""
+            out.append(f"| {label} | {mark}{best.statement} | [{ids}] |")
         else:
             out.append(f"| {label} | Không tìm thấy dữ liệu | — <!-- qa:skip --> |")
     return "\n".join(out)

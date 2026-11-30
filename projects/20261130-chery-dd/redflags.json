@@ -1,0 +1,43 @@
+{
+ "RF01": {
+  "result": "NOT_CHECKED",
+  "note": "Cổ đông lớn của Chery (có vốn nhà nước theo The Investor) chưa trích từ báo cáo năm."
+ },
+ "RF02": {
+  "result": "NOT_CHECKED",
+  "note": "Chưa tra cơ sở dữ liệu kiện tụng TQ (cần nguồn trả phí/đăng nhập)."
+ },
+ "RF03": {
+  "result": "NOT_FOUND",
+  "based_on": "C-0064",
+  "sources_checked": "OFAC (30/11/2026), UN, EU, UK (tệp gốc 26–29/11/2026), có đối chứng dương"
+ },
+ "RF04": {
+  "result": "NOT_CHECKED",
+  "note": "Ngoài phạm vi."
+ },
+ "RF05": {
+  "result": "NOT_CHECKED",
+  "note": "Ngoài phạm vi."
+ },
+ "RF06": {
+  "result": "NOT_CHECKED",
+  "note": "Tiến độ GEL-O&J đã phân tích ở hồ sơ 20261129-chery-geleximco (chậm khoảng 3 quý)."
+ },
+ "RF07": {
+  "result": "FOUND",
+  "based_on": "C-0021;C-0014"
+ },
+ "RF08": {
+  "result": "NOT_CHECKED",
+  "note": "Ngoài phạm vi."
+ },
+ "RF09": {
+  "result": "NOT_CHECKED",
+  "note": "Chưa rà soát truyền thông."
+ },
+ "RF10": {
+  "result": "FOUND",
+  "based_on": "C-0059;C-0060;C-0061"
+ }
+}

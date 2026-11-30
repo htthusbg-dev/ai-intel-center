@@ -181,3 +181,19 @@ def test_kb_reuse_and_staleness(tmp_path):
     assert c["Báo B xác nhận"].status == "UNVERIFIED"                 # đối chứng không đi kèm
     assert validate_ledger(new / "ledger.csv") == {}
     assert reuse("Công ty X", new, db, now)["copied"] == 0            # chạy lại không nhân bản
+
+
+def test_interim_statement_headers():
+    t = ("--- page 30 ---\nINTERIM CONDENSED CONSOLIDATED STATEMENT OF PROFIT OR LOSS\nREVENUE 4 143,280 141,602\n"
+         "Cost of sales (120,236) (123,183)\nGross profit 23,044 18,419\nPROFIT FOR THE PERIOD 9,000 8,000\n")
+    it = extract(t)
+    assert it["revenue"]["cur"] == 143280 and it["net_income"]["cur"] == 9000
+
+
+def test_interim_days_and_growth_guard():
+    t = ("--- page 1 ---\nINTERIM CONDENSED CONSOLIDATED STATEMENT OF PROFIT OR LOSS\nREVENUE 4 1,000 900\nCost of sales (730) (700)\n"
+         "--- page 2 ---\nCURRENT ASSETS\nInventories 11 400 100\nTotal current assets 600 500\nCURRENT LIABILITIES\n"
+         "Trade and bills payables 13 365 300\nTotal current liabilities 500 450\n")
+    r = ratios(extract(t), days=182, interim=True)
+    assert abs(r["cur"]["dpo_days"] - 182 * 365 / 730) < 0.01                       # 91 ngày, không phải 182
+    assert {f["code"]: f["result"] for f in redflags(r)}["FR3"] == "NOT_CHECKED"   # kỳ lệch → không kết luận

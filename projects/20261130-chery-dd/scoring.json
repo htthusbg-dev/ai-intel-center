@@ -1,0 +1,35 @@
+{
+ "P1": {
+  "score": 3,
+  "based_on": "C-0062;C-0058;C-0059;C-0060;C-0061",
+  "rationale": "Tiền ròng lớn nhưng lợi nhuận 6T/2026 giảm, phụ thuộc thu nhập khác và vốn nhà cung cấp ngày càng lớn"
+ },
+ "P2": {
+  "score": 4,
+  "based_on": "C-0057;C-0018",
+  "rationale": "12 cơ sở sản xuất, 3 ở nước ngoài; dòng Omoda & Jaecoo chuyên thị trường quốc tế"
+ },
+ "P3": {
+  "score": null,
+  "note": "Đã tra trừng phạt (sạch) nhưng chưa tra kiện tụng, tuân thủ"
+ },
+ "P4": {
+  "score": 4,
+  "based_on": "C-0014;C-0018",
+  "rationale": "Hơn một nửa doanh thu 2025 ngoài TQ"
+ },
+ "P5": {
+  "score": 3,
+  "based_on": "C-0062",
+  "rationale": "R&D 4,7% doanh thu 6T/2026; chưa đánh giá sâu công nghệ"
+ },
+ "P6": {
+  "score": 4,
+  "based_on": "C-0010;C-0011;C-0063",
+  "rationale": "Niêm yết HKEX, BCTC kiểm toán; nhưng không công bố riêng dự án Việt Nam"
+ },
+ "P7": {
+  "score": null,
+  "note": "Chưa phân tích rủi ro chính sách thương mại, thuế quan với xe Trung Quốc"
+ }
+}

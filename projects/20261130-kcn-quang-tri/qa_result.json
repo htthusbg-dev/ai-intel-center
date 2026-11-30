@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "issues": [],
+  "stats": {
+    "claims_total": 10,
+    "claims_cited": 10,
+    "verified": 4,
+    "unverified": 3,
+    "analysis": 3,
+    "tier_A": 2,
+    "with_evidence": 7
+  }
+}
