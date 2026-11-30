@@ -11,7 +11,7 @@ Quyết định của chủ dự án (29/11/2026):
 
 | Mã | Trạng thái | Kết quả | Tiêu chí nghiệm thu |
 |---|---|---|---|
-| P0-01 Repo GitHub riêng tư | ⏳ Chờ chủ dự án tạo repo | GitHub đã liên kết (30/11). Phiên không có quyền tạo repo mới → chủ dự án tạo repo rỗng `ai-intel-center` (Private). | Push thành công, mở phiên mới còn dữ liệu |
+| P0-01 Repo GitHub riêng tư | ✅ Xong | Repo `htthusbg-dev/ai-intel-center` (Private), đẩy thành công 30/11/2026 | Push thành công; mở phiên mới clone lại được |
 | P0-02 Hiến chương + quyền hạn | ✅ Xong (chờ nghiệm thu) | `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/guard.py` | Lệnh gửi dữ liệu ra ngoài / đổi quyền bị chặn — kiểm thử `tests/test_guard.py` đạt |
 | P0-03 Môi trường | ✅ Xong một phần | `.venv`, `requirements.txt`, `scripts/setup.sh`, `scripts/check_env.py` → ĐẠT. Thiếu `tesseract` (cần apt, chờ duyệt; chỉ cần ở P3-03) | `check_env.py` báo ĐẠT |
 | P0-04 Danh sách tên miền | ✅ Xong | Chủ dự án duyệt 20 tên miền (30/11). 18/20 truy cập được (90%); tracuunnt.gdt.gov.vn ngắt kết nối, gsxt.gov.cn trả 403 | Sau khi duyệt, ≥90% truy cập được |
