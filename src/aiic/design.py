@@ -37,6 +37,14 @@ def _shade(cell, hex_color):
     tcPr.append(shd)
 
 
+def _clip(text: str, n: int) -> str:
+    """Rút gọn theo ranh giới từ, thêm dấu … (dùng cho đầu trang một dòng)."""
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0].rstrip(" ,;:—–-")
+    return cut + "…"
+
+
 def _runs(par, text, size=None, bold=None, color=None):
     for i, part in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
         if not part:
@@ -136,7 +144,7 @@ def build_docx(out, blocks, claims, meta, render, draft, draft_mark):
 
     # --- Đầu trang / chân trang
     hp = sec.header.paragraphs[0]
-    _runs(hp, f"{BRAND}  |  {meta['title'][:70]}", size=8, color=GREY)
+    _runs(hp, f"{BRAND}  |  {_clip(meta['title'], 60)}", size=8, color=GREY)
     fp = sec.footer.paragraphs[0]
     fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     _runs(fp, ("BẢN NHÁP · " if draft else "") + "Tài liệu nội bộ · Trang ", size=8, color=GREY)
