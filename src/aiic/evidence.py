@@ -43,10 +43,11 @@ def save_text_evidence(evidence_dir: str | Path, key: str, url: str, quote: str,
 _NODE_SNIPPET = r"""
 const { chromium } = require('playwright');
 (async () => {
-  const [url, png, html] = process.argv.slice(-3);
+  const [url, png, html, waitMs] = process.argv.slice(-4);
   const b = await chromium.launch();
   const p = await b.newPage({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' });
-  await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await p.goto(url, { waitUntil: Number(waitMs) > 0 ? 'networkidle' : 'domcontentloaded', timeout: 60000 }).catch(() => {});
+  if (Number(waitMs) > 0) await p.waitForTimeout(Number(waitMs));
   await p.screenshot({ path: png, fullPage: true });
   require('fs').writeFileSync(html, await p.content());
   require('fs').writeFileSync(html.replace(/\.html$/, '.txt'), await p.evaluate(() => document.body.innerText));
@@ -55,13 +56,14 @@ const { chromium } = require('playwright');
 """
 
 
-def capture_page(evidence_dir: str | Path, key: str, url: str) -> dict | None:
+def capture_page(evidence_dir: str | Path, key: str, url: str, wait_ms: int = 0) -> dict | None:
+    """wait_ms > 0: chờ mạng nhàn rỗi + thêm wait_ms (trang tải dữ liệu bằng JavaScript)."""
     evidence_dir = Path(evidence_dir)
     evidence_dir.mkdir(parents=True, exist_ok=True)
     png = evidence_dir / f"{_safe(key)}.png"
     html = evidence_dir / f"{_safe(key)}.html"
-    r = subprocess.run(["node", "-e", _NODE_SNIPPET, url, str(png), str(html)],
-                       capture_output=True, text=True, timeout=60)
+    r = subprocess.run(["node", "-e", _NODE_SNIPPET, url, str(png), str(html), str(wait_ms)],
+                       capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not png.exists():
         return None
     return {"png": str(png), "html": str(html), "txt": str(html.with_suffix(".txt")), "accessed_at": now_iso(),

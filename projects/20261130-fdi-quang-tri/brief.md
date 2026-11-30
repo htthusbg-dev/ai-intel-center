@@ -1,0 +1,21 @@
+# Phiếu giao việc — 20261130-fdi-quang-tri
+
+- **Mã việc:** 20261130-fdi-quang-tri
+- **Ngày giao:** 2026-11-30 12:47 (GMT+7)
+- **Yêu cầu gốc:** Dòng vốn FDI vào Quảng Trị
+- **Loại đầu vào:** tên doanh nghiệp / ngành (văn bản)
+- **Loại nghiệp vụ nhận diện:** FDI & xúc tiến đầu tư
+- **Agent dự kiến:**
+  - AG-01 Intake & Entity Resolver
+  - AG-07 — FDI & xúc tiến đầu tư
+  - AG-10 Fact-Checker
+  - AG-11 QA Reviewer
+  - AG-12 Report Writer
+
+- **Ngôn ngữ nghiên cứu:** VI / EN
+- **Ngôn ngữ báo cáo:** Tiếng Việt (kèm tên gốc)
+- **Định dạng đầu ra:** DOCX, XLSX, PDF, PPTX
+- **Giới hạn:** chỉ nguồn công khai; không trả phí; không gửi dữ liệu ra ngoài; mở tên miền mới phải xin ý kiến.
+
+## Phạm vi (Master Agent điền/điều chỉnh, chủ dự án xác nhận)
+- [ ] ...
