@@ -1,6 +1,6 @@
-# Chery × Geleximco: Nhà máy ô tô GEL-O&J tại Hưng Yên — Báo cáo ca thử (phiên bản 4 — Giai đoạn 2)
+# Chery × Geleximco: Nhà máy ô tô GEL-O&J tại Hưng Yên — Báo cáo ca thử (phiên bản 5 — Giai đoạn 3)
 
-> Mã việc 20261129-chery-geleximco · Cập nhật 30/11/2026: bổ sung phân tích tài chính tự động, tra trừng phạt OFAC, checklist cờ đỏ, chấm điểm đối tác, hồ sơ chuẩn KCN và dự án FDI <!-- qa:skip -->
+> Mã việc 20261129-chery-geleximco · Cập nhật 30/11/2026: bổ sung sàng lọc trừng phạt UN/EU/UK, nghiên cứu báo cáo thường niên Chery, bối cảnh thị trường ô tô Việt Nam <!-- qa:skip -->
 
 ## 1. Tóm tắt điều hành
 - Nhà máy ô tô GEL-O&J (thương hiệu Omoda & Jaecoo) khánh thành ngày 29/11/2026 tại KCN Hưng Phú, tỉnh Hưng Yên [C-0001; C-0002].
@@ -14,6 +14,8 @@
 - Tra danh sách trừng phạt OFAC: không có kết quả cho Geleximco, Chery, Omoda Jaecoo, ông Vũ Văn Tiền [C-0069; C-0070; C-0071; C-0073].
 - 💡 Tên viết tắt "GEL-O&J" cho 4 kết quả khớp mờ, đã rà soát và xác định là dương tính giả [C-0074].
 - 💡 Điểm đối tác Chery: 3,73/5 trên 75% trọng số có dữ liệu [C-0075].
+- Sàng lọc danh sách trừng phạt UN, EU, UK (tệp gốc ngày 26–29/11/2026): 0 kết quả cho mọi bên liên quan, kể cả tên chữ Hán [C-0076; C-0077; C-0078].
+- 💡 Báo cáo thường niên 2025 của Chery không nhắc tới Việt Nam hay Geleximco; thông tin liên doanh phải lấy từ phía Việt Nam [C-0080].
 
 ## 2. Định danh đối tượng
 | Đối tượng | Tên gốc | Pháp nhân / mã | Nguồn |
@@ -51,6 +53,20 @@
 - Kế hoạch 2024: 3 giai đoạn, tổng vốn hơn 800 triệu USD, công suất 200.000 xe/năm, giai đoạn 1 xong quý I/2026 [C-0014; C-0015; C-0016].
 - VCCI (2024): công suất tới 50.000 xe/năm khi hoàn thiện năm 2026 [C-0019].
 - 💡 Thực tế khánh thành 29/11/2026 với công suất giai đoạn đầu 120.000 xe/năm [C-0044].
+
+### 3.4 Bối cảnh thị trường ô tô Việt Nam (P2-02)
+| Chỉ tiêu | Giá trị | Kỳ | Nguồn |
+|---|---|---|---|
+| Chỉ số sản xuất công nghiệp (IIP) | +9,2% (chế biến, chế tạo +10,5%) | 2025 | [C-0081] |
+| Doanh số thành viên VAMA (không gồm VinFast, Hyundai) | 328.669 xe (+6,5%) | 11 tháng 2025 | [C-0082] |
+| Xe lắp ráp / nhập khẩu (thành viên VAMA) | 105.491 / 115.242 xe | 8 tháng 2025 | [C-0090] |
+| Nhập khẩu ô tô nguyên chiếc | 205.630 xe, gần 4,74 tỷ USD | 2025 | [C-0084] |
+| Ô tô mới bổ sung thị trường (Cục Thống kê) | 67.156 xe | Tháng 11/2025 | [C-0083] |
+| VinFast (ngoài VAMA) | 103.884 xe | 9 tháng 2025 | [C-0085] |
+| Tổng thị trường (ước tính) | khoảng 600.000–604.000 xe | 2025 | [C-0086; C-0087] |
+
+- 💡 Đối chiếu quy mô: 2 nguồn chênh 0,7% nhưng mới qua tóm tắt/tiêu đề; số chính thức cần trang VAMA (đang bị chặn từ môi trường này) [C-0088].
+- 💡 Hàm ý cho GEL-O&J: xe nhập khẩu chiếm hơn một nửa doanh số VAMA; công suất 120.000 xe/năm tương đương khoảng 1/5 thị trường → cần xuất khẩu hoặc nhiều dòng xe để lấp đầy công suất [C-0089].
 
 ## 4. Chery Automobile (奇瑞汽车) — số liệu kiểm toán năm 2025 từ HKEXnews
 | Chỉ tiêu (triệu NDT) | 2025 | Nguồn |
@@ -92,6 +108,11 @@ Hệ thống tự trích các khoản mục từ thông báo kết quả năm tr
 - 💡 [C-0066]: năm 2024 vốn lưu động ròng âm (hệ số 0,98), năm 2025 cải thiện lên 1,05 sau IPO.
 - 💡 Điểm sáng: tiền và tiền gửi vượt vay có lãi khoảng 43.071 triệu NDT; biên gộp 13,8%; R&D 3,8% doanh thu [C-0067].
 - Không có báo cáo lưu chuyển tiền tệ trong thông báo kết quả → chưa kiểm tra được dòng tiền hoạt động so với lợi nhuận (cần báo cáo thường niên đầy đủ) [C-0026].
+
+## 4c. Chery công bố gì về dự án Việt Nam? (P3-02)
+- Hệ thống tra công bố thông tin của Chery trên HKEXnews (101 tài liệu từ 09/2025), tải báo cáo thường niên 2025 (175 trang) và báo cáo giữa niên độ 2026 (49 trang). Phương pháp tra cứu, không phải dữ kiện về doanh nghiệp. <!-- qa:skip -->
+- Báo cáo thường niên ghi: trong năm không có khoản đầu tư trọng yếu, mua bán hay thoái vốn công ty con, liên kết, liên doanh nào [C-0079].
+- 💡 Tìm toàn văn với các từ Vietnam, Viet Nam, 越南, Geleximco, Hung Yen, Thai Binh: không xuất hiện lần nào, trong khi báo cáo có nhắc liên doanh tại Tây Ban Nha → dự án Việt Nam dưới ngưỡng trọng yếu của tập đoàn [C-0080].
 
 ## 5. Tập đoàn Geleximco
 - Thành lập năm 1993, tiền thân là Công ty TNHH Xuất nhập khẩu tổng hợp Hà Nội [C-0038; C-0039].
@@ -162,14 +183,20 @@ Hệ thống tự trích các khoản mục từ thông báo kết quả năm tr
 | Vu Van Tien | 0 kết quả | [C-0073] |
 | GEL-O&J | 4 kết quả khớp mờ → 💡 dương tính giả sau rà soát | [C-0072; C-0074] |
 
-Phạm vi: chỉ danh sách OFAC (Mỹ); chưa tra danh sách EU, UN, UK. <!-- qa:skip -->
+### 7.1b Danh sách Liên Hợp Quốc, EU, Anh (tệp gốc chính thức)
+| Danh sách | Kết quả cho 7 tên (gồm tên chữ Hán 奇瑞汽车/奇瑞汽車) | Đối chứng dương | Nguồn |
+|---|---|---|---|
+| Liên Hợp Quốc (ngày tạo 29/11/2026) | 0 kết quả | Al-Qaida: 11 kết quả | [C-0076] |
+| EU (ngày tạo 27/11/2026) | 0 kết quả | Bank Melli Iran: 3 kết quả | [C-0077] |
+| Anh (ngày tạo 26/11/2026) | 0 kết quả | Bank Melli Iran: 1 kết quả | [C-0078] |
+
 
 ### 7.2 Checklist cờ đỏ
 | Mã | Hạng mục | Kết quả | Căn cứ / nguồn đã tra |
 |---|---|---|---|
 | RF01 | Chủ sở hữu hưởng lợi cuối cùng không rõ ràng | CHƯA TRA | Tỷ lệ góp vốn liên doanh và cổ đông Geleximco chưa có; cổng ĐKKD cần tra thủ công. <!-- qa:skip --> |
 | RF02 | Kiện tụng, thi hành án, phá sản | CHƯA TRA | Chưa tra cơ sở dữ liệu bản án/thi hành án (VN và TQ). <!-- qa:skip --> |
-| RF03 | Danh sách trừng phạt (OFAC / EU / UN / UK) | Không phát hiện (trong phạm vi nguồn đã tra) | 💡 [C-0069;C-0070;C-0071;C-0072;C-0073;C-0074] OFAC Sanctions List Search 30/11/2026 (đối chứng dương ROSNEFT có kết quả); CHƯA tra EU/UN/UK. |
+| RF03 | Danh sách trừng phạt (OFAC / EU / UN / UK) | Không phát hiện (trong phạm vi nguồn đã tra) | 💡 [C-0069;C-0070;C-0071;C-0072;C-0073;C-0074;C-0076;C-0077;C-0078] OFAC (Mỹ) qua trang tra cứu 30/11/2026; UN, EU, UK từ tệp gốc chính thức (ngày tạo 26–29/11/2026); có đối chứng dương cho từng danh sách. |
 | RF04 | Nợ thuế, bị cưỡng chế thuế | CHƯA TRA | tracuunnt.gdt.gov.vn từ chối kết nối. <!-- qa:skip --> |
 | RF05 | Vi phạm môi trường, an toàn lao động | CHƯA TRA | Ngoài phạm vi ca thử. <!-- qa:skip --> |
 | RF06 | Dự án chậm tiến độ / bị thu hồi | 🚩 CÓ PHÁT HIỆN | 💡 [C-0044] |
@@ -197,13 +224,13 @@ Tổng hợp: 3 có phát hiện · 1 không phát hiện · 6 chưa tra. Còn h
 - 💡 Thông tin tài chính công khai của Geleximco mỏng và cũ; cần BCTC kiểm toán để đánh giá năng lực đối tác [C-0049].
 
 ## 8. Giới hạn nghiên cứu
-- Ngành & thị trường (P2-02): công cụ đối chiếu ước tính thị trường đã có và đã kiểm thử, nhưng chưa chạy cho thị trường ô tô Việt Nam vì cần mở tên miền nguồn ngành (ví dụ hiệp hội VAMA, cơ quan thống kê).
+- Trang VAMA, Cục Hải quan và gso.gov.vn đã được mở nhưng từ chối kết nối từ môi trường cloud; số liệu thị trường lấy qua báo chí dẫn lại.
+- Công cụ tìm kiếm của CNINFO (A-share) cần gửi truy vấn dạng POST — bị hook bảo vệ chặn theo Hiến chương, chưa dùng.
 - Cổng đăng ký doanh nghiệp (dichvuthongtin.dkkd.gov.vn) không trả kết quả cho truy vấn tự động; cần người tra thủ công.
 - tracuunnt.gdt.gov.vn ngắt kết nối; gsxt.gov.cn và thuvienphapluat.vn chặn truy cập tự động. Hệ thống không vượt các lớp chặn này.
 - MarkLines yêu cầu tài khoản trả phí; hệ thống không tự đăng ký.
 - Chưa có văn bản gốc về việc hợp nhất tỉnh Thái Bình – Hưng Yên.
 
 ## 9. Việc cần chủ dự án quyết định
-- Có mở tên miền nguồn ngành ô tô (VAMA, cơ quan thống kê) để chạy phần phân tích thị trường không?
-- Có mở nguồn tra danh sách trừng phạt EU/UN/UK để hoàn tất mục RF03 không?
+- Có cho phép hệ thống gửi truy vấn tìm kiếm (chỉ tên doanh nghiệp) dạng POST tới cổng công bố thông tin công khai như CNINFO không?
 - Tra thủ công cổng đăng ký doanh nghiệp để lấy mã số, vốn điều lệ và người đại diện của Công ty cổ phần ô tô GEL-O&J, rồi gửi ảnh chụp kết quả cho hệ thống để nhập làm bằng chứng hạng A.

@@ -86,3 +86,18 @@ Hạn chế đã biết:
 
 Cải tiến QA: bỏ qua mã nội bộ (RF04, P2-02...) khi tìm số liệu thiếu nguồn. Kiểm thử: 26/26.
 Ca thử: 75 claim (45 ✅, 15 ⚠️, 15 💡), QA ĐẠT, 75/75 claim được dẫn.
+
+## Giai đoạn 3 — Đa ngôn ngữ, Trung Quốc, danh thiếp (30/11/2026)
+
+Chủ dự án duyệt mở thêm 19 tên miền (nguồn ngành, danh sách trừng phạt, sở giao dịch TQ). Truy cập được: nso.gov.vn, vneconomy, vietnamnet, EU (webgate), UK (sanctionslist.fcdo.gov.uk/docs), UN (qua unsolprodfiles.blob.core.windows.net), SSE, SZSE, CNINFO. Từ chối kết nối: vama.org.vn, customs.gov.vn, gso.gov.vn.
+
+| Mã | Trạng thái | Kết quả | Kiểm chứng |
+|---|---|---|---|
+| P3-01 Truy vấn đa ngôn ngữ, chuẩn hóa tên | ✅ | `aiic/china.resolve` (HKEX) + OpenCC + `legal_names_from_filing` | 10/10 doanh nghiệp TQ đúng mã, tên EN/繁/简 |
+| P3-02 AG-09 + nguồn TQ/HK | ✅ (HKEX) / ◐ (CNINFO tìm kiếm) | Tra 101 công bố của Chery, tải BCTN 2025 + BC giữa niên độ 2026, tìm toàn văn | DN niêm yết: lấy được tài liệu gốc từ sở giao dịch. CNINFO tìm kiếm cần POST → chờ chủ dự án cho phép |
+| P3-03 OCR danh thiếp | ✅ | `aiic/card.py` + đọc ảnh bằng thị giác Claude | 10 danh thiếp mẫu VI/简/繁/EN: 60/64 lần đầu → sửa 3 lỗi → 64/64 |
+| Bổ sung P2-03 | ✅ | `aiic/sanctions.py`: UN/EU/UK từ tệp gốc (~55.000 tên) | Đối chứng dương đạt cả 3 danh sách; sửa lỗi bỏ sót "Saddam Hussein" |
+| Bổ sung P2-02 | ◐ | Bối cảnh thị trường ô tô VN qua báo chí dẫn VAMA/Cục Thống kê/Hải quan | VAMA chặn kết nối → quy mô thị trường vẫn ⚠️ |
+
+Lỗi phát hiện và sửa: chuẩn hóa Unicode NFC khi kiểm trích dẫn (web tiếng Việt dùng dấu tổ hợp). Tesseract vẫn chưa cài (không cần cho luồng đọc ảnh bằng Claude).
+Ca thử: 90 claim (50 ✅, 22 ⚠️, 18 💡), QA ĐẠT. Kiểm thử: 31/31.

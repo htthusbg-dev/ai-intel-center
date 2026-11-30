@@ -1,0 +1,92 @@
+[
+ {
+  "name": "Nguyễn Minh Khang",
+  "title": "Giám đốc Phát triển Dự án",
+  "company": "Công ty Cổ phần Đầu tư Sao Mai Xanh",
+  "phone": "+84912345601",
+  "email": "khang.nm@saomaixanh-demo.vn",
+  "web": "www.saomaixanh-demo.vn",
+  "tax": "0109990001"
+ },
+ {
+  "name": "Trần Thu Hà",
+  "title": "Trưởng phòng Xúc tiến Đầu tư",
+  "company": "Tập đoàn Phương Nam Demo",
+  "phone": "0903456702",
+  "email": "ha.tt@phuongnam-demo.com.vn",
+  "web": "www.phuongnam-demo.com.vn",
+  "tax": "0319990002"
+ },
+ {
+  "name": "王志强",
+  "title": "总经理",
+  "company": "华晨精密制造有限公司",
+  "phone": "+8613812345603",
+  "email": "wangzq@huachen-demo.cn",
+  "web": "www.huachen-demo.cn",
+  "tax": null
+ },
+ {
+  "name": "李雅婷",
+  "title": "董事长",
+  "company": "新海智能科技集团",
+  "phone": "+8613912345604",
+  "email": "liyt@xinhai-demo.com",
+  "web": "www.xinhai-demo.com",
+  "tax": null
+ },
+ {
+  "name": "陳家豪",
+  "title": "總經理",
+  "company": "台灣鼎新電子有限公司",
+  "phone": "+886912345605",
+  "email": "chen@dingxin-demo.com.tw",
+  "web": "www.dingxin-demo.com.tw",
+  "tax": null
+ },
+ {
+  "name": "David Lee",
+  "title": "Investment Director",
+  "company": "Harborview Capital Partners Ltd.",
+  "phone": "+85291234506",
+  "email": "david.lee@harborview-demo.hk",
+  "web": "www.harborview-demo.hk",
+  "tax": null
+ },
+ {
+  "name": "Sarah Collins",
+  "title": "Head of Asia Expansion",
+  "company": "Northbridge Industrial Corporation",
+  "phone": "+6591234507",
+  "email": "s.collins@northbridge-demo.com",
+  "web": "www.northbridge-demo.com",
+  "tax": null
+ },
+ {
+  "name": "Phạm Quốc Bảo",
+  "title": "Phó Tổng Giám đốc",
+  "company": "Công ty TNHH Khu công nghiệp Bình Minh Demo",
+  "phone": "0987654308",
+  "email": "bao.pq@binhminh-demo.vn",
+  "web": "www.binhminh-demo.vn",
+  "tax": "2309990008"
+ },
+ {
+  "name": "张丽",
+  "title": "海外投资部经理",
+  "company": "远航汽车零部件股份有限公司",
+  "phone": "+8615012345609",
+  "email": "zhangli@yuanhang-demo.cn",
+  "web": "www.yuanhang-demo.cn",
+  "tax": null
+ },
+ {
+  "name": "Lê Hoàng Nam",
+  "title": "Chủ tịch Hội đồng Quản trị",
+  "company": "Công ty Cổ phần Logistics Cửu Long Demo",
+  "phone": "0281234510",
+  "email": "nam.lh@cuulong-demo.vn",
+  "web": "www.cuulong-demo.vn",
+  "tax": "0319990010"
+ }
+]

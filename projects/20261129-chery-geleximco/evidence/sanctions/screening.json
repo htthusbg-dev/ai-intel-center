@@ -1,0 +1,140 @@
+{
+ "UN": {
+  "Geleximco": [],
+  "Chery Automobile": [],
+  "Omoda Jaecoo": [],
+  "GEL-O&J": [],
+  "Vu Van Tien": [],
+  "奇瑞汽车": [],
+  "奇瑞汽車": [],
+  "Al-Qaida": [
+   {
+    "id": "QDe.004",
+    "name": "AL-QAIDA",
+    "programme": "Al-Qaida",
+    "score": 1.0,
+    "why": "phủ từ 100%/100%, tương đồng 1.00"
+   },
+   {
+    "id": "QDe.014",
+    "name": "THE ORGANIZATION OF AL-QAIDA IN THE ISLAMIC MAGHREB",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/33%, tương đồng 0.33"
+   },
+   {
+    "id": "QDe.014",
+    "name": "Al Qaïda au Maghreb islamique (AQMI)",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/33%, tương đồng 0.38"
+   },
+   {
+    "id": "QDe.115",
+    "name": "AL-QAIDA IN IRAQ",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/50%, tương đồng 0.67"
+   },
+   {
+    "id": "QDe.115",
+    "name": "Al-Qaida of Jihad in the Land of the Two Rivers",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/29%, tương đồng 0.39"
+   },
+   {
+    "id": "QDe.129",
+    "name": "AL-QAIDA IN THE ARABIAN PENINSULA (AQAP)",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/33%, tương đồng 0.38"
+   },
+   {
+    "id": "QDe.129",
+    "name": "Al-Qaida of Jihad Organization in the Arabian Peninsula",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/29%, tương đồng 0.29"
+   },
+   {
+    "id": "QDe.129",
+    "name": "Al-Qaida Organization in the Arabian Peninsula (AQAP)",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/29%, tương đồng 0.29"
+   },
+   {
+    "id": "QDe.129",
+    "name": "Al-Qaida in the South Arabian Peninsula",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/33%, tương đồng 0.37"
+   },
+   {
+    "id": "QDe.129",
+    "name": "Al-Qaida in Yemen (AQY)",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/40%, tương đồng 0.55"
+   },
+   {
+    "id": "QDe.136",
+    "name": "Al-Qaida in Egypt (AQE)",
+    "programme": "Al-Qaida",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/40%, tương đồng 0.55"
+   }
+  ]
+ },
+ "EU": {
+  "Geleximco": [],
+  "Chery Automobile": [],
+  "Omoda Jaecoo": [],
+  "GEL-O&J": [],
+  "Vu Van Tien": [],
+  "奇瑞汽车": [],
+  "奇瑞汽車": [],
+  "Bank Melli Iran": [
+   {
+    "id": "EU.13719.21",
+    "name": "Bank Melli Iran",
+    "programme": "IRN",
+    "score": 1.0,
+    "why": "phủ từ 100%/100%, tương đồng 1.00"
+   },
+   {
+    "id": "EU.13725.91",
+    "name": "Bank Melli Iran ZAO",
+    "programme": "IRN",
+    "score": 0.882,
+    "why": "phủ từ 100%/75%, tương đồng 0.88"
+   },
+   {
+    "id": "EU.13724.92",
+    "name": "Bank Melli Iran Investment Company",
+    "programme": "IRN",
+    "score": 0.88,
+    "why": "chứa đủ mọi từ của truy vấn — phủ từ 100%/75%, tương đồng 0.73"
+   }
+  ]
+ },
+ "UK": {
+  "Geleximco": [],
+  "Chery Automobile": [],
+  "Omoda Jaecoo": [],
+  "GEL-O&J": [],
+  "Vu Van Tien": [],
+  "奇瑞汽车": [],
+  "奇瑞汽車": [],
+  "Bank Melli Iran": [
+   {
+    "id": "INU0300",
+    "name": "Bank Melli Iran",
+    "programme": "The Iran (Sanctions) (Nuclear) (EU Exit) Regulations 2019",
+    "score": 1.0,
+    "why": "phủ từ 100%/100%, tương đồng 1.00"
+   }
+  ]
+ }
+}

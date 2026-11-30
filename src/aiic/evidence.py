@@ -69,7 +69,9 @@ def capture_page(evidence_dir: str | Path, key: str, url: str) -> dict | None:
 
 
 def _norm(s: str) -> str:
-    return " ".join(s.split()).lower()
+    import unicodedata
+    # NFC: web tiếng Việt hay dùng dấu tổ hợp (ê + ◌́) thay vì ký tự dựng sẵn (ế)
+    return " ".join(unicodedata.normalize("NFC", s).split()).lower()
 
 
 def verify_quote(txt_path: str | Path, quote: str) -> bool:

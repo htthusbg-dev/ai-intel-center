@@ -6,3 +6,5 @@ __pycache__/
 .env
 *.key
 # Ảnh chụp/PDF bằng chứng lớn có thể cân nhắc Git LFS sau
+knowledge/sanctions/*.xml
+knowledge/sanctions/*.csv

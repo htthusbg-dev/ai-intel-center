@@ -12,3 +12,5 @@ Mỗi mục: "Có phát hiện" / "Không phát hiện trong phạm vi nguồn �
 - Luôn chạy đối chứng dương (một tên chắc chắn có trong danh sách) để chứng minh công cụ hoạt động.
 - Mọi kết quả khớp > 0 phải được rà soát và ghi thành claim ANALYSIS (dương tính thật/giả).
 - `aiic.redflags.validate(results)` bắt buộc đúng quy tắc FOUND/NOT_FOUND/NOT_CHECKED; `to_markdown` sinh bảng.
+
+- UN/EU/UK: `aiic.sanctions.download('knowledge/sanctions')` (tệp gốc + SHA-256) rồi `screen(name, load(...))`. Luôn chạy đối chứng dương cho từng danh sách; tra cả tên chữ Hán.

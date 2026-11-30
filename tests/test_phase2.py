@@ -107,3 +107,49 @@ def test_parse_ofac_rows():
             "KONGRA-GEL\t \tEntity\tFTO; SDGT\tSDN\t100\nDISPERSORA GAEL, S.A.\tX\tEntity\tSDNTK\tSDN\t93\n* note\n")
     rows = parse_ofac_rows(body)
     assert [r["name"] for r in rows] == ["KONGRA-GEL", "DISPERSORA GAEL, S.A."] and rows[1]["score"] == "93"
+
+
+def test_business_cards_vision_transcripts():
+    """P3-03: ≥ 90% trường đúng trên 10 danh thiếp mẫu (VI/简/繁/EN), văn bản do Claude đọc từ ảnh."""
+    import json
+    from pathlib import Path
+    from aiic.card import parse
+    d = Path(__file__).parent / "fixtures" / "cards"
+    T = json.loads((d / "truth.json").read_text(encoding="utf-8"))
+    V = json.loads((d / "vision_transcripts.json").read_text(encoding="utf-8"))
+    tot = ok = 0
+    for i, t in enumerate(T, 1):
+        p = parse(V[f"card{i:02d}"])
+        checks = [p["name"] == t["name"], t["title"] in p["titles"], t["company"] in p["companies"],
+                  any(t["phone"] in x for x in p["phones"]), t["email"] in p["emails"],
+                  any(t["web"] in w for w in p["websites"])] + ([t["tax"] in p["tax_code_vn"]] if t["tax"] else [])
+        tot += len(checks)
+        ok += sum(checks)
+        assert p["source_tier"] == "C"
+    assert ok / tot >= 0.9, f"{ok}/{tot}"
+
+
+def test_card_tax_code_not_phone():
+    from aiic.card import parse
+    p = parse("Công ty TNHH A\nTel: 0903456702\nMST: 0109990001")
+    assert p["phones"] == ["0903456702"] and p["tax_code_vn"] == ["0109990001"]
+
+
+def test_legal_names_from_filing():
+    from aiic.china import legal_names_from_filing
+    r = legal_names_from_filing("Hong Kong Exchanges ...\nChery Automobile Co., Ltd.\n奇瑞汽車股份有限公司\n(Stock Code: 9973)")
+    assert r == {"legal_en": "Chery Automobile Co., Ltd.", "legal_zh_hant": "奇瑞汽車股份有限公司",
+                 "legal_zh_hans": "奇瑞汽车股份有限公司"}
+
+
+def test_sanctions_matching_logic():
+    from aiic.sanctions import normalize, tokens, screen
+    recs = [{"list": "EU", "id": "1", "name": n, "type": "", "programme": "X"} for n in
+            ["Saddam Hussein Al-Tikriti", "KONGRA-GEL", "Bank Melli Iran", "中国某某公司"]]
+    for r in recs:
+        r["norm"] = normalize(r["name"])
+        r["tokens"] = set(tokens(r["norm"]))
+    assert [h["name"] for h in screen("Saddam Hussein", recs)] == ["Saddam Hussein Al-Tikriti"]   # không bỏ sót
+    assert screen("Geleximco", recs) == []
+    assert screen("Công ty Cổ phần Ngân hàng Melli", recs) == []                                   # 1/2 từ khóa → không đủ
+    assert len(screen("中国某某公司", recs)) == 1

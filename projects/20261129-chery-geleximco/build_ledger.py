@@ -392,6 +392,119 @@ TOPICS = {
 for cid, tp in TOPICS.items():
     update_claim(LG, cid, topic=tp)
 
+
+# =====================================================================
+# GIAI ĐOẠN 3 (30/11/2026): sàng lọc UN/EU/UK, báo cáo thường niên Chery, thị trường ô tô VN
+# =====================================================================
+import shutil as _sh  # noqa: E402
+from aiic.sanctions import load as sl_load, screen as sl_screen  # noqa: E402
+from aiic.market import triangulate  # noqa: E402
+
+PAGES.update({
+    "M02": ("https://vneconomy.vn/automotive/thi-truong-xe-viet-tang-nhiet-tro-lai-dip-cuoi-nam-xe-xanh-dan-dau.htm", "VnEconomy — Thị trường xe Việt tăng nhiệt trở lại dịp cuối năm", "M02-vneconomy-cuoinam"),
+    "M03": ("https://vneconomy.vn/automotive/vama-suc-mua-cua-thi-truong-tang-ky-luc-trong-thang-11.htm", "VnEconomy — VAMA: Sức mua của thị trường tăng kỷ lục trong tháng 11", "M03-vneconomy-t11"),
+    "M04": ("https://vietnamnet.vn/thi-truong-o-to-bat-ngo-giam-nhiet-nguoi-viet-chuong-xe-nhap-hon-xe-trong-nuoc-2441634.html", "VietNamNet — Thị trường ô tô bất ngờ giảm nhiệt", "M04-vietnamnet"),
+    "M05": ("https://nhandan.vn/ocop/nhap-khau-o-to-tang-manh-trong-nam-2025-post939815.html", "Nhân Dân — Nhập khẩu ô-tô tăng mạnh trong năm 2025", "M05-nhandan-nhapkhau"),
+    "M01": ("https://www.nso.gov.vn/tin-tuc-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/", "Cục Thống kê — Thông cáo báo chí tình hình KT-XH quý IV và năm 2025", "M01-nso-q4-2025"),
+})
+
+# --- Sàng lọc UN / EU / UK từ tệp gốc ---
+SL_DIR = HERE.parents[1] / "knowledge" / "sanctions"
+SL_EV = EV / "sanctions"
+SL_EV.mkdir(exist_ok=True)
+_sh.copy(SL_DIR / "meta.json", SL_EV / "meta.json")
+sl_meta = json.loads((SL_DIR / "meta.json").read_text(encoding="utf-8"))
+RECS = sl_load(SL_DIR)
+NAMES = ["Geleximco", "Chery Automobile", "Omoda Jaecoo", "GEL-O&J", "Vu Van Tien", "奇瑞汽车", "奇瑞汽車"]
+CONTROLS = {"UN": "Al-Qaida", "EU": "Bank Melli Iran", "UK": "Bank Melli Iran"}
+screen_out = {}
+sl_claims = []
+for lst in ("UN", "EU", "UK"):
+    recs = [r for r in RECS if r["list"] == lst]
+    m = sl_meta[lst]
+    res = {n: sl_screen(n, recs) for n in NAMES + [CONTROLS[lst]]}
+    screen_out[lst] = {k: [{x: h[x] for x in ("id", "name", "programme", "score", "why")} for h in v] for k, v in res.items()}
+    ctrl = len(res[CONTROLS[lst]])
+    found = {n: len(res[n]) for n in NAMES}
+    sl_claims.append(_base(
+        entity=JV, statement=f"Sàng lọc danh sách {m['title']} (tệp gốc ngày tạo {m['generated']}): "
+        + "; ".join(f"{n}: {k} kết quả" for n, k in found.items())
+        + f". Đối chứng dương '{CONTROLS[lst]}': {ctrl} kết quả",
+        value=str(sum(found.values())), unit="kết quả", period=f"Danh sách ngày {m['generated'][:10]}",
+        source_url=m["url"], source_title=m["title"], source_tier="A", language="en", accessed_at=m["accessed_at"],
+        evidence_path=f"evidence/sanctions/meta.json (SHA-256 {m['sha256'][:16]}…); evidence/sanctions/screening.json",
+        collected_via="document", status="VERIFIED", confidence="high", topic="dd.sanctions",
+        notes="So khớp bằng aiic.sanctions (bỏ dấu, bỏ hậu tố pháp lý, khớp đủ từ; chữ Hán khớp chuỗi)."))
+    if ctrl == 0:
+        raise SystemExit(f"Đối chứng dương thất bại cho danh sách {lst} — không tin cậy kết quả 0")
+(SL_EV / "screening.json").write_text(json.dumps(screen_out, ensure_ascii=False, indent=1), encoding="utf-8")
+
+RF["RF03"] = {"result": "NOT_FOUND", "based_on": ";".join(neg + [ofac_review] + sl_claims),
+              "sources_checked": "OFAC (Mỹ) qua trang tra cứu 30/11/2026; UN, EU, UK từ tệp gốc chính thức (ngày tạo 26–29/11/2026); có đối chứng dương cho từng danh sách."}
+assert not rf_validate(RF)
+(HERE / "redflags.json").write_text(json.dumps(RF, ensure_ascii=False, indent=1), encoding="utf-8")
+
+# --- P3-02: báo cáo thường niên 2025 của Chery ---
+AR_URL = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0402/2026040203392.pdf"
+AR_TXT = DOC / "2026040203392.txt"
+ar_quote = "The Company did not have any significant investment, material acquisition and disposals of subsidiaries, associates and joint ventures during the Year."
+if not verify_quote(AR_TXT, ar_quote):
+    raise SystemExit("Trích dẫn báo cáo thường niên không khớp")
+qa_ = save_text_evidence(EV / "quotes", "HKEX-AR2025", AR_URL, ar_quote, tool="pdf-download", title="Chery Automobile — 2025 Annual Report (HKEXnews, 02/04/2026)")
+ar1 = _base(entity=CH, statement="Báo cáo thường niên 2025 của Chery: trong năm không có khoản đầu tư trọng yếu, mua bán hay thoái vốn công ty con, liên kết, liên doanh nào",
+            source_url=AR_URL, source_title="Chery Automobile — 2025 Annual Report (HKEXnews, 02/04/2026)", source_tier="A",
+            language="en", evidence_path=f"evidence/docs/2026040203392.pdf; {qa_.relative_to(HERE)}", collected_via="document",
+            status="VERIFIED", confidence="high", period="FY2025")
+ar_text = AR_TXT.read_text(encoding="utf-8")
+terms = ["Vietnam", "Viet Nam", "越南", "Geleximco", "Hung Yen", "Thai Binh"]
+hits_ar = {t: ar_text.lower().count(t.lower()) for t in terms}
+ar2 = analysis(CH, "Tìm toàn văn báo cáo thường niên 2025 của Chery (175 trang) với các từ " + ", ".join(terms)
+               + f": {sum(hits_ar.values())} lần xuất hiện. Dự án Việt Nam không được công bố riêng — nhiều khả năng dưới ngưỡng trọng yếu của tập đoàn; thông tin liên doanh phải lấy từ phía Việt Nam",
+               f"{ar1};{h2}", conf="high", notes="Báo cáo có nhắc liên doanh tại Tây Ban Nha, cho thấy việc trích văn bản PDF hoạt động bình thường.")
+
+# --- P2-02: thị trường ô tô Việt Nam ---
+m1 = page("M01", "Kinh tế Việt Nam", "Năm 2025 chỉ số sản xuất công nghiệp (IIP) ước tăng 9,2%; ngành chế biến, chế tạo tăng 10,5%",
+          "Năm 2025, chỉ số sản xuất công nghiệp (IIP) ước tăng 9,2% so với năm trước (năm 2024 tăng 8,2%). Trong đó, ngành chế biến, chế tạo tăng 10,5%", tier="A",
+          status="VERIFIED", value="9.2", unit="%", period="2025", confidence="high")
+m2 = page("M03", "Thị trường ô tô VN", "Doanh số lũy kế của thành viên VAMA (không gồm VinFast, Hyundai) đến hết tháng 11/2025: 328.669 xe, tăng 6,5%",
+          "VAMA năm 2025 tính đến hết tháng 11 vừa qua đạt 328.669 chiếc, tăng 6,5% so với cùng kỳ năm 2024",
+          value="328669", unit="xe", period="11 tháng 2025 (chỉ thành viên VAMA)", confidence="high")
+m3 = page("M03", "Thị trường ô tô VN", "Theo Cục Thống kê, tháng 11/2025 có 67.156 ô tô mới (sản xuất trong nước và nhập khẩu) bổ sung cho thị trường",
+          "trong tháng 11/2025, ước tính có tổng cộng 67.156 chiếc ô tô mới", value="67156", unit="xe",
+          period="Tháng 11/2025 (nguồn cung)", confidence="medium")
+m4 = page("M05", "Thị trường ô tô VN", "Năm 2025 nhập khẩu ô tô nguyên chiếc đạt kỷ lục 205.630 chiếc, kim ngạch gần 4,74 tỷ USD (theo Cục Hải quan)",
+          "năm 2025 nhập khẩu ô-tô nguyên chiếc đạt mức kỷ lục với 205.630 chiếc các loại, tổng kim ngạch gần 4,74 tỷ USD",
+          value="205630", unit="xe", period="2025", confidence="high")
+m5 = page("M02", "Thị trường ô tô VN", "VinFast (không thuộc VAMA) bán lũy kế 103.884 xe đến hết quý III/2025",
+          "nâng tổng số lũy kế từ đầu năm đến hết quý III/2025 lên 103.884 xe", value="103884", unit="xe",
+          period="9 tháng 2025", confidence="medium")
+m6 = search("Thị trường ô tô VN", "Ước tính tổng thị trường 2025 (VAMA + VinFast 175.099 + Hyundai 53.229): khoảng 604.000 xe",
+            "https://vnbusiness.vn/thi-truong-oto-viet-nam-2025-da-lap-ky-luc-hon-600000-xe-nhu-the-nao.html",
+            "VnBusiness — Thị trường ô tô Việt Nam năm 2025", "B",
+            "Tóm tắt WebSearch: tổng lượng ô tô tiêu thụ trên toàn thị trường Việt Nam năm 2025 ước đạt khoảng 604.000 xe (cộng VinFast 175.099 xe và Hyundai 53.229 xe).",
+            value="604000", unit="xe", period="2025 (toàn thị trường, ước tính)", confidence="medium",
+            notes="vnbusiness.vn chưa mở mạng → chưa đọc trang gốc.")
+m7 = search("Thị trường ô tô VN", "The Saigon Times: cả nước rút tháng 12 đưa thị trường ô tô Việt Nam vượt 600.000 xe năm 2025",
+            "https://thesaigontimes.vn/saigontimes/cu-nuoc-rut-thang-12-dua-thi-truong-o-to-viet-nam-vuot-600-000-xe/",
+            "The Saigon Times — Cú nước rút tháng 12 đưa thị trường ô tô Việt Nam vượt 600.000 xe", "B",
+            "Tiêu đề bài (theo URL): cu nuoc rut thang 12 dua thi truong o to viet nam vuot 600 000 xe",
+            value="600000", unit="xe", period="2025 (toàn thị trường, ước tính)", confidence="medium",
+            notes="thesaigontimes.vn chưa mở mạng → chỉ có tiêu đề.")
+tri = triangulate([{"claim_id": m6, "value": 604000, "unit": "xe", "period": "2025", "scope": "toàn thị trường"},
+                   {"claim_id": m7, "value": 600000, "unit": "xe", "period": "2025", "scope": "toàn thị trường"}])
+m8 = analysis("Thị trường ô tô VN",
+              f"Đối chiếu quy mô thị trường 2025: {tri['n']} nguồn, khoảng " + f"{tri['low']:,.0f}–{tri['high']:,.0f}".replace(",", ".") + f" xe (chênh {tri['spread']:.1%})".replace(".", ",")
+              + " → nhất quán về con số, nhưng cả hai mới qua tóm tắt/tiêu đề nên vẫn ⚠️; số chính thức cần VAMA (trang bị chặn từ môi trường này)",
+              tri["based_on"], conf="medium")
+m9 = analysis("Thị trường ô tô VN",
+              "Bối cảnh cho nhà máy GEL-O&J: xe nhập khẩu nguyên chiếc đạt kỷ lục 205.630 xe năm 2025 và chiếm hơn một nửa doanh số VAMA 8 tháng đầu năm; lắp ráp trong nước (CKD) giúp thương hiệu Trung Quốc như Omoda & Jaecoo cạnh tranh với xe nhập khẩu, nhưng công suất 120.000 xe/năm tương đương khoảng 1/5 quy mô thị trường ~600.000 xe → cần xuất khẩu hoặc dòng xe khác để lấp đầy công suất",
+              f"{m4};{m6};C-0006", conf="medium",
+              notes="Tỷ trọng xe nhập 8 tháng theo VietNamNet (trang M04): 115.242/220.733 xe.")
+m10 = page("M04", "Thị trường ô tô VN", "8 tháng 2025, thành viên VAMA bán 105.491 xe lắp ráp trong nước và 115.242 xe nhập khẩu",
+           "Trong 8 tháng đầu năm 2025, doanh số bán hàng của ô tô lắp ráp trong nước đạt 105.491 chiếc",
+           value="105491", unit="xe", period="8 tháng 2025 (thành viên VAMA)", confidence="medium")
+update_claim(LG, m9, based_on=f"{m4};{m6};C-0006;{m10}")
+
 from aiic.ledger import propagate_corroboration  # noqa: E402
 print(f"Đối chứng hai chiều: nâng {propagate_corroboration(LG)} claim lên VERIFIED")
 print(f"Đã ghi {n} claim vào {LG}")

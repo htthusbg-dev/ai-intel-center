@@ -2,12 +2,12 @@
   "passed": true,
   "issues": [],
   "stats": {
-    "claims_total": 75,
-    "claims_cited": 75,
-    "verified": 45,
-    "unverified": 15,
-    "analysis": 15,
-    "tier_A": 27,
-    "with_evidence": 60
+    "claims_total": 90,
+    "claims_cited": 90,
+    "verified": 50,
+    "unverified": 22,
+    "analysis": 18,
+    "tier_A": 32,
+    "with_evidence": 72
   }
 }

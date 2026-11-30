@@ -9,8 +9,8 @@
  },
  "RF03": {
   "result": "NOT_FOUND",
-  "based_on": "C-0069;C-0070;C-0071;C-0072;C-0073;C-0074",
-  "sources_checked": "OFAC Sanctions List Search 30/11/2026 (đối chứng dương ROSNEFT có kết quả); CHƯA tra EU/UN/UK."
+  "based_on": "C-0069;C-0070;C-0071;C-0072;C-0073;C-0074;C-0076;C-0077;C-0078",
+  "sources_checked": "OFAC (Mỹ) qua trang tra cứu 30/11/2026; UN, EU, UK từ tệp gốc chính thức (ngày tạo 26–29/11/2026); có đối chứng dương cho từng danh sách."
  },
  "RF04": {
   "result": "NOT_CHECKED",

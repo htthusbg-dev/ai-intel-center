@@ -68,3 +68,11 @@ def test_corroboration_is_two_way(tmp_path):
     assert propagate_corroboration(p) == 1
     st = {c.claim_id: c.status for c in read_ledger(p)}
     assert st["C-1"] == "VERIFIED" and st["C-3"] == "UNVERIFIED"
+
+
+def test_verify_quote_unicode_normalization(tmp_path):
+    from aiic.evidence import verify_quote
+    p = tmp_path / "page.txt"
+    p.write_text("tính đến hết tháng 11", encoding="utf-8")   # dạng tổ hợp
+    assert verify_quote(p, "tính đến hết tháng 11")                       # dạng dựng sẵn
+    assert not verify_quote(p, "tính đến hết tháng 12")
