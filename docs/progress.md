@@ -124,7 +124,7 @@ Chủ dự án giao 7 ca qua chat (ghi vào trang giao việc). Kết quả:
 | 4 | Ngành — bán dẫn | 20261130-ban-dan | Chờ nghiệm thu | 18 (7/6/5) | SIA + QĐ 1018/QĐ-TTg |
 | 5 | Tài chính — KBC | 20261130-kbc | Chờ nghiệm thu | (như Ca 3) | 3 con số lợi nhuận 2025 mâu thuẫn; chưa có BCTC kiểm toán gốc |
 | 6 | KCN — Quảng Trị "của KBC" | 20261130-kcn-quang-tri | Chờ nghiệm thu | 10 (4/3/3) | Tiền đề chưa đúng: KCN Quảng Trị của VSIP–Amata–Sumitomo |
-| 7 | FDI — Quảng Trị | 20261130-fdi-quang-tri | Chờ nghiệm thu | 12 (0/8/4) | Không có nguồn A truy cập được; số lũy kế mâu thuẫn |
+| 7 | FDI — Quảng Trị | 20261130-fdi-quang-tri | Chờ nghiệm thu (v2) | 17 (2/10/5) | Làm lại: mọi số liệu từ trang gốc; lũy kế 66 dự án, 4,484 tỷ USD (giám sát HĐND); sửa phạm vi 15 dự án là ngoài KKT, KCN |
 
 Tất cả 6 ca có kết quả: QA ĐẠT, xuất đủ DOCX/PDF/XLSX/PPTX, cập nhật trang giao việc và danh mục hồ sơ.
 Lĩnh vực "Đánh giá đối tác" được kiểm qua phần chấm điểm trong Ca 2.
