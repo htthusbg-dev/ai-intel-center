@@ -111,3 +111,33 @@ Ca thử: 90 claim (50 ✅, 22 ⚠️, 18 💡), QA ĐẠT. Kiểm thử: 31/31.
 | P4-03 Giao diện giao việc | ✅ | Trang riêng tư https://claude.ai/artifact/D7gtVEagkEoU9o6Nq5yDb3 (mã nguồn `ui/giao-viec.html`): giao việc 1 bước, theo dõi trạng thái, danh mục hồ sơ; `aiic/portal.py` sinh danh mục | Đọc lại dữ liệu ở quyền view/interact đạt; đã ghi việc và hồ sơ ca thử thật |
 
 Kiểm thử: 32/32.
+
+## Giai đoạn 5 — Nghiệm thu tổng thể (30/11/2026)
+
+Chủ dự án giao 7 ca qua chat (ghi vào trang giao việc). Kết quả:
+
+| Ca | Lĩnh vực | Mã việc | Trạng thái | Thông tin (✅/⚠️/💡) | Ghi chú |
+|---|---|---|---|---|---|
+| 1 | DN Trung Quốc — "Bái Xin" (Baixin 百信) | 20261130-baixin | Cần bổ sung | — | Không xác định được pháp nhân; chờ chủ dự án cho tên đầy đủ/website |
+| 2 | Thẩm định nhà đầu tư — Chery | 20261130-chery-dd | Chờ nghiệm thu | 65 (46/11/8) | Tái sử dụng 39 claim từ kho tri thức; BC giữa niên độ 2026 HKEX |
+| 3 | Doanh nghiệp — KBC | 20261130-kbc | Chờ nghiệm thu | 35 (11/17/7) | Chung hồ sơ với Ca 5 |
+| 4 | Ngành — bán dẫn | 20261130-ban-dan | Chờ nghiệm thu | 18 (7/6/5) | SIA + QĐ 1018/QĐ-TTg |
+| 5 | Tài chính — KBC | 20261130-kbc | Chờ nghiệm thu | (như Ca 3) | 3 con số lợi nhuận 2025 mâu thuẫn; chưa có BCTC kiểm toán gốc |
+| 6 | KCN — Quảng Trị "của KBC" | 20261130-kcn-quang-tri | Chờ nghiệm thu | 10 (4/3/3) | Tiền đề chưa đúng: KCN Quảng Trị của VSIP–Amata–Sumitomo |
+| 7 | FDI — Quảng Trị | 20261130-fdi-quang-tri | Chờ nghiệm thu | 12 (0/8/4) | Không có nguồn A truy cập được; số lũy kế mâu thuẫn |
+
+Tất cả 6 ca có kết quả: QA ĐẠT, xuất đủ DOCX/PDF/XLSX/PPTX, cập nhật trang giao việc và danh mục hồ sơ.
+Lĩnh vực "Đánh giá đối tác" được kiểm qua phần chấm điểm trong Ca 2.
+
+Cải tiến phát sinh trong nghiệm thu:
+- `aiic/build.py` — bộ dựng sổ bằng chứng dùng chung.
+- `capture_page(wait_ms=…)` — chờ trang tải dữ liệu bằng JavaScript.
+- `aiic/financials` — hỗ trợ báo cáo giữa niên độ (tiêu đề "INTERIM…", quy đổi số ngày theo kỳ; không kết luận tăng trưởng khi kỳ so sánh lệch).
+- `aiic/profile` — tự gắn 💡 khi dòng hồ sơ dẫn nhận định.
+- QA phát hiện mâu thuẫn bị ẩn khi tái sử dụng (Ca 2).
+
+Hạn chế / chờ chủ dự án:
+- Đẩy lên GitHub bị bộ kiểm duyệt an toàn của môi trường chặn từ lần commit KBC (các commit vẫn ở máy chủ).
+- Website KBC, VAMA, Cục Hải quan, Nhà Đầu Tư từ chối kết nối; Vietstock/Simplize cần đăng nhập — không vượt.
+- P5-02: sổ tay `docs/so-tay-su-dung.md`.
+Kiểm thử: 34/34.

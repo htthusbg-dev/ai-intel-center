@@ -1,0 +1,569 @@
+--- page 1 ---
+STATE OF THE U S
+. .
+SEMICONDUCTOR
+INDUSTRY
+20
+26
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 11
+
+--- page 2 ---
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 22
+
+--- page 3 ---
+TABLE OF CONTENTS
+5 SECTION 1: THE GLOBAL SEMICONDUCTOR MARKET
+6 GLOBAL SEMICONDUCTOR SALES
+7 U.S. MARKET SHARE
+8 DEMAND DRIVERS
+9 AI IS BUILT ON SEMICONDUCTORS
+10 SECTION 2: THE U.S. SEMICONDUCTOR ECOSYSTEM
+12 NEW SEMICONDUCTOR INVESTMENTS IN AMERICA
+13 AMERICAN SEMICONDUCTOR RESEARCH
+16 THE DOMESTIC SEMICONDUCTOR WORKFORCE
+17 SECTION 3: THE SEMICONDUCTOR SUPPLY CHAIN
+18 THE SEMICONDUCTOR TRADE – CRITICAL TO U.S.
+TECHNOLOGY LEADERSHIP
+20 SUPPLY CHAIN CHALLENGES
+21 POLICY PRIORITIES
+222000222655 SSSTTTAAATTTEEE OOOFFF TTTHHHEEE UUU...SSS... SSSEEEMMMIIICCCOOONNNDDDUUUCCCTTTOOORRR IIINNNDDDUUUSSSTTTRRRYYY 333
+
+--- page 4 ---
+INTRODUCTION
+Semiconductors are the nerve center of our digital world and
+the foundation of the AI revolution.
+In 2026, chip technology is progressing at Beyond AI, chips power a range of other
+a breathtaking pace, propelled by cutting- end uses, including communications,
+edge semiconductor research, design, and transportation, consumer electronics,
+manufacturing. The transistors embedded in industrial applications, and others.
+modern semiconductors are so
+tiny that thousands would fit across the Given the growth of the semiconductor
+width of a single human hair. As technology industry — and its strategic importance
+continues to advance, semiconductors are to both economic security and national
+delivering greater efficiency and security — policymakers should advance
+performance across the economy and initiatives to cement American leadership
+unleashing innovations that will define in chip technology. Promoting smart tax,
+America’s economic strength, national research, workforce, trade, and national
+security, and global competitiveness in the security policies will be vital to strengthening
+decades ahead. U.S. semiconductor capabilities, reinforcing
+our supply chains, and enabling the next
+Demand for semiconductors has increased generation of technological breakthroughs.
+sharply over the last couple years, with
+global chip sales projected to exceed $1.5 This report provides a snapshot of the
+trillion this year for the first time ever. semiconductor industry landscape in 2026:
+Semiconductors are the enabling technology the progress underway, the challenges that
+for artificial intelligence (AI), which is lie ahead, and the imperative of sustaining
+reshaping our economy and society, making U.S. leadership in this foundational
+entire industries more productive and technology.
+innovative, and driving major scientific
+breakthroughs. The full range of
+semiconductor technologies enable AI — from
+advanced logic to memory to analog/
+foundational chips. A single AI server rack
+contains over 4,500 packaged chips,
+accounting for 95% of its value. A single
+hyperscale data center houses 5,000 or
+more servers, contributing to historic
+demand for semiconductor technologies.
+222000222655 SSSTTTAAATTTEEE OOOFFF TTTHHHEEE UUU...SSS... SSSEEEMMMIIICCCOOONNNDDDUUUCCCTTTOOORRR IIINNNDDDUUUSSSTTTRRRYYY 444
+
+--- page 5 ---
+SECTION 1
+THE GLOBAL
+SEMICONDUCTOR
+MARKET
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 55
+
+--- page 6 ---
+SECTION 1: THE GLOBAL SEMICONDUCTOR MARKET
+GLOBAL SEMICONDUCTOR SALES
+Global semiconductor sales reached Sales of logic chips totaled $299.5 billion
+$795.6 billion in 2025, far exceeding initial in 2025, increasing by 38.8% year-on-year,
+forecasts and setting a record for the making it the largest semiconductor product
+industry. The World Semiconductor Trade category by sales. Memory products were
+Statistics (WSTS) organization projects second in sales at $230.0 billion in 2025, a
+worldwide semiconductor industry sales will 39.0% sales increase over 2024. Foundational
+increase dramatically to $1.5 trillion in 2026, chip sales remain constrained, with sales
+marking the first time industry sales exceed down 5.2% in 2025 compared to their
+$1 trillion and representing growth of 90% highest revenue total in 2022. Foundational
+from 2025. chip sales volume, however, increased
+modestly at 6.3% in 2025 compared to 2024.
+Chips enabling AI and other advanced
+applications were an overwhelming demand Regionally, annual sales in 2025 were up in
+driver for semiconductor sales in 2025, a trend Asia Pacific/All Others (45.4%), the Americas
+expected to continue in the coming years. (31.4%), China (17.9%), and Europe (6.7%),
+but were down in Japan (-4.3%).
+GLOBAL SEMICONDUCTOR SALES, 2001-2025
+$1.6 T
+$800B
+$400B
+$0
+2001 2003 2005 2007 2009 2011 2013 2015 2017 2019 2021 2023 2025
+Source: WSTS, Bluebook
+2222000022226555 SSSSTTTTAAAATTTTEEEE OOOOFFFF TTTTHHHHEEEE UUUU....SSSS.... SSSSEEEEMMMMIIIICCCCOOOONNNNDDDDUUUUCCCCTTTTOOOORRRR IIIINNNNDDDDUUUUSSSSTTTTRRRRYYYY 6666
+DSU
+'26 Projected, $1.5 T
+$1.2T
+'25, $796B
+
+--- page 7 ---
+SECTION 1: THE GLOBAL SEMICONDUCTOR MARKET
+U.S. MARKET SHARE
+Since the late 1990s, U.S.-headquartered including R&D, chip design, and advanced
+companies have maintained the top position manufacturing. This leadership drives a
+in global chip sales. The U.S. industry reached virtuous cycle of innovation: global sales
+sales of $425 billion in 2025, representing success enables robust reinvestment in
+53.4% of total global sales and the highest R&D, fueling next-generation technological
+U.S. market share since 1984. breakthroughs, in turn driving continued U.S.
+semiconductor leadership.
+U.S. companies continue to compete at the
+highest level across the full innovation stack,
+GLOBAL MARKET SHARE BY COMPANY HQ, 2025
+6%
+Americas 6%
+Korea
+7%
+EU
+Japan
+7%
+Taiwan
+China 53%
+21%
+Source: WSTS, Gartner, Omdia, and SIA estimates
+2222000022226555 SSSSTTTTAAAATTTTEEEE OOOOFFFF TTTTHHHHEEEE UUUU....SSSS.... SSSSEEEEMMMMIIIICCCCOOOONNNNDDDDUUUUCCCCTTTTOOOORRRR IIIINNNNDDDDUUUUSSSSTTTTRRRRYYYY 7777
+
+--- page 8 ---
+SECTION 1: THE GLOBAL SEMICONDUCTOR MARKET
+DEMAND DRIVERS
+Innovation in the semiconductor industry government and industry will invest a
+enables the transformative technologies cumulative total of over $4 trillion in new data
+of the future. In turn, demand for center infrastructure through 2028, of which up
+innovative new technologies — AI, 5G/6G to $2.8 trillion will be spent on semiconductors.
+communications, quantum computing, In addition, annual revenue for semiconductors
+industrial automation, robotics, healthcare deployed in AI data centers could reach over
+devices, advanced defense systems, and $1.2 trillion in 2028, a nearly tenfold increase
+many more — drives even greater demand for over four years.
+chip technologies.
+Even as semiconductor sales for
+Semiconductor sales boomed in 2025 due to communications, auto, consumer electronics,
+AI infrastructure buildout and other compute industrial applications, and government end
+end-uses, such as personal computers and uses grew in value in 2025, each accounted for a
+workstations. End-use share by revenue grew smaller share of overall semiconductor sales due
+by more than 10% for computers and AI to the explosive growth in semiconductor
+applications, signaling strong growth for the demand from AI.
+future.
+According to a recent SIA-Deloitte report, to
+meet global demand for new AI applications,
+TOTAL GLOBAL DEMAND SHARE BY END USE, 2024-2025
+PC/Computers/AI
+35%
+45.5%
+Communications
+33%
+28.7%
+Automotive
+13%
+10.9%
+Consumer Electronics
+10%
+2024
+7%
+2025
+Industrial Applications
+8%
+Source: WSTS, End-Use Survey,
+7% various years
+Government
+1%
+0.9%
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 88
+
+--- page 9 ---
+SECTION 1: THE GLOBAL SEMICONDUCTOR MARKET
+AI IS BUILT ON SEMICONDUCTORS
+Without semiconductors, there would be no AI. Today’s AI systems are built on decades of
+innovation across the entire semiconductor ecosystem. As chip technologies continue to
+advance, AI will become more capable, energy-efficient, and cost effective. Stronger AI, in
+turn, will help improve chip design, optimize manufacturing, and drive even more demand for
+the broad range of semiconductors that enable AI.
+Chips provide the base hardware layer underpinning modern AI systems and comprise a
+significant portion of the overall value in a modern AI server. According to a recent SIA-
+Deloitte report, within a modern data center a single AI server rack contains over 4,500
+packaged chips encompassing the full range of chip technologies, including:
+• Advanced logic chips, such as AI accelerators, application-specific integrated circuits
+(ASICs), field-programmable gate arrays (FPGAs), central processing units (CPUs), data
+processing units (DPUs), and networking chips;
+• Memory, such as high-bandwidth memory (HBM), dynamic and static random-access
+memory (DRAM and SRAM), and non-volatile flash memory (NAND); and
+• Analog/foundational chips, such as power chips, transceivers, controllers, and sensors
+that enable efficient energy delivery and seamless interconnection within AI servers and
+across systems.
+Semiconductors account for more than 95% of a leading AI server rack’s content value and
+more than 50% of the total capital expenditures required for building and operating an AI
+data center. As AI continues to scale, the ability to secure, design, and integrate the
+semiconductor components that comprise AI infrastructure will be just as critical as the
+compute itself.
+To promote continued American leadership in semiconductor and AI technologies,
+policymakers should adopt pro-investment, pro-innovation, and pro-trade policies to
+strengthen semiconductor research, design, and manufacturing.
+SEMICONDUCTORS UNDERPIN AI
+Chips represent 95% of
+an AI server rack's value
+and 50-70% of total
+capital expenditures
+(CapEx) for an AI data
+center, depending
+on the data center's
+specialization
+Source: SIA/Deloitte
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 99
+
+--- page 10 ---
+SECTION 2
+THE U.S.
+SEMICONDUCTOR
+ECOSYSTEM
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1100
+
+--- page 11 ---
+SECTION 2: THE U.S. SEMICONDUCTOR ECOSYSTEM
+The U.S. semiconductor industry is one of the world’s most advanced
+manufacturing and R&D sectors. The U.S. Semiconductor Ecosystem
+Map below demonstrates the breadth of the industry, showcasing current
+U.S. locations for semiconductor R&D, intellectual property and chip
+design software providers, chip design, semiconductor fabrication, and
+manufacturing by suppliers of semiconductor manufacturing equipment
+and materials.
+U.S. SEMICONDUCTOR ECOSYSTEM MAP, 2025
+Semiconductor R&D,
+Design, and Manufacturing
+Equipment Manufacturing
+Materials Production
+University R&D Partner
+Source: SIA, U.S. Semiconductor Ecosystem Map
+The semiconductor ecosystem is Maintaining and growing this ecosystem in
+pervasive in America and can be found in America — while also working to strengthen
+the vast majority of U.S. states. From complementary supply chains in allied and
+early-stage research and design to partner countries — is essential to sustaining
+manufacturing, equipment, and materials, U.S. technology leadership, strengthening
+each part of the value chain plays a critical supply chain resilience, and supporting
+role in ensuring the U.S. can develop, economic and national security.
+produce, and deliver the semiconductors
+necessary to meet growing downstream
+customer demand.
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1111
+
+--- page 12 ---
+SECTION 2: THE U.S. SEMICONDUCTOR ECOSYSTEM
+NEW SEMICONDUCTOR
+INVESTMENTS IN AMERICA
+SEMICONDUCTOR SUPPLY CHAIN INVESTMENT ANNOUNCEMENTS, 2020-2025
+Wafer Fabrication
+Equipment
+Materials
+R&D Facility
+Chip Design
+Source: SIA, America's Chip Resurgence Packaging
+The Semiconductor Investment Map above shows the recent growth of
+the American semiconductor ecosystem, highlighting more than $770
+billion in announced investments across 160 projects in 30 states since
+2020.
+As companies expand semiconductor from consumer electronics and automobiles
+production and related supply chain to AI systems and critical infrastructure. A
+capacities in the United States, the growing stronger domestic semiconductor base also
+volume of chips produced domestically mitigates vulnerabilities from supply chain
+strengthens America’s economy, enhancing disruptions and geopolitical uncertainty, while
+supply chain resilience and reinforcing complementing the industry’s globally
+national security. A stronger chips industry interconnected supply chains.
+in the U.S. supports high-paying jobs,
+drives investment across the broader Together, these company investments will
+technology and manufacturing ecosystem, help ensure the United States remains a
+and helps ensure reliable access to the global leader in semiconductor innovation
+semiconductors that power everything and advanced manufacturing for decades to
+come.
+2222000022226555 SSSSTTTTAAAATTTTEEEE OOOOFFFF TTTTHHHHEEEE UUUU....SSSS.... SSSSEEEEMMMMIIIICCCCOOOONNNNDDDDUUUUCCCCTTTTOOOORRRR IIIINNNNDDDDUUUUSSSSTTTTRRRRYYYY 11112222
+
+--- page 13 ---
+R&D EXPENDITURES, U.S.-HEADQUARTERED COMPANIES, 2001-2025
+'25, $76.8 billion
+70
+60
+50
+40
+30
+20
+10
+0
+‘01 ‘02 ‘03 ‘04 ‘05 ‘06 ‘07 ‘08 ‘09 ‘10 ‘11 ‘12 ‘13 ‘14 ‘15 ‘16 ‘17 ‘18 ‘19 ‘20 ‘21 ‘22 ‘23 ‘24
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1133
+)snoillib(
+DSU
+SECTION 2: THE U.S. SEMICONDUCTOR ECOSYSTEM
+AMERICAN SEMICONDUCTOR RESEARCH
+The semiconductor industry is one of the most research-intensive
+sectors in the world. American semiconductor companies spent
+$76.8 billion on R&D in 2025, up from $69.6 billion in 2024 and
+representing a 10.3% increase in R&D spend.
+One of the industry’s largest demand drivers Announcement (BAA) that targets ambitious,
+— chips for AI data centers — requires greater large-scale commercial research projects
+performance for accelerators, more tightly to support development of world-leading
+integrated logic and memory chips through compute capabilities across the industry
+advanced packaging, and more robust energy for companies operating in the U.S. to
+efficiency solutions. "AI at the edge," which enable companies to leap ahead of global
+involves running machine learning competition and secure enduring market
+and AI algorithms directly on local hardware leadership for the U.S.
+devices, is also a rapidly growing industry
+segment. AI at the edge requires an As demand for new and existing industry
+assortment of low-power and segments grows, R&D will be increasingly
+communications chips to meet a seemingly critical for companies to keep pace with
+endless variety of use cases, like fitness innovation and maintain their competitiveness.
+trackers, smart home systems, autonomous In fact, the industry for decades had
+and driver assisted systems (ADAS), and maintained a roughly two-year cadence for
+more. its product cycles, but companies are now
+delivering innovations faster than ever to meet
+This year, the Commerce Department’s customer demands.
+CHIPS R&D Office issued a Broad Agency
+80
+‘25
+Source: SIA, 2026 Factbook
+
+--- page 14 ---
+SECTION 2: THE U.S. SEMICONDUCTOR ECOSYSTEM
+Although the U.S. was once an unchallenged hub of innovation in the global
+landscape, governments around the world are deploying an aggressive suite
+of policies to activate public and private resources.
+For example, recent data from the on R&D now outpaces U.S. investments,
+Organisation for Economic Co-operation and particularly in later-stage development
+Development (OECD) on gross domestic work. It is essential the U.S. redouble its
+expenditure on R&D shows combined efforts to re-assert its role as the leader in
+Chinese total industry and government spend advanced technology development.
+TOTAL R&D SPEND BY COUNTRY
+0
+‘15 ‘16 ‘17 ‘18 ‘19 ‘20 ‘21 ‘22 ‘23 ‘24
+Source: Organisation for Economic Co-operation and Development (OECD), OECD Data Explorer, July 10, 2026
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1144
+)snoillib(
+DSU
+900.000
+800.000
+700.000
+600.000
+500.000
+400.000
+300.000
+200.000
+100.000
+United States China Japan Korea Taiwan
+
+--- page 15 ---
+SECTION 2: THE U.S. SEMICONDUCTOR ECOSYSTEM
+As companies continue to drive cutting- favorable tax structures to facilitate
+edge innovations and build the innovation, and a robust stream of basic
+technologies of the future, it is vital they science programs to expand the industry’s
+have reliable access to top-tier talent, innovation pipeline.
+strong intellectual property protection,
+R&D EXPENDITURES AS A PERCENTAGE OF SALES
+R&D by Industry Semiconductor R&D by Economy
+Pharmaceuticals & Biotechnology U.S.
+18.5% 15.0%
+Software & Computer Services Europe*
+13.2% 14.6%
+Semiconductors South Korea
+12.7% 10.6%
+Semiconductor Manufacturing Equipment China
+11.2% 10.0%
+Consumer Electronics Japan
+5.8% 8.5%
+Mobile Telecom Taiwan
+4.0% 8.1%
+Source: EU Commission, EU Industrial R&D Investment Scoreboard 2025, December 22, 2025; SIA analysis
+* The EU Scoreboard's definition of Europe excludes Switzerland & the UK
+222000222665 SSSTTTAAATTTEEE OOOFFF TTTHHHEEE UUU...SSS... SSSEEEMMMIIICCCOOONNNDDDUUUCCCTTTOOORRR IIINNNDDDUUUSSSTTTRRRYYY 111555
+
+--- page 16 ---
+SECTION 2: THE U.S. SEMICONDUCTOR ECOSYSTEM
+THE DOMESTIC
+SEMICONDUCTOR WORKFORCE
+The U.S. semiconductor industry accounts for about 342,000 direct
+jobs and nearly 2 million additional indirect and induced U.S. jobs.
+ONE
+...THAT’S NEARLY
+U.S. semiconductor
+job supports 2,000,000
+5 7
+.
+ADDITIONAL
+jobs in other parts AMERICAN JOBS
+in the U.S. economy...
+A skilled domestic workforce is vital to maintaining U.S. leadership
+in semiconductors.
+Today, the chip industry directly employs The availability of workers with the necessary
+around 342,000 people across chip design, skills is a precondition for the success of the
+electronic design automation (EDA), domestic semiconductor industry, and action
+semiconductor fabrication, and equipment to expand the talent pipeline is necessary for
+production. Beyond that, semiconductors the continued success of the domestic
+power more than 300 downstream industries. semiconductor industry. To address this talent
+According to analysis by the Commerce challenge, government and industry should
+Department’s Bureau of Industry and Security work together to build on our industry’s
+(BIS), average salaries in the semiconductor longstanding workforce development efforts,
+industry are over 30% higher than average accelerate and expand the pipeline of STEM
+salaries for similar jobs in other fields. graduates in America, and advance targeted
+immigration reforms that enable the
+As America’s semiconductor ecosystem semiconductor industry to attract and retain
+continues to expand, an increasing number talent.
+of qualified workers are needed to maintain
+America’s global competitiveness. According A competitive domestic workforce and resilient
+to a 2024 SIA-Oxford Economics study, the manufacturing capabilities are critical to U.S.
+United States faces a significant shortage of semiconductors leadership.
+technicians, computer scientists, and engineers.
+The report finds a projected shortfall of 67,000
+of these workers in the semiconductor industry
+by 2030 and a gap of 1.4 million such workers
+throughout the broader U.S. economy.
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1156
+
+--- page 17 ---
+SECTION 3
+THE SEMICONDUCTOR
+SUPPLY CHAIN
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1166
+
+--- page 18 ---
+THE U.S. SEMICONDUCTOR TRADE
+U.S. TRADE SURPLUS IN SEMICONDUCTORS, 1997-2025
+1997 1998 199920002001200220032004200520062007200820092010 2011 2012 2013 2014 2015 2016 2017 2018 20192020 2021 202220232024
+Source: USITC, DataWeb, accessed on March 4, 2025.
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY
+)snoillib(
+DSU
+SECTION 3: THE SEMICONDUCTOR SUPPLY CHAIN
+The U.S. semiconductor industry’s success is semiconductor production in America
+reliant on international sales. In 2025, over is cost-effective so U.S. companies can
+70% of U.S.-headquartered semiconductor compete and and win in global markets. The
+companies’ revenue came from international United States must pursue trade
+sales, while over 85% of all semiconductors negotiations and other economic measures
+sold were shipped outside the United and initiatives that boost downstream
+States. As the domestic chip manufacturing demand and increase the market base for
+buildout continues, it is critical to ensure U.S. chips around the world.
+BASED ON HARMONIZED SCHEDULE HEADINGS 8541 (EXCLUDING SOLAR PRODUCTS) AND 8542
+$25
+$20 '25, $9.93 billion
+$15
+$10
+$5
+$0
+2025
+2026 STATE OF THE U.S. SEMICONDUCTOR INDUSTRY 111778
+
+--- page 19 ---
+SECTION 3: THE SEMICONDUCTOR SUPPLY CHAIN
+In 2025, U.S. semiconductor exports totaled $57.8 billion, ranking
+sixth among U.S. export categories behind aircraft, refined oil, crude oil, non-
+ferrous metals, and natural gas. The U.S. semiconductor industry maintains a
+a trade surplus with most of our trading partners, including China.
+Looking ahead, U.S. semiconductor companies As chip firms continue to invest in the United
+are positioned for strong growth, supported States, government policies that facilitate
+by expanding domestic capacity and sales to foreign markets will be critical.
+significant domestic investment across the
+semiconductor ecosystem.
+U.S. SEMICONDUCTOR EXPORTS
+BASED ON TOTAL EXPORTS USING NAICS NATIONAL INDUSTRY CODES
+Aircraft Refined Oil Crude Oil
+$152.8B $115.2B $99.7B
+Non-Ferrous Metal Natural Gas Semiconductors
+$89.4B $82.5B $57.8B
+Source: USITC, Imports by NAICS Commodity Code, Accesed Feb 26, 2026.
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1189
+
+--- page 20 ---
+SECTION 3: THE SEMICONDUCTOR SUPPLY CHAIN
+SUPPLY CHAIN CHALLENGES
+Semiconductor supply chains are globally intertwined and complex.
+Recent disruptions to key upstream inputs have created challenges for the
+semiconductor industry in the U.S. and globally.
+In recent years, the global supply chain rare earth elements and magnets are
+supporting the semiconductor industry has impacting chip manufacturers around the
+faced a number of disruptions due to natural world. In addition, accelerating demand
+disasters, regional conflicts, supply and forecasts have created supply/demand
+demand imbalances, as well as trade imbalances and led to unanticipated
+restrictions on critical materials and inputs. shortages in upstream inputs and
+As U.S. companies invest in new domestic manufacturing equipment. Similarly,
+semiconductor manufacturing capacity, foundational chip overcapacity in China is
+supply disruptions for critical upstream distorting the market and depressing prices.
+inputs may impede these efforts and delay
+project timelines. To meet the challenges of today and
+tomorrow, it is crucial for the U.S. government
+For example, disruptions in the Strait of and semiconductor industry to invest in supply
+Hormuz are constraining supply for Naphtha, chain resilience. A combination of strategies —
+an important source for high-purity such as investing in new sources of supply for
+chemicals in semiconductor manufacturing, critical inputs at home and in friendly
+and helium, which is used in the lithography countries, stockpiling, and increasing R&D
+process. funding for materials science and recycling
+technologies — are needed to secure and
+Likewise, China's restrictions on the exports diversify the critical upstream inputs the U.S.
+of critical minerals, such as gallium, semiconductor ecosystem depends on.
+germanium, indium phosphide, and a range of
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 1290
+
+--- page 21 ---
+POLICY PRIORITIES
+SEMICONDUCTOR MANUFACTURING INCENTIVES
+& R&D INVESTMENTS:
+Advance incentives for U.S. chipmaking and investments in American
+innovation so the industry can remain globally competitive
+TAX:
+Ensure the U.S. remains a competitive tax destination to invest
+in semiconductor research, design, and manufacturing
+RESEARCH:
+Support existing R&D initiatives and grow federal investment in
+semiconductor research and basic research across the physical
+sciences to enable U.S. technology leadership and win
+technologies of the future
+WORKFORCE AND IMMIGRATION:
+Grow the talent pipeline by developing, attracting, and
+retaining a high-skilled workforce
+TRADE & SUPPLY CHAIN RESILIENCE:
+Pursue coordinated trade policies with partner governments to
+create new demand for U.S. semiconductors, and advance
+measures to address non-market and market-distorting practices
+EXPORT CONTROLS & TECHNOLOGY RESTRICTIONS: Ensure
+policies are carefully calibrated, targeted, coordinated with key
+supplier nations, and facilitative of trade among trusted allies
+ENVIRONMENTAL & ENERGY REGULATION:
+Streamline regulatory approvals to promote innovation and
+industry growth, protect workers and the environment, and
+support American energy strength domestically and around the
+world
+222000222665 SSSTTTAAATTTEEE OOOFFF TTTHHHEEE UUU...SSS... SSSEEEMMMIIICCCOOONNNDDDUUUCCCTTTOOORRR IIINNNDDDUUUSSSTTTRRRYYY 221
+
+--- page 22 ---
+METHODOLOGY
+This report is based on data developed independently by the Semiconductor Industry
+Association and in conjunction with the Boston Consulting Group, Deloitte, and Oxford
+Economics. Figures pertaining to the industry’s employment are based on data from the
+U.S. Census Bureau and the U.S. Department of Labor. Figures regarding the industry’s
+international trade activity are based on an analysis of official U.S. government trade data
+from the U.S. international Trade Commission. Figures regarding industry manufacturing,
+capacity, and capital spending are based on data from TechInsights, New York University,
+McKinsey, The Economist, Tokyo Electron, J.P. Morgan, and IC Insights. Market data is based
+on World Semiconductor Trade Statistics data. Industry R&D data is based on company
+financial reports, as well as data from New York University. Lastly, data for the industry job
+multiplier, GDP contribution, and labor income are based on an Input-Output model developed
+by IMPLAN.
+ABOUT SIA
+The Semiconductor Industry Association (SIA) is the voice of the semiconductor industry, one
+of America’s top export industries and a key driver of America’s economic strength, national
+security, and global competitiveness. Semiconductors—the tiny chips that enable modern
+technologies—power incredible products and services that have transformed our lives and our
+economy. The U.S. semiconductor industry is a major economic force, employing over a third of
+a million workers and generating $425 billion in sales in 2025.
+SIA represents 99% of the U.S. semiconductor industry by revenue and nearly two-thirds of
+non-U.S. chip firms. Through this coalition, SIA seeks to strengthen leadership of
+semiconductor manufacturing, design, and research by working with Congress, the
+Administration, and key industry stakeholders around the world to encourage policies that fuel
+innovation, propel business, and drive international competition. Learn more at
+semiconductors.org.
+222000222665 SSSTTTAAATTTEEE OOOFFF TTTHHHEEE UUU...SSS... SSSEEEMMMIIICCCOOONNNDDDUUUCCCTTTOOORRR IIINNNDDDUUUSSSTTTRRRYYY 221122
+
+--- page 23 ---
+22002265 SSTTAATTEE OOFF TTHHEE UU..SS.. SSEEMMIICCOONNDDUUCCTTOORR IINNDDUUSSTTRRYY 2222
