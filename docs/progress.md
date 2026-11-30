@@ -101,3 +101,13 @@ Chủ dự án duyệt mở thêm 19 tên miền (nguồn ngành, danh sách tr�
 
 Lỗi phát hiện và sửa: chuẩn hóa Unicode NFC khi kiểm trích dẫn (web tiếng Việt dùng dấu tổ hợp). Tesseract vẫn chưa cài (không cần cho luồng đọc ảnh bằng Claude).
 Ca thử: 90 claim (50 ✅, 22 ⚠️, 18 💡), QA ĐẠT. Kiểm thử: 31/31.
+
+## Giai đoạn 4 — Xuất bản, kho tri thức, giao diện (30/11/2026)
+
+| Mã | Trạng thái | Kết quả | Kiểm chứng |
+|---|---|---|---|
+| P4-01 PDF & PPTX | ✅ | `aiic/design.py`: DOCX/PDF có trang bìa, mục lục, đầu/chân trang số trang, bảng tô màu, phụ lục nguồn; PPTX 16:9 có bìa, slide chỉ số, chương trình, bảng gốc PowerPoint, tự chia slide | Kiểm tra trực quan bản PDF (22 trang) và PPTX (41 slide); tiếng Việt + chữ Hán + nhãn ✅⚠️💡 hiển thị đúng; đã sửa 4 lỗi bố cục |
+| P4-02 Kho tri thức | ✅ | `aiic/kb.py`: lưu toàn bộ claim, tìm lại, `reuse` sang nhiệm vụ mới, TTL theo loại (trừng phạt 30 ngày, số liệu 180, định danh 365) | Test: tái sử dụng không chép nhận định, hạ trạng thái claim quá hạn và claim xác minh chéo, không nhân bản khi chạy lại |
+| P4-03 Giao diện giao việc | ✅ | Trang riêng tư https://claude.ai/artifact/D7gtVEagkEoU9o6Nq5yDb3 (mã nguồn `ui/giao-viec.html`): giao việc 1 bước, theo dõi trạng thái, danh mục hồ sơ; `aiic/portal.py` sinh danh mục | Đọc lại dữ liệu ở quyền view/interact đạt; đã ghi việc và hồ sơ ca thử thật |
+
+Kiểm thử: 32/32.

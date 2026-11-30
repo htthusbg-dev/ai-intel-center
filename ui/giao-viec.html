@@ -1,0 +1,300 @@
+<title>AIIC Giao việc</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Bố cục: một cột làm việc — giao việc ở trên, việc đang theo dõi ở giữa, danh mục hồ sơ ở dưới; màu lấy từ nhận diện báo cáo AIIC (xanh navy + xanh thép). */
+:root {
+  --bg: #f5f7fb; --surface: #ffffff; --ink: #14223d; --muted: #5b6780; --line: #d9e0ec;
+  --brand: #1f3864; --accent: #2e75b6; --accent-soft: #e6eef8;
+  --ok: #3b7d3a; --ok-soft: #e5f2e3; --warn: #a06c00; --warn-soft: #fbf1d9; --idea: #2e75b6; --idea-soft: #e6eef8;
+  --danger: #b3261e; --danger-soft: #fbe5e3;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1522; --surface: #161f31; --ink: #e4eaf5; --muted: #9aa7bf; --line: #2a3650;
+  --brand: #a9c3ef; --accent: #6ea8e6; --accent-soft: #1c2c47;
+  --ok: #8fd08b; --ok-soft: #1c3320; --warn: #f0c060; --warn-soft: #3a2f14; --idea: #6ea8e6; --idea-soft: #1c2c47;
+  --danger: #f2a39d; --danger-soft: #3d1d1b; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1522; --surface: #161f31; --ink: #e4eaf5; --muted: #9aa7bf; --line: #2a3650;
+  --brand: #a9c3ef; --accent: #6ea8e6; --accent-soft: #1c2c47;
+  --ok: #8fd08b; --ok-soft: #1c3320; --warn: #f0c060; --warn-soft: #3a2f14; --idea: #6ea8e6; --idea-soft: #1c2c47;
+  --danger: #f2a39d; --danger-soft: #3d1d1b; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); font-weight: 700; color: var(--brand); text-wrap: balance; }
+h2 { margin: 0; font-size: 19px; font-weight: 600; color: var(--brand); }
+.lead { margin: 0; color: var(--muted); max-width: 65ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hint { color: var(--muted); font-size: 13px; }
+
+form.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 500; font-size: 14px; }
+textarea, select, input[type="date"], input[type="text"] {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
+textarea { min-height: 96px; resize: vertical; }
+textarea:focus-visible, select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+legend { font-weight: 500; font-size: 14px; padding: 0; margin-bottom: 6px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--bg); cursor: pointer; }
+.chk input { accent-color: var(--accent); }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.ex { font: inherit; font-size: 13px; border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.ex:hover { color: var(--accent); border-color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+button.primary { font: 600 15px var(--font-body); background: var(--brand); color: var(--surface); border: 0; border-radius: 8px; padding: 11px 20px; cursor: pointer; }
+button.primary:disabled { opacity: .55; cursor: not-allowed; }
+#formMsg { font-size: 14px; }
+#formMsg.ok { color: var(--ok); } #formMsg.err { color: var(--danger); }
+
+.list { display: grid; gap: 10px; }
+.task { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 6px; min-width: 0; }
+.task[data-status="Mới"] { border-left-color: var(--accent); }
+.task[data-status="Đang làm"] { border-left-color: var(--warn); }
+.task[data-status="Chờ nghiệm thu"] { border-left-color: var(--idea); }
+.task[data-status="Hoàn thành"] { border-left-color: var(--ok); }
+.task[data-status="Cần bổ sung"] { border-left-color: var(--danger); }
+.task-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.task-req { font-weight: 600; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 13px; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; }
+.pill { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; white-space: nowrap; background: var(--accent-soft); color: var(--accent); }
+.pill[data-s="Đang làm"] { background: var(--warn-soft); color: var(--warn); }
+.pill[data-s="Chờ nghiệm thu"] { background: var(--idea-soft); color: var(--idea); }
+.pill[data-s="Hoàn thành"] { background: var(--ok-soft); color: var(--ok); }
+.pill[data-s="Cần bổ sung"] { background: var(--danger-soft); color: var(--danger); }
+.note { background: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 14px; overflow-wrap: anywhere; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { font: inherit; font-size: 13px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--brand); color: var(--surface); border-color: var(--brand); }
+
+.cat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.cat h3 { margin: 0; font-size: 16px; color: var(--ink); text-wrap: balance; }
+.bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.bar span { display: block; height: 100%; }
+.b-ok { background: var(--ok); } .b-warn { background: var(--warn); } .b-idea { background: var(--idea); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
+ul.sum { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 18px; color: var(--muted); font-size: 14px; background: var(--surface); }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (prefers-reduced-motion: no-preference) { .task, .cat { transition: border-color .2s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">AI Business &amp; Investment Intelligence Center</span>
+    <h1>Giao việc nghiên cứu</h1>
+    <p class="lead">Nhập tên doanh nghiệp, website, mã số thuế, tên ngành hoặc khu công nghiệp. Hệ thống nhận diện loại nghiệp vụ, lập kế hoạch, thu thập có bằng chứng, kiểm soát chất lượng rồi trả báo cáo để anh/chị nghiệm thu.</p>
+  </header>
+
+  <section aria-labelledby="h-new">
+    <div class="sec-head"><h2 id="h-new">Giao việc mới</h2><span class="hint">Mỗi yêu cầu nhận một mã việc dạng YYYYMMDD-tên-ngắn</span></div>
+    <form class="card" id="taskForm" novalidate>
+      <label for="f-request">Yêu cầu nghiên cứu
+        <textarea id="f-request" required placeholder="Ví dụ: Thẩm định Tập đoàn ABC trước khi ký hợp tác; hoặc: Hồ sơ KCN VSIP Bắc Ninh 2; hoặc: Thị trường linh kiện ô tô Việt Nam"></textarea>
+      </label>
+      <div class="examples" aria-label="Gợi ý nhanh">
+        <button type="button" class="ex" data-ex="Nghiên cứu doanh nghiệp: ">Doanh nghiệp</button>
+        <button type="button" class="ex" data-ex="Thẩm định nhà đầu tư: ">Thẩm định nhà đầu tư</button>
+        <button type="button" class="ex" data-ex="Hồ sơ khu công nghiệp: ">Khu công nghiệp</button>
+        <button type="button" class="ex" data-ex="Nghiên cứu doanh nghiệp Trung Quốc (简体/繁體): ">Doanh nghiệp Trung Quốc</button>
+        <button type="button" class="ex" data-ex="Ngành và thị trường: ">Ngành &amp; thị trường</button>
+      </div>
+      <div class="row">
+        <label for="f-kind">Loại nghiệp vụ
+          <select id="f-kind">
+            <option>Tự nhận diện</option>
+            <option>Nghiên cứu doanh nghiệp</option>
+            <option>Ngành &amp; thị trường</option>
+            <option>Phân tích tài chính</option>
+            <option>Thẩm định nhà đầu tư</option>
+            <option>Khu công nghiệp</option>
+            <option>FDI &amp; xúc tiến đầu tư</option>
+            <option>Đánh giá đối tác</option>
+            <option>Doanh nghiệp Trung Quốc</option>
+          </select>
+        </label>
+        <label for="f-priority">Mức ưu tiên
+          <select id="f-priority"><option>Bình thường</option><option>Gấp</option><option>Theo dõi định kỳ</option></select>
+        </label>
+        <label for="f-deadline">Hạn mong muốn
+          <input type="date" id="f-deadline">
+        </label>
+      </div>
+      <fieldset>
+        <legend>Định dạng đầu ra</legend>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="fmt-docx" value="DOCX" checked>Word</label>
+          <label class="chk"><input type="checkbox" id="fmt-pdf" value="PDF" checked>PDF</label>
+          <label class="chk"><input type="checkbox" id="fmt-xlsx" value="XLSX" checked>Excel</label>
+          <label class="chk"><input type="checkbox" id="fmt-pptx" value="PPTX">PowerPoint</label>
+        </div>
+      </fieldset>
+      <label for="f-notes">Ghi chú cho người thực hiện (không bắt buộc)
+        <input type="text" id="f-notes" placeholder="Ví dụ: tập trung cổ đông và kiện tụng; bỏ qua phần thị trường">
+      </label>
+      <div class="actions">
+        <button type="submit" class="primary" id="f-submit">Giao việc</button>
+        <span id="formMsg" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="h-tasks">
+    <div class="sec-head"><h2 id="h-tasks">Việc đã giao</h2>
+      <div class="filters" role="group" aria-label="Lọc theo trạng thái" id="filters">
+        <button type="button" data-f="all" aria-pressed="true">Tất cả</button>
+        <button type="button" data-f="open" aria-pressed="false">Đang mở</button>
+        <button type="button" data-f="Chờ nghiệm thu" aria-pressed="false">Chờ nghiệm thu</button>
+        <button type="button" data-f="Hoàn thành" aria-pressed="false">Hoàn thành</button>
+      </div>
+    </div>
+    <div class="list" id="taskList"><div class="empty" id="taskEmpty">Đang tải danh sách việc…</div></div>
+  </section>
+
+  <section aria-labelledby="h-cat">
+    <div class="sec-head"><h2 id="h-cat">Hồ sơ đã nghiên cứu</h2><span class="hint">Kho tri thức: dùng lại khi nghiên cứu đối tượng cũ</span></div>
+    <div class="list" id="catList"><div class="empty" id="catEmpty">Đang tải danh mục hồ sơ…</div></div>
+  </section>
+
+  <footer>
+    <div>✅ Đã xác minh: ≥1 nguồn hạng A hoặc ≥2 nguồn hạng B độc lập · ⚠️ Chưa xác minh: 1 nguồn B/C hoặc nguồn mâu thuẫn · 💡 Nhận định: suy luận có dẫn căn cứ.</div>
+    <div>Việc mới được nhận khi Claude bắt đầu phiên làm việc tiếp theo trong dự án AIIC. Báo cáo, sổ bằng chứng và tài liệu gốc lưu trong repo GitHub riêng tư của dự án.</div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const STATUSES = ["Mới", "Đang làm", "Chờ nghiệm thu", "Cần bổ sung", "Hoàn thành"];
+  const $ = (id) => document.getElementById(id);
+  let db = null, user = null, tasks = [], filter = "all";
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+  const fmtDate = (iso) => { try { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }); } catch { return ""; } };
+
+  document.querySelectorAll(".ex").forEach(b => b.addEventListener("click", () => {
+    const t = $("f-request"); t.value = b.dataset.ex + t.value.replace(/^[^:]*:\s*/, ""); t.focus();
+  }));
+
+  $("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderTasks();
+  });
+
+  function renderTasks() {
+    const box = $("taskList"); box.replaceChildren();
+    const shown = tasks.filter(t => filter === "all" ? true : filter === "open" ? !["Hoàn thành"].includes(t.status) : t.status === filter);
+    if (!shown.length) {
+      box.append(el("div", "empty", tasks.length ? "Không có việc nào ở trạng thái này." : "Chưa có việc nào. Nhập yêu cầu ở trên và bấm Giao việc — việc sẽ xuất hiện ở đây kèm trạng thái."));
+      return;
+    }
+    for (const t of shown) {
+      const card = el("article", "task"); card.dataset.status = STATUSES.includes(t.status) ? t.status : "Mới";
+      const top = el("div", "task-top");
+      top.append(el("div", "task-req", t.request || "(không có nội dung)"));
+      const pill = el("span", "pill", t.status || "Mới"); pill.dataset.s = t.status || "Mới"; top.append(pill);
+      card.append(top);
+      const meta = el("div", "meta");
+      meta.append(el("span", null, t.kind || "Tự nhận diện"));
+      meta.append(el("span", null, "Ưu tiên: " + (t.priority || "Bình thường")));
+      if (Array.isArray(t.formats) && t.formats.length) meta.append(el("span", null, t.formats.join(" · ")));
+      if (t.deadline) meta.append(el("span", null, "Hạn: " + t.deadline));
+      meta.append(el("span", null, "Giao lúc " + fmtDate(t.created_at)));
+      if (t.project_code) meta.append(el("span", "mono", t.project_code));
+      card.append(meta);
+      if (t.notes) card.append(el("div", "meta", "Ghi chú: " + t.notes));
+      if (t.result_note) card.append(el("div", "note", t.result_note));
+      box.append(card);
+    }
+  }
+
+  function renderCatalog(items) {
+    const box = $("catList"); box.replaceChildren();
+    if (!items.length) { box.append(el("div", "empty", "Chưa có hồ sơ nào trong danh mục. Mỗi nghiên cứu hoàn thành sẽ được thêm vào đây kèm thống kê xác minh.")); return; }
+    for (const c of items) {
+      const card = el("article", "cat");
+      const top = el("div", "task-top");
+      top.append(el("h3", null, c.title || c.code));
+      const qa = el("span", "pill", c.qa === "ĐẠT" ? "QA đạt" : "Bản nháp"); qa.dataset.s = c.qa === "ĐẠT" ? "Hoàn thành" : "Cần bổ sung"; top.append(qa);
+      card.append(top);
+      const meta = el("div", "meta");
+      meta.append(el("span", "mono", c.code || ""));
+      if (c.date) meta.append(el("span", null, "Cập nhật " + c.date));
+      if (Array.isArray(c.formats)) meta.append(el("span", null, c.formats.join(" · ")));
+      card.append(meta);
+      const s = c.stats || {}; const tot = Number(s.total) || 0;
+      if (tot) {
+        const bar = el("div", "bar"); bar.setAttribute("role", "img");
+        bar.setAttribute("aria-label", `${s.verified} đã xác minh, ${s.unverified} chưa xác minh, ${s.analysis} nhận định trên tổng ${tot}`);
+        [["b-ok", s.verified], ["b-warn", s.unverified], ["b-idea", s.analysis]].forEach(([k, v]) => { const sp = el("span", k); sp.style.width = (100 * (Number(v) || 0) / tot) + "%"; bar.append(sp); });
+        card.append(bar);
+        const lg = el("div", "legend");
+        lg.append(el("span", null, `${tot} thông tin`), el("span", null, `✅ ${s.verified}`), el("span", null, `⚠️ ${s.unverified}`), el("span", null, `💡 ${s.analysis}`), el("span", null, `Nguồn hạng A: ${s.tierA ?? "—"}`));
+        card.append(lg);
+      }
+      if (Array.isArray(c.summary) && c.summary.length) { const ul = el("ul", "sum"); c.summary.slice(0, 6).forEach(x => ul.append(el("li", null, x))); card.append(ul); }
+      if (Array.isArray(c.entities) && c.entities.length) { const ch = el("div", "chips"); c.entities.slice(0, 8).forEach(x => ch.append(el("span", "chip", x))); card.append(ch); }
+      if (c.repo_path) card.append(el("div", "meta mono", "Repo: " + c.repo_path));
+      box.append(card);
+    }
+  }
+
+  function showLoadProblem(which, msg) { const box = $(which); box.replaceChildren(el("div", "empty", msg)); }
+
+  $("taskForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = $("formMsg"); msg.className = ""; msg.textContent = "";
+    const request = $("f-request").value.trim();
+    if (request.length < 3) { msg.className = "err"; msg.textContent = "Nhập yêu cầu nghiên cứu (ít nhất vài chữ)."; $("f-request").focus(); return; }
+    if (!db) { msg.className = "err"; msg.textContent = "Chưa kết nối được nơi lưu việc. Hãy đăng nhập claude.ai rồi mở lại trang."; return; }
+    const formats = ["fmt-docx", "fmt-pdf", "fmt-xlsx", "fmt-pptx"].map($).filter(x => x.checked).map(x => x.value);
+    const btn = $("f-submit"); btn.disabled = true;
+    try {
+      const by = user ? await user.id().catch(() => null) : null;
+      await db.collection("tasks").add({
+        request, kind: $("f-kind").value, priority: $("f-priority").value, deadline: $("f-deadline").value || "",
+        formats, notes: $("f-notes").value.trim(), status: "Mới", result_note: "", project_code: "",
+        created_at: new Date().toISOString(), created_by: by || ""
+      });
+      $("taskForm").reset(); ["fmt-docx", "fmt-pdf", "fmt-xlsx"].forEach(id => $(id).checked = true);
+      msg.className = "ok"; msg.textContent = "Đã giao việc. Claude sẽ nhận việc này ở phiên làm việc tiếp theo.";
+    } catch (err) {
+      msg.className = "err";
+      msg.textContent = err && err.code === "permission_denied" ? "Tài khoản này chỉ được xem, không được giao việc." :
+        err && err.code === "quota_exceeded" ? "Kho lưu việc đã đầy. Báo Claude dọn các việc đã hoàn thành." :
+        "Chưa lưu được việc. Kiểm tra kết nối rồi bấm Giao việc lần nữa.";
+    } finally { btn.disabled = false; }
+  });
+
+  (async () => {
+    const c = window.claude;
+    if (!c || !c.use) { showLoadProblem("taskList", "Trang cần mở trên claude.ai để giao và theo dõi việc."); showLoadProblem("catList", "Danh mục hồ sơ hiển thị khi mở trên claude.ai."); return; }
+    [db, user] = await Promise.all([c.use("db"), c.use("user")]);
+    if (!db) { showLoadProblem("taskList", "Chưa kết nối được nơi lưu việc. Hãy đăng nhập claude.ai rồi mở lại trang."); showLoadProblem("catList", "Danh mục hồ sơ cần đăng nhập để xem."); return; }
+    const timers = {
+      t: setTimeout(() => showLoadProblem("taskList", "Danh sách việc tải chậm. Kiểm tra kết nối mạng."), 10000),
+      c: setTimeout(() => showLoadProblem("catList", "Danh mục hồ sơ tải chậm. Kiểm tra kết nối mạng."), 10000)
+    };
+    db.collection("tasks").orderBy("created_at", "desc").limit(200).onSnapshot(
+      (snap) => { clearTimeout(timers.t); tasks = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderTasks(); },
+      () => { clearTimeout(timers.t); showLoadProblem("taskList", "Không tải được danh sách việc. Tải lại trang để thử lại."); });
+    db.collection("catalog").orderBy("date_sort", "desc").limit(100).onSnapshot(
+      (snap) => { clearTimeout(timers.c); renderCatalog(snap.docs.map(d => ({ id: d.id, ...d.data() }))); },
+      () => { clearTimeout(timers.c); showLoadProblem("catList", "Không tải được danh mục hồ sơ. Tải lại trang để thử lại."); });
+  })();
+})();
+</script>

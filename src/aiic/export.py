@@ -23,6 +23,7 @@ from openpyxl.utils import get_column_letter
 from pptx import Presentation
 from pptx.util import Inches, Pt as PPt
 
+from . import design
 from .ledger import read_ledger
 from .qa import TAG, run_qa
 
@@ -283,7 +284,8 @@ def export(pdir: str | Path, formats=("docx", "xlsx", "pdf", "pptx"), draft: boo
     base = outdir / (pdir.name + ("-DRAFT" if draft else ""))
     res = {}
     if "docx" in formats or "pdf" in formats:
-        to_docx(pdir, blocks, claims, base.with_suffix(".docx"), draft, title)
+        design.build_docx(base.with_suffix(".docx"), blocks, claims, design.meta_for(pdir, title, qa["stats"]),
+                          lambda t: _render_tags(t, claims), draft, DRAFT_MARK)
         res["docx"] = base.with_suffix(".docx")
     if "pdf" in formats:
         res["pdf"] = to_pdf(res["docx"], outdir)
@@ -291,7 +293,8 @@ def export(pdir: str | Path, formats=("docx", "xlsx", "pdf", "pptx"), draft: boo
         to_xlsx(pdir, claims, qa, base.with_suffix(".xlsx"), draft, title)
         res["xlsx"] = base.with_suffix(".xlsx")
     if "pptx" in formats:
-        to_pptx(blocks, claims, qa, base.with_suffix(".pptx"), draft, title)
+        design.build_pptx(base.with_suffix(".pptx"), blocks, claims, design.meta_for(pdir, title, qa["stats"]),
+                          lambda t: _render_tags(t, claims), draft, DRAFT_MARK)
         res["pptx"] = base.with_suffix(".pptx")
     return res
 

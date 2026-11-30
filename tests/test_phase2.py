@@ -153,3 +153,31 @@ def test_sanctions_matching_logic():
     assert screen("Geleximco", recs) == []
     assert screen("Công ty Cổ phần Ngân hàng Melli", recs) == []                                   # 1/2 từ khóa → không đủ
     assert len(screen("中国某某公司", recs)) == 1
+
+
+def test_kb_reuse_and_staleness(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    from aiic.kb import ingest, reuse, stale
+    from aiic.ledger import read_ledger, validate_ledger
+    db = tmp_path / "kb.sqlite"
+    old = create_project("Dự án cũ", "old", root=tmp_path)
+    lg = old / "ledger.csv"
+    add_claim(lg, entity="Công ty X", statement="Công ty X niêm yết mã ABC", source_url="https://a.gov/x", source_tier="A",
+              status="VERIFIED", accessed_at="2026-01-01T09:00:00+07:00")
+    add_claim(lg, entity="Công ty X", statement="Doanh thu Công ty X 100 tỷ", value="100", unit="tỷ đồng", period="2025",
+              source_url="https://a.gov/y", source_tier="A", status="VERIFIED", accessed_at="2026-01-01T09:00:00+07:00")
+    add_claim(lg, entity="Công ty X", statement="Báo B xác nhận", source_url="https://b.vn/z", source_tier="B",
+              status="VERIFIED", corroborated_by="C-0001", accessed_at="2026-11-01T09:00:00+07:00")
+    add_claim(lg, entity="Công ty X", statement="Nhận định", status="ANALYSIS", based_on="C-0001")
+    ingest(old, db)
+    now = datetime(2026, 11, 30, tzinfo=timezone(timedelta(hours=7)))
+    assert len(stale(db, now)) == 1                                  # chỉ số liệu doanh thu (>180 ngày)
+    new = create_project("Dự án mới", "new", root=tmp_path)
+    st = reuse("Công ty X", new, db, now)
+    assert st == {"copied": 3, "stale": 1, "downgraded": 1, "skipped": 0}   # không chép nhận định
+    c = {x.statement: x for x in read_ledger(new / "ledger.csv")}
+    assert c["Công ty X niêm yết mã ABC"].status == "VERIFIED"       # hạng A, còn hạn
+    assert c["Doanh thu Công ty X 100 tỷ"].status == "UNVERIFIED" and "QUÁ HẠN" in c["Doanh thu Công ty X 100 tỷ"].notes
+    assert c["Báo B xác nhận"].status == "UNVERIFIED"                 # đối chứng không đi kèm
+    assert validate_ledger(new / "ledger.csv") == {}
+    assert reuse("Công ty X", new, db, now)["copied"] == 0            # chạy lại không nhân bản
