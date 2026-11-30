@@ -65,6 +65,17 @@ r1 = b.page("F05", QT, "Kết quả giám sát: còn 151 dự án chậm tiến 
 r2 = b.page("F04", QT, "Ngoài KKT, KCN: 38 dự án chậm tiến độ chưa được giao đất, cho thuê đất (một số vào kế hoạch thanh tra 2026)",
             "toàn tỉnh còn 38 dự án chậm tiến độ chưa được giao đất, cho thuê đất", value="38", unit="dự án",
             period="05/2026 (nhóm chưa giao đất)", confidence="medium", notes="Phạm vi hẹp hơn con số 151 dự án chậm tiến độ (bài F05).")
+b.add_page("F11", "https://www.vietnamplus.vn/quang-tri-lap-to-cong-tac-dac-biet-xu-ly-du-an-cham-tien-do-post1146519.vnp", "VietnamPlus — Quảng Trị lập tổ công tác đặc biệt xử lý dự án chậm tiến độ", "F11-vnplus-togiaccongtac")
+b.add_page("F12", "https://thanhtra.com.vn/ban-chi-dao-236-D2B8327E4/quang-tri-quyet-liet-thao-go-xu-ly-dut-diem-151-du-an-dau-tu-ngoai-ngan-sach-cham-tien-do-trong-nam-2026-6fd1a6bfb.html", "Thanh Tra — Quảng Trị quyết liệt xử lý dứt điểm 151 dự án chậm tiến độ trong năm 2026", "F12-thanhtra-151")
+b.add_page("F13", "https://tienphong.vn/nhieu-du-an-dau-tu-ngoai-ngan-sach-o-quang-tri-dap-chieu-keo-dai-post1861323.tpo", "Tiền Phong — Nhiều dự án đầu tư ngoài ngân sách ở Quảng Trị 'đắp chiếu' kéo dài", "F13-tienphong-dapchieu")
+r1b = b.page("F13", QT, "Tiền Phong: đến hết 31/3/2026 tỉnh còn 151 dự án đầu tư ngoài ngân sách chậm tiến độ chưa xử lý dứt điểm; 249 dự án đã bị thu hồi chủ trương hoặc chấm dứt",
+             "Đến hết ngày 31/3/2026, tỉnh Quảng Trị còn 151 dự án đầu tư ngoài ngân sách chậm tiến độ chưa được xử lý dứt điểm",
+             value="151", unit="dự án", period="31/03/2026", confidence="high", status="VERIFIED", corr=r1)
+n40 = b.page("F11", QT, "Việc giám sát theo Nghị quyết 40/NQ-HĐND ngày 17/7/2026; đã xử lý 18 dự án (15 chấm dứt hoạt động, 3 hoàn thành)",
+             "Trong số 151 dự án thuộc diện giám sát theo Nghị quyết số 40/NQ-HĐND ngày 17/7/2026", period="07–11/2026", confidence="high")
+n40b = b.page("F12", QT, "Thanh Tra: UBND tỉnh ban hành Kế hoạch 4262/KH-UBND cụ thể hóa Nghị quyết 40/NQ-HĐND về giám sát dự án ngoài ngân sách chậm tiến độ",
+              "UBND tỉnh Quảng Trị vừa ban hành Kế hoạch số 4262/KH-UBND nhằm cụ thể hóa Nghị quyết số 40/NQ-HĐND", period="2026",
+              confidence="high", status="VERIFIED", corr=n40)
 r3 = b.page("F04", QT, "Nhà đầu tư lớn đã khảo sát: Hòa Phát, T&T, Gazprom International, Hanwha, KOGAS, Sumitomo Corporation, AirAsia",
             "Hòa Phát, T&T, Gazprom International, Hanwha, KOGAS, Sumitomo Corporation, AirAsia", period="05/2026", confidence="medium")
 
@@ -78,7 +89,7 @@ b.analysis(QT, f"Hội nghị 04/07/2026: con số 7,72 tỷ USD nhất quán gi
            + " nhưng là cam kết, gồm cả 4 đề xuất mới ở bước nghiên cứu; phần FDI chỉ 5 dự án với 9.117 tỷ đồng — không nên cộng thẳng vào vốn FDI",
            f"{h1};{h2};{h3}", conf="high")
 b.analysis(QT, "Rủi ro thực thi cao: 151 dự án chậm tiến độ chưa xử lý — nhà đầu tư mới cần đánh giá kỹ giải phóng mặt bằng và năng lực triển khai của tỉnh",
-           f"{r1};{r2}", conf="high")
+           f"{r1};{r1b};{r2};{n40}", conf="high")
 b.analysis(QT, "So với v1: lũy kế 4,3–4,48 tỷ USD trước đây từ tóm tắt tìm kiếm nay được xác định là 4,484 tỷ USD (66 dự án, hết quý I/2026) từ bài dẫn báo cáo giám sát HĐND; các con số 4,3 và 4,39 tỷ USD nhiều khả năng là các thời điểm sớm hơn",
            f"{c1}", conf="medium")
 b.finish()
