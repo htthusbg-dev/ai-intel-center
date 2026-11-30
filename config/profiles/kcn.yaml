@@ -1,0 +1,17 @@
+# P2-04 Hồ sơ chuẩn khu công nghiệp (AG-06). required: true = bắt buộc để hồ sơ đạt.
+name: Hồ sơ khu công nghiệp
+fields:
+  - {key: kcn.name, label: "Tên KCN", required: true}
+  - {key: kcn.province, label: "Tỉnh/thành (sau sắp xếp 2025)", required: true}
+  - {key: kcn.zone, label: "Thuộc khu kinh tế", required: false}
+  - {key: kcn.developer, label: "Chủ đầu tư hạ tầng", required: true}
+  - {key: kcn.approval, label: "Quyết định chủ trương / thành lập", required: true}
+  - {key: kcn.capital, label: "Tổng vốn đầu tư hạ tầng", required: true}
+  - {key: kcn.area, label: "Tổng diện tích", required: true}
+  - {key: kcn.industrial_land, label: "Diện tích đất công nghiệp cho thuê", required: false}
+  - {key: kcn.occupancy, label: "Tỷ lệ lấp đầy (kèm thời điểm)", required: true}
+  - {key: kcn.rent, label: "Giá thuê đất (kèm thời điểm, tiền tệ)", required: true}
+  - {key: kcn.infrastructure, label: "Hạ tầng & kết nối giao thông", required: false}
+  - {key: kcn.tenants, label: "Khách thuê lớn", required: true}
+  - {key: kcn.incentives, label: "Ưu đãi đầu tư", required: false}
+  - {key: kcn.timeline, label: "Tiến độ xây dựng", required: false}

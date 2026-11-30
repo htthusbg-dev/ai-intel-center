@@ -1,5 +1,13 @@
 ---
 name: financial-ratios
-description: SK-07 Chuẩn hóa BCTC và tính chỉ số tài chính bằng code (tăng trưởng, biên lợi nhuận, ROE, ROA, đòn bẩy, thanh khoản). Dùng cho AG-04.
+description: SK-07 Trích khoản mục BCTC (IFRS/HKFRS) từ PDF, tính chỉ số tài chính và chạy quy tắc cờ đỏ kế toán FR1–FR7 bằng code. Dùng cho AG-04.
 ---
-`.venv/bin/python -m aiic.finance <file.json>` — đầu vào: các khoản mục kèm claim_id; đầu ra: bảng chỉ số, mỗi chỉ số ghi công thức và claim_id căn cứ (để ghi thành claim ANALYSIS). Không tính khi thiếu khoản mục → trả về "Không đủ dữ liệu".
+```python
+from aiic.financials import extract, ratios, redflags
+items = extract(pdf_text)        # {key: {cur, prev, page, line}} — None nếu không trích được
+r = ratios(items)                # biên lợi nhuận, thanh khoản, đòn bẩy, DSO/DPO/DIO, R&D, thu nhập khác/LNTT
+flags = redflags(r)              # FOUND / NOT_FOUND / NOT_CHECKED
+```
+- Văn bản PDF: dùng pdfplumber, thêm dòng `--- page N ---` giữa các trang.
+- `line` là dòng gốc → lưu làm trích dẫn và kiểm tra bằng `aiic.evidence.verify_quote`.
+- Cờ đỏ là tín hiệu cần xem xét, không phải kết luận gian lận. Thiếu dữ liệu → NOT_CHECKED, không ước lượng.

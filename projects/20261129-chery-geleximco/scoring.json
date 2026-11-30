@@ -1,0 +1,35 @@
+{
+ "P1": {
+  "score": 4,
+  "based_on": "C-0067;C-0029",
+  "rationale": "Lãi lớn, tiền ròng dương; trừ điểm vì cờ đỏ FR5–FR6 (chất lượng lợi nhuận, dựa vốn nhà cung cấp)"
+ },
+ "P2": {
+  "score": 3,
+  "based_on": "C-0044;C-0001",
+  "rationale": "Đã đưa nhà máy vào vận hành nhưng chậm khoảng 3 quý so với kế hoạch 2024"
+ },
+ "P3": {
+  "score": null,
+  "note": "Mới tra OFAC; chưa tra kiện tụng, EU/UN/UK — không đủ căn cứ chấm"
+ },
+ "P4": {
+  "score": 4,
+  "based_on": "C-0047;C-0034",
+  "rationale": "Hơn 50% doanh thu ngoài TQ; Omoda & Jaecoo là dòng hướng xuất khẩu"
+ },
+ "P5": {
+  "score": 3,
+  "based_on": "C-0067",
+  "rationale": "R&D 3,8% doanh thu; chưa đánh giá công nghệ sản phẩm cụ thể"
+ },
+ "P6": {
+  "score": 5,
+  "based_on": "C-0026;C-0027",
+  "rationale": "Niêm yết HKEX, công bố BCTC kiểm toán"
+ },
+ "P7": {
+  "score": null,
+  "note": "Chưa phân tích chính sách thương mại/địa chính trị"
+ }
+}

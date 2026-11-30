@@ -34,6 +34,7 @@ class Claim:
     based_on: str = ""            # claim_id căn cứ (bắt buộc với ANALYSIS), cách nhau bởi ;
     corroborated_by: str = ""     # claim_id cùng nội dung từ nguồn khác
     notes: str = ""               # mâu thuẫn, lưu ý
+    topic: str = ""               # mã trường hồ sơ chuẩn, ví dụ kcn.area, fdi.capital (config/profiles/*.yaml)
 
     @classmethod
     def columns(cls) -> list[str]:

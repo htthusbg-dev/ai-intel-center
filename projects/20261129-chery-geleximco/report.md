@@ -1,6 +1,6 @@
-# Chery × Geleximco: Nhà máy ô tô GEL-O&J tại Hưng Yên — Báo cáo ca thử (P1-06, phiên bản 3)
+# Chery × Geleximco: Nhà máy ô tô GEL-O&J tại Hưng Yên — Báo cáo ca thử (phiên bản 4 — Giai đoạn 2)
 
-> Mã việc 20261129-chery-geleximco · Cập nhật 30/11/2026: đã đọc trang gốc, tài liệu HKEX và 5 nguồn bổ sung <!-- qa:skip -->
+> Mã việc 20261129-chery-geleximco · Cập nhật 30/11/2026: bổ sung phân tích tài chính tự động, tra trừng phạt OFAC, checklist cờ đỏ, chấm điểm đối tác, hồ sơ chuẩn KCN và dự án FDI <!-- qa:skip -->
 
 ## 1. Tóm tắt điều hành
 - Nhà máy ô tô GEL-O&J (thương hiệu Omoda & Jaecoo) khánh thành ngày 29/11/2026 tại KCN Hưng Phú, tỉnh Hưng Yên [C-0001; C-0002].
@@ -10,6 +10,10 @@
 - Chery Automobile (奇瑞汽车, HKEX: 9973) có doanh thu năm 2025 là 300.287 triệu NDT, lợi nhuận 19.507 triệu NDT (đã kiểm toán) [C-0027; C-0029].
 - 💡 Hơn một nửa doanh thu năm 2025 của Chery đến từ ngoài Trung Quốc; nhà máy Việt Nam phù hợp chiến lược quốc tế hóa [C-0047].
 - 💡 Tiến độ chậm khoảng 3 quý so với kế hoạch năm 2024, nhưng quy mô giai đoạn đầu được nâng lên [C-0044].
+- 💡 Phân tích tài chính tự động phát hiện 5 cờ đỏ kế toán ở Chery, đáng chú ý nhất là lợi nhuận phụ thuộc thu nhập khác và vốn nhà cung cấp [C-0064; C-0065].
+- Tra danh sách trừng phạt OFAC: không có kết quả cho Geleximco, Chery, Omoda Jaecoo, ông Vũ Văn Tiền [C-0069; C-0070; C-0071; C-0073].
+- 💡 Tên viết tắt "GEL-O&J" cho 4 kết quả khớp mờ, đã rà soát và xác định là dương tính giả [C-0074].
+- 💡 Điểm đối tác Chery: 3,73/5 trên 75% trọng số có dữ liệu [C-0075].
 
 ## 2. Định danh đối tượng
 | Đối tượng | Tên gốc | Pháp nhân / mã | Nguồn |
@@ -63,6 +67,32 @@
 - 💡 Biên lợi nhuận gộp 13,8%, biên lợi nhuận ròng 6,5%, hệ số thanh toán hiện hành 1,05 [C-0046].
 - 💡 Tỷ trọng doanh thu ngoài Trung Quốc tăng từ 37,4% (2024) lên 52,4% (2025) [C-0047].
 
+## 4b. Phân tích tài chính Chery FY2025 (P2-01, tự động từ PDF HKEX)
+Hệ thống tự trích các khoản mục từ thông báo kết quả năm trên HKEXnews; mỗi khoản mục kèm trích dẫn nguyên văn và số trang [C-0050; C-0055; C-0056; C-0059].
+
+| Khoản mục (triệu NDT) | FY2025 | FY2024 | Nguồn |
+|---|---|---|---|
+| Giá vốn hàng bán | 258.844 | 233.589 | [C-0050] |
+| Thu nhập khác và lãi | 11.211 | 6.251 | [C-0051] |
+| Chi phí R&D | 11.444 | 9.243 | [C-0052] |
+| Lợi nhuận trước thuế | 23.001 | 16.612 | [C-0053] |
+| Hàng tồn kho | 36.752 | 36.324 | [C-0054] |
+| Phải thu khách hàng (ngắn hạn) | 32.511 | 17.423 | [C-0055] |
+| Phải trả người bán và hối phiếu | 110.213 | 101.496 | [C-0056] |
+| Tiền và tương đương tiền | 46.955 | 62.693 | [C-0057] |
+| Tiền gửi có kỳ hạn (ngắn hạn) | 12.040 | 7.319 | [C-0058] |
+| Vay ngắn hạn / dài hạn | 11.991 / 3.933 | 20.068 / 3.098 | [C-0059; C-0060] |
+| Tổng nợ dài hạn | 27.605 | 22.270 | [C-0061] |
+
+### Cờ đỏ kế toán (quy tắc cố định, không phải kết luận gian lận)
+- 💡 [C-0062]: phải thu khách hàng tăng 87% trong khi doanh thu tăng 11%; số ngày thu tiền từ 24 lên 40 ngày.
+- 💡 [C-0063]: nợ phải trả gấp 4,1 lần vốn chủ (năm trước 7,3), nhưng chủ yếu là phải trả người bán; vay có lãi chỉ 0,31 lần vốn chủ.
+- 💡 [C-0064]: thu nhập khác và lãi chiếm 49% lợi nhuận trước thuế (năm trước 38%).
+- 💡 [C-0065]: số ngày phải trả người bán khoảng 155 ngày — dựa nhiều vào vốn của nhà cung cấp.
+- 💡 [C-0066]: năm 2024 vốn lưu động ròng âm (hệ số 0,98), năm 2025 cải thiện lên 1,05 sau IPO.
+- 💡 Điểm sáng: tiền và tiền gửi vượt vay có lãi khoảng 43.071 triệu NDT; biên gộp 13,8%; R&D 3,8% doanh thu [C-0067].
+- Không có báo cáo lưu chuyển tiền tệ trong thông báo kết quả → chưa kiểm tra được dòng tiền hoạt động so với lợi nhuận (cần báo cáo thường niên đầy đủ) [C-0026].
+
 ## 5. Tập đoàn Geleximco
 - Thành lập năm 1993, tiền thân là Công ty TNHH Xuất nhập khẩu tổng hợp Hà Nội [C-0038; C-0039].
 - Chủ tịch HĐQT kiêm Tổng Giám đốc: ông Vũ Văn Tiền (theo trang tổng hợp, hạng C) [C-0040].
@@ -70,6 +100,47 @@
 - Tổng tài sản 30.983 tỷ đồng (bài báo không nêu rõ kỳ) [C-0042].
 - KCN Hưng Phú: chủ trương đầu tư 1.939,64 tỷ đồng, vốn góp nhà đầu tư 300 tỷ đồng [C-0022].
 - 💡 Geleximco vừa là chủ đầu tư hạ tầng KCN vừa là đối tác liên doanh: chủ động mặt bằng nhưng tập trung rủi ro [C-0048].
+
+## 5b. Hồ sơ chuẩn KCN Hưng Phú (P2-04)
+Độ phủ trường bắt buộc: 78%; trong đó đã xác minh 67%. Trường có dấu * là bắt buộc. <!-- qa:skip -->
+
+| Trường | Nội dung | Nguồn |
+|---|---|---|
+| Tên KCN * | KCN Hưng Phú do Công ty Cổ phần khu công nghiệp Geleximco Hưng Phú làm chủ đầu tư, tổng diện tích khoảng 200 ha, khởi công tháng 5/2025 | [C-0021] |
+| Tỉnh/thành (sau sắp xếp 2025) * | Tỉnh Thái Bình hợp nhất vào Hưng Yên từ 07/2025; KCN Hưng Phú nay thuộc Hưng Yên | [C-0025] |
+| Thuộc khu kinh tế | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Chủ đầu tư hạ tầng * | KCN Hưng Phú được Thủ tướng chấp thuận chủ trương đầu tư từ 09/2024, tổng vốn 1.939,64 tỷ đồng (vốn góp nhà đầu tư 300 tỷ đồng); chủ đầu tư: CTCP KCN Geleximco Hưng Phú (thuộc Tập đoàn Geleximco) | [C-0022; C-0021] |
+| Quyết định chủ trương / thành lập * | KCN Hưng Phú được Thủ tướng chấp thuận chủ trương đầu tư từ 09/2024, tổng vốn 1.939,64 tỷ đồng (vốn góp nhà đầu tư 300 tỷ đồng); chủ đầu tư: CTCP KCN Geleximco Hưng Phú (thuộc Tập đoàn Geleximco) | [C-0022] |
+| Tổng vốn đầu tư hạ tầng * | KCN Hưng Phú được Thủ tướng chấp thuận chủ trương đầu tư từ 09/2024, tổng vốn 1.939,64 tỷ đồng (vốn góp nhà đầu tư 300 tỷ đồng); chủ đầu tư: CTCP KCN Geleximco Hưng Phú (thuộc Tập đoàn Geleximco) | [C-0022] |
+| Tổng diện tích * | KCN Hưng Phú do Công ty Cổ phần khu công nghiệp Geleximco Hưng Phú làm chủ đầu tư, tổng diện tích khoảng 200 ha, khởi công tháng 5/2025 | [C-0021] |
+| Diện tích đất công nghiệp cho thuê | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Tỷ lệ lấp đầy (kèm thời điểm) * | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Giá thuê đất (kèm thời điểm, tiền tệ) * | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Hạ tầng & kết nối giao thông | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Khách thuê lớn * | Ngày 29/11/2026 Omoda & Jaecoo Việt Nam khánh thành nhà máy sản xuất ô tô tại KCN Hưng Phú, tỉnh Hưng Yên | [C-0001] |
+| Ưu đãi đầu tư | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Tiến độ xây dựng | KCN Hưng Phú do Công ty Cổ phần khu công nghiệp Geleximco Hưng Phú làm chủ đầu tư, tổng diện tích khoảng 200 ha, khởi công tháng 5/2025 | [C-0021; C-0012] |
+
+## 5c. Hồ sơ chuẩn dự án FDI GEL-O&J (P2-05)
+Độ phủ trường bắt buộc: 90%; trong đó đã xác minh 70%. <!-- qa:skip -->
+
+| Trường | Nội dung | Nguồn |
+|---|---|---|
+| Tên dự án * | Ngày 29/11/2026 Omoda & Jaecoo Việt Nam khánh thành nhà máy sản xuất ô tô tại KCN Hưng Phú, tỉnh Hưng Yên | [C-0001] |
+| Pháp nhân thực hiện dự án * | Pháp nhân dự án: Công ty cổ phần ô tô GEL-O&J, được cấp GCN đăng ký đầu tư lần đầu (cơ quan cấp: Ban Quản lý khu kinh tế và các KCN tỉnh Thái Bình) | [C-0020] |
+| Nhà đầu tư & quốc tịch * | The Investor: Omoda & Jaecoo Automobile — công ty con của Chery (doanh nghiệp nhà nước TQ) — ký thỏa thuận lập nhà máy 800 triệu USD tại Thái Bình | [C-0016; C-0014] |
+| Tỷ lệ góp vốn * | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| GCN đăng ký đầu tư (số, ngày, cơ quan cấp) * | VCCI: Chủ tịch UBND tỉnh Thái Bình Nguyễn Khắc Thận trao GCN đăng ký đầu tư; dự kiến tổng mức đầu tư 800 triệu USD, công suất tới 50.000 xe/năm khi hoàn thiện năm 2026 | [C-0019; C-0020] |
+| Vốn đầu tư đăng ký * | Giai đoạn 1 và 2 (2025–2029): tổng vốn đầu tư 319 triệu USD, công suất thiết kế 120.000 xe/năm | [C-0003; C-0005] |
+| Vốn đã thực hiện | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Phân kỳ đầu tư * | Giai đoạn 3 (sau 2029): tổng vốn đầu tư dự kiến 875 triệu USD, công suất 200.000 xe/năm | [C-0008; C-0003; C-0014] |
+| Địa điểm * | Ngày 29/11/2026 Omoda & Jaecoo Việt Nam khánh thành nhà máy sản xuất ô tô tại KCN Hưng Phú, tỉnh Hưng Yên | [C-0001; C-0025] |
+| Diện tích đất | Dự án của Công ty cổ phần ô tô GEL-O&J: tổng vốn 319 triệu USD, đất dự kiến trên 381.000 m², công suất khoảng 120.000 xe/năm | [C-0005; C-0007] |
+| Công suất * | Công suất thiết kế 120.000 xe/năm trong giai đoạn đầu; nhà máy rộng hơn 380.000 m² | [C-0006; C-0009] |
+| Sản phẩm | Hai mẫu xe đầu tiên lắp ráp: Jaecoo J5 và iCAUR V27 | [C-0011] |
+| Mốc tiến độ * | Lễ khởi công nhà máy tổ chức ngày 30/10/2025 (bài đăng Thứ Năm 30/10/2025) | [C-0010; C-0024; C-0001] |
+| Lao động | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
+| Tỷ lệ nội địa hóa | Không tìm thấy dữ liệu | — <!-- qa:skip --> |
 
 ## 6. Mâu thuẫn giữa các nguồn
 - **Đã giải thích — vốn 319 và 800/875 triệu USD:** khác phạm vi giai đoạn [C-0003; C-0014; C-0008].
@@ -80,22 +151,59 @@
 - **Còn mở — doanh thu nước ngoài 2024 của Chery:** 100.897 triệu NDT (HKEX) so với 97,87 tỷ NDT (thông cáo báo chí, đã đọc nguyên văn); ưu tiên số HKEX [C-0030; C-0037].
 - **Lỗi của công cụ tìm kiếm, phát hiện khi đọc trang gốc:** quy mô IPO 9,14 tỷ HKD (trang gốc: 9,36 tỷ HKD); diện tích "38,1 ha" gán cho Nhân Dân (trang gốc: 38 ha) [C-0036; C-0007].
 
-## 7. Rủi ro & cờ đỏ (sơ bộ)
-| Mã | Hạng mục | Kết quả | Căn cứ |
+## 7. Thẩm định: cờ đỏ và danh sách trừng phạt (P2-03)
+### 7.1 Tra cứu OFAC (Bộ Tài chính Mỹ)
+| Tên tra cứu | Kết quả | Nguồn |
+|---|---|---|
+| ROSNEFT (đối chứng dương — kiểm tra công cụ hoạt động) | 9 kết quả | [C-0068] |
+| Geleximco | 0 kết quả | [C-0069] |
+| Chery Automobile | 0 kết quả | [C-0070] |
+| Omoda Jaecoo | 0 kết quả | [C-0071] |
+| Vu Van Tien | 0 kết quả | [C-0073] |
+| GEL-O&J | 4 kết quả khớp mờ → 💡 dương tính giả sau rà soát | [C-0072; C-0074] |
+
+Phạm vi: chỉ danh sách OFAC (Mỹ); chưa tra danh sách EU, UN, UK. <!-- qa:skip -->
+
+### 7.2 Checklist cờ đỏ
+| Mã | Hạng mục | Kết quả | Căn cứ / nguồn đã tra |
 |---|---|---|---|
-| RF06 | Dự án chậm tiến độ | 💡 Có: chậm khoảng 3 quý so với kế hoạch 2024 | [C-0044] |
-| RF07 | Số liệu không nhất quán | Có; phần lớn đã giải thích, còn 2 điểm mở | [C-0017; C-0018; C-0037] |
-| RF01 | Chủ sở hữu hưởng lợi / tỷ lệ góp vốn liên doanh | CHƯA TRA ĐƯỢC: cần tra thủ công cổng ĐKKD | [C-0020] |
-| RF02–RF05, RF08–RF10 | Kiện tụng, trừng phạt, thuế, môi trường… | CHƯA TRA: ngoài phạm vi ca thử | — <!-- qa:skip --> |
+| RF01 | Chủ sở hữu hưởng lợi cuối cùng không rõ ràng | CHƯA TRA | Tỷ lệ góp vốn liên doanh và cổ đông Geleximco chưa có; cổng ĐKKD cần tra thủ công. <!-- qa:skip --> |
+| RF02 | Kiện tụng, thi hành án, phá sản | CHƯA TRA | Chưa tra cơ sở dữ liệu bản án/thi hành án (VN và TQ). <!-- qa:skip --> |
+| RF03 | Danh sách trừng phạt (OFAC / EU / UN / UK) | Không phát hiện (trong phạm vi nguồn đã tra) | 💡 [C-0069;C-0070;C-0071;C-0072;C-0073;C-0074] OFAC Sanctions List Search 30/11/2026 (đối chứng dương ROSNEFT có kết quả); CHƯA tra EU/UN/UK. |
+| RF04 | Nợ thuế, bị cưỡng chế thuế | CHƯA TRA | tracuunnt.gdt.gov.vn từ chối kết nối. <!-- qa:skip --> |
+| RF05 | Vi phạm môi trường, an toàn lao động | CHƯA TRA | Ngoài phạm vi ca thử. <!-- qa:skip --> |
+| RF06 | Dự án chậm tiến độ / bị thu hồi | 🚩 CÓ PHÁT HIỆN | 💡 [C-0044] |
+| RF07 | Số liệu công bố không nhất quán giữa các nguồn | 🚩 CÓ PHÁT HIỆN | 💡 [C-0017;C-0018;C-0037] |
+| RF08 | Thay đổi lãnh đạo, cổ đông, trụ sở bất thường | CHƯA TRA | Cần lịch sử đăng ký doanh nghiệp (dịch vụ có phí của cổng ĐKKD) — không tự mua. <!-- qa:skip --> |
+| RF09 | Truyền thông tiêu cực đáng kể (24 tháng) | CHƯA TRA | Chưa rà soát truyền thông tiêu cực có hệ thống. <!-- qa:skip --> |
+| RF10 | Phụ thuộc lớn vào bên liên quan / giao dịch nội bộ | 🚩 CÓ PHÁT HIỆN | 💡 [C-0048] |
+
+Tổng hợp: 3 có phát hiện · 1 không phát hiện · 6 chưa tra. Còn hạng mục CHƯA TRA → không được kết luận 'không có rủi ro'. <!-- qa:skip -->
+
+## 7a. Chấm điểm đối tác Chery (P2-06)
+| Tiêu chí | Trọng số | Điểm (1–5) | Lý do | Căn cứ |
+|---|---|---|---|---|
+| Năng lực tài chính | 20% | 💡 4 | Lãi lớn, tiền ròng dương; trừ điểm vì cờ đỏ FR5–FR6 (chất lượng lợi nhuận, dựa vốn nhà cung cấp) | [C-0067;C-0029] |
+| Kinh nghiệm & năng lực triển khai | 20% | 💡 3 | Đã đưa nhà máy vào vận hành nhưng chậm khoảng 3 quý so với kế hoạch 2024 | [C-0044;C-0001] |
+| Uy tín pháp lý & tuân thủ | 15% | Không đủ dữ liệu | Mới tra OFAC; chưa tra kiện tụng, EU/UN/UK — không đủ căn cứ chấm | — <!-- qa:skip --> |
+| Phù hợp chiến lược | 15% | 💡 4 | Hơn 50% doanh thu ngoài TQ; Omoda & Jaecoo là dòng hướng xuất khẩu | [C-0047;C-0034] |
+| Công nghệ / sản phẩm | 10% | 💡 3 | R&D 3,8% doanh thu; chưa đánh giá công nghệ sản phẩm cụ thể | [C-0067] |
+| Minh bạch thông tin | 10% | 💡 5 | Niêm yết HKEX, công bố BCTC kiểm toán | [C-0026;C-0027] |
+| Rủi ro địa chính trị / chính sách | 10% | Không đủ dữ liệu | Chưa phân tích chính sách thương mại/địa chính trị | — <!-- qa:skip --> |
+
+- 💡 Điểm tổng hợp: 3,73/5 trên 75% trọng số có dữ liệu; 2 tiêu chí chưa đủ dữ liệu nên bị loại khỏi mẫu số, không cho điểm mặc định [C-0075].
 
 ## 7b. Nhận định khác
 - 💡 Thông tin tài chính công khai của Geleximco mỏng và cũ; cần BCTC kiểm toán để đánh giá năng lực đối tác [C-0049].
 
 ## 8. Giới hạn nghiên cứu
+- Ngành & thị trường (P2-02): công cụ đối chiếu ước tính thị trường đã có và đã kiểm thử, nhưng chưa chạy cho thị trường ô tô Việt Nam vì cần mở tên miền nguồn ngành (ví dụ hiệp hội VAMA, cơ quan thống kê).
 - Cổng đăng ký doanh nghiệp (dichvuthongtin.dkkd.gov.vn) không trả kết quả cho truy vấn tự động; cần người tra thủ công.
 - tracuunnt.gdt.gov.vn ngắt kết nối; gsxt.gov.cn và thuvienphapluat.vn chặn truy cập tự động. Hệ thống không vượt các lớp chặn này.
 - MarkLines yêu cầu tài khoản trả phí; hệ thống không tự đăng ký.
 - Chưa có văn bản gốc về việc hợp nhất tỉnh Thái Bình – Hưng Yên.
 
 ## 9. Việc cần chủ dự án quyết định
+- Có mở tên miền nguồn ngành ô tô (VAMA, cơ quan thống kê) để chạy phần phân tích thị trường không?
+- Có mở nguồn tra danh sách trừng phạt EU/UN/UK để hoàn tất mục RF03 không?
 - Tra thủ công cổng đăng ký doanh nghiệp để lấy mã số, vốn điều lệ và người đại diện của Công ty cổ phần ô tô GEL-O&J, rồi gửi ảnh chụp kết quả cho hệ thống để nhập làm bằng chứng hạng A.

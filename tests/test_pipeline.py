@@ -90,3 +90,11 @@ def test_export_blocked_when_qa_fails(tmp_path):
     except SystemExit:
         pass
     assert export(p, formats=("docx",), draft=True)["docx"].exists()
+
+
+def test_internal_codes_are_not_numbers(tmp_path):
+    p = _project(tmp_path)
+    (p / "report.md").write_text("# X\n- Mục RF04 và P2-02 chưa tra\n- Vốn 319 triệu USD [C-0001]\n"
+                                 "- Tin cũ 800 [C-0002]\n- 💡 vừa [C-0003]\n- Doanh thu 5 tỷ\n", encoding="utf-8")
+    r = run_qa(p)
+    assert [x["type"] for x in r["issues"]] == ["orphan-number"] and "5 tỷ" in r["issues"][0]["msg"]

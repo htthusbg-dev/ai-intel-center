@@ -250,6 +250,148 @@ analysis(GX, "Geleximco vừa là chủ đầu tư hạ tầng KCN Hưng Phú (q
          f"{f21};{f22};{f13}", conf="medium", notes="Cafeland (C-0022) nêu CTCP KCN Geleximco Hưng Phú 'thuộc Tập đoàn Geleximco'; tỷ lệ sở hữu cụ thể chưa xác minh.")
 analysis(GX, "Thông tin tài chính công khai của Geleximco mỏng và cũ (lợi nhuận 2022 giảm mạnh; tổng tài sản không rõ kỳ); đánh giá năng lực tài chính đối tác Việt Nam cần BCTC kiểm toán",
          f"{g4};{g5}", conf="medium")
+
+# =====================================================================
+# GIAI ĐOẠN 2 (30/11/2026): tài chính tự động, OFAC, cờ đỏ, chấm điểm, hồ sơ chuẩn
+# =====================================================================
+import json  # noqa: E402
+import re as _re  # noqa: E402
+from aiic.ledger import update_claim  # noqa: E402
+from aiic.financials import extract as fin_extract, ratios as fin_ratios, redflags as fin_redflags  # noqa: E402
+from aiic.redflags import ofac_search, parse_ofac_rows, validate as rf_validate  # noqa: E402
+from aiic.scoring import score as partner_score  # noqa: E402
+
+# --- P2-01: trích khoản mục từ PDF HKEX, mỗi khoản mục = 1 claim hạng A với trích dẫn nguyên văn ---
+items = fin_extract(HKEX_TXT.read_text(encoding="utf-8"))
+LABEL_VI = {"cost_of_sales": "Giá vốn hàng bán", "other_income": "Thu nhập khác và lãi", "rnd": "Chi phí R&D",
+            "profit_before_tax": "Lợi nhuận trước thuế", "inventories": "Hàng tồn kho",
+            "trade_receivables": "Phải thu khách hàng (ngắn hạn)", "trade_payables": "Phải trả người bán và hối phiếu",
+            "cash": "Tiền và tương đương tiền", "time_deposits": "Tiền gửi có kỳ hạn (ngắn hạn)",
+            "borrowings_current": "Vay ngắn hạn", "borrowings_non_current": "Vay dài hạn",
+            "non_current_liabilities": "Nợ dài hạn"}
+EXISTING = {"revenue": h2, "gross_profit": h3, "net_income": h4, "equity": h6, "current_assets": h7,
+            "current_liabilities": h8}
+item_claim = dict(EXISTING)
+for key, vi in LABEL_VI.items():
+    it = items[key]
+    if it is None:
+        continue
+    item_claim[key] = hkex(CH, f"{vi} FY2025: {it['cur']:,.0f} triệu NDT (FY2024: {it['prev']:,.0f}) — trang {it['page']} thông báo HKEX".replace(",", "."),
+                           it["line"], value=str(it["cur"]), unit="triệu NDT", period="FY2025", topic="co.financials")
+fr = fin_ratios(items)
+fin_flag_claims = {}
+FLAG_TEXT = {
+    "FR2": lambda: f"Phải thu khách hàng tăng {fr['growth']['trade_receivables']:.0%} trong khi doanh thu tăng {fr['growth']['revenue']:.0%}; số ngày thu tiền tăng từ {fr['prev']['dso_days']:.0f} lên {fr['cur']['dso_days']:.0f} ngày",
+    "FR4": lambda: f"Nợ phải trả gấp {fr['cur']['liabilities_to_equity']:.1f} lần vốn chủ (năm trước {fr['prev']['liabilities_to_equity']:.1f}); phần lớn là phải trả người bán, vay có lãi chỉ {fr['cur']['debt_to_equity']:.2f} lần vốn chủ",
+    "FR5": lambda: f"Thu nhập khác và lãi chiếm {fr['cur']['other_income_to_pbt']:.0%} lợi nhuận trước thuế (năm trước {fr['prev']['other_income_to_pbt']:.0%}) — lợi nhuận phụ thuộc đáng kể vào khoản ngoài hoạt động bán xe",
+    "FR6": lambda: f"Số ngày phải trả người bán khoảng {fr['cur']['dpo_days']:.0f} ngày — Chery dùng nhiều vốn của nhà cung cấp; rủi ro lan sang chuỗi cung ứng nếu siết thanh toán",
+    "FR7": lambda: f"Năm 2024 vốn lưu động ròng âm (hệ số thanh toán hiện hành {fr['prev']['current_ratio']:.2f}); năm 2025 cải thiện lên {fr['cur']['current_ratio']:.2f} sau IPO",
+}
+for f in fin_redflags(fr):
+    basis = ";".join(item_claim[k] for k in f["items"] if k in item_claim)
+    if f["result"] == "FOUND" and f["code"] in FLAG_TEXT:
+        fin_flag_claims[f["code"]] = analysis(CH, f"🚩 {f['code']} {f['desc']}: {FLAG_TEXT[f['code']]()}", basis, conf="high",
+                                              notes="Tính tự động bằng aiic.financials từ số liệu HKEX; ngưỡng cờ đỏ là quy tắc cố định của hệ thống, không phải kết luận gian lận.")
+fin_summary = analysis(CH, f"Tổng quan tài chính Chery FY2025: tiền + tiền gửi có kỳ hạn vượt vay có lãi khoảng {fr['cur']['net_cash']:,.0f} triệu NDT (tiền ròng dương); biên gộp {fr['cur']['gross_margin']:.1%}; R&D {fr['cur']['rnd_to_revenue']:.1%} doanh thu".replace(",", "."),
+                       ";".join(item_claim[k] for k in ("cash", "time_deposits", "borrowings_current", "borrowings_non_current", "gross_profit", "revenue", "rnd") if k in item_claim),
+                       conf="high")
+
+# --- P2-03: tra OFAC (có bộ nhớ đệm để chạy lại không cần mạng) ---
+OFAC_DIR = EV / "ofac"
+
+
+def ofac_cached(name):
+    key = _re.sub(r"[^A-Za-z0-9]+", "_", name)[:40]
+    txt = OFAC_DIR / f"OFAC-{key}.txt"
+    meta = OFAC_DIR / f"OFAC-{key}.json"
+    if meta.exists():
+        return json.loads(meta.read_text(encoding="utf-8"))
+    r = ofac_search(name, OFAC_DIR, min_score=90)
+    if r:
+        meta.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    return r
+
+
+ofac_claims = {}
+for nm, ent in [("ROSNEFT", "Đối chứng dương"), ("Geleximco", GX), ("Chery Automobile", CH),
+                ("Omoda Jaecoo", JV), ("GEL-O&J", JV), ("Vu Van Tien", GX)]:
+    r = ofac_cached(nm)
+    if not r:
+        continue
+    if not verify_quote(r["txt"], r["quote"]):
+        raise SystemExit(f"OFAC trích dẫn không khớp: {nm}")
+    rows = parse_ofac_rows(Path(r["txt"]).read_text(encoding="utf-8"))
+    listed = "" if not rows else " — " + "; ".join(f"{x['name']} ({x['programs']}, điểm {x['score']})" for x in rows[:5])
+    ofac_claims[nm] = _base(entity=ent, statement=f"Tra OFAC Sanctions List Search tên '{nm}' (ngưỡng khớp {r['min_score']}): {r['hits']} kết quả{listed}",
+                            value=str(r["hits"]), unit="kết quả", period=f"Tra cứu {r['accessed_at'][:10]}",
+                            source_url=r["url"], source_title="U.S. Treasury OFAC — Sanctions List Search", source_tier="A",
+                            language="en", accessed_at=r["accessed_at"],
+                            evidence_path=str(Path(r["png"]).relative_to(HERE)) if Path(r["png"]).is_absolute() else r["png"],
+                            collected_via="capture", status="VERIFIED", confidence="high", topic="dd.sanctions",
+                            notes=("Phép thử đối chứng dương: xác nhận công cụ tra cứu hoạt động (tên đã biết có trong danh sách)."
+                                   if nm == "ROSNEFT" else "Chỉ tra danh sách OFAC (Mỹ); chưa tra EU/UN/UK. Tên tiếng Trung chưa tra (OFAC dùng chữ Latin)."))
+
+# Rà soát thủ công kết quả khớp mờ (do Master Agent thực hiện, ghi thành nhận định)
+ofac_review = analysis(JV, "Rà soát 4 kết quả OFAC cho 'GEL-O&J': đều là khớp mờ theo chuỗi 'GEL'/'GAEL' — KONGRA-GEL (tên khác của PKK, chương trình FTO/SDGT) và 3 công ty Mexico tên GAEL (chương trình SDNTK). Không trùng tên, loại hình, quốc gia với Công ty cổ phần ô tô GEL-O&J → dương tính giả",
+                       f"{ofac_claims['GEL-O&J']};C-0020", conf="high",
+                       notes="Tên viết tắt ngắn dễ khớp nhầm; nên tra thêm theo tên đầy đủ khi có tên tiếng Anh chính thức của pháp nhân.")
+
+# --- P2-03: checklist cờ đỏ thẩm định ---
+neg = [ofac_claims[k] for k in ("Geleximco", "Chery Automobile", "Omoda Jaecoo", "GEL-O&J", "Vu Van Tien") if k in ofac_claims]
+RF = {
+    "RF01": {"result": "NOT_CHECKED", "note": "Tỷ lệ góp vốn liên doanh và cổ đông Geleximco chưa có; cổng ĐKKD cần tra thủ công."},
+    "RF02": {"result": "NOT_CHECKED", "note": "Chưa tra cơ sở dữ liệu bản án/thi hành án (VN và TQ)."},
+    "RF03": {"result": "NOT_FOUND", "based_on": ";".join(neg + [ofac_review]),
+             "sources_checked": "OFAC Sanctions List Search 30/11/2026 (đối chứng dương ROSNEFT có kết quả); CHƯA tra EU/UN/UK."},
+    "RF04": {"result": "NOT_CHECKED", "note": "tracuunnt.gdt.gov.vn từ chối kết nối."},
+    "RF05": {"result": "NOT_CHECKED", "note": "Ngoài phạm vi ca thử."},
+    "RF06": {"result": "FOUND", "based_on": "C-0044"},
+    "RF07": {"result": "FOUND", "based_on": "C-0017;C-0018;C-0037"},
+    "RF08": {"result": "NOT_CHECKED", "note": "Cần lịch sử đăng ký doanh nghiệp (dịch vụ có phí của cổng ĐKKD) — không tự mua."},
+    "RF09": {"result": "NOT_CHECKED", "note": "Chưa rà soát truyền thông tiêu cực có hệ thống."},
+    "RF10": {"result": "FOUND", "based_on": "C-0048"},
+}
+errs = rf_validate(RF)
+if errs:
+    raise SystemExit("Checklist cờ đỏ sai quy tắc: " + "; ".join(errs))
+(HERE / "redflags.json").write_text(json.dumps(RF, ensure_ascii=False, indent=1), encoding="utf-8")
+
+# --- P2-06: chấm điểm Chery với vai trò đối tác nước ngoài ---
+SC = {
+    "P1": {"score": 4, "based_on": f"{fin_summary};{h4}",
+           "rationale": "Lãi lớn, tiền ròng dương; trừ điểm vì cờ đỏ FR5–FR6 (chất lượng lợi nhuận, dựa vốn nhà cung cấp)"},
+    "P2": {"score": 3, "based_on": "C-0044;C-0001",
+           "rationale": "Đã đưa nhà máy vào vận hành nhưng chậm khoảng 3 quý so với kế hoạch 2024"},
+    "P3": {"score": None, "note": "Mới tra OFAC; chưa tra kiện tụng, EU/UN/UK — không đủ căn cứ chấm"},
+    "P4": {"score": 4, "based_on": "C-0047;C-0034",
+           "rationale": "Hơn 50% doanh thu ngoài TQ; Omoda & Jaecoo là dòng hướng xuất khẩu"},
+    "P5": {"score": 3, "based_on": f"{fin_summary}",
+           "rationale": "R&D 3,8% doanh thu; chưa đánh giá công nghệ sản phẩm cụ thể"},
+    "P6": {"score": 5, "based_on": f"{h1};{h2}",
+           "rationale": "Niêm yết HKEX, công bố BCTC kiểm toán"},
+    "P7": {"score": None, "note": "Chưa phân tích chính sách thương mại/địa chính trị"},
+}
+sres = partner_score(SC)
+if sres["errors"]:
+    raise SystemExit("Chấm điểm sai quy tắc: " + "; ".join(sres["errors"]))
+(HERE / "scoring.json").write_text(json.dumps(SC, ensure_ascii=False, indent=1), encoding="utf-8")
+score_claim = analysis(CH, f"Điểm đối tác Chery (khung 7 tiêu chí): {sres['weighted']:.2f}/5 trên {sres['coverage']:.0%} trọng số có dữ liệu; 2 tiêu chí chưa đủ dữ liệu",
+                       ";".join(sorted({x for v in SC.values() if v.get('based_on') for x in v['based_on'].split(';')})),
+                       conf="medium", notes="Điểm là nhận định; kết luận cuối cùng thuộc chủ dự án.")
+
+# --- P2-04/05: gắn trường hồ sơ chuẩn ---
+TOPICS = {
+    f21: "kcn.name;kcn.developer;kcn.area;kcn.timeline", f22: "kcn.approval;kcn.capital;kcn.developer",
+    f24: "kcn.province;fdi.location", f12: "kcn.timeline", f1: "kcn.tenants;fdi.project;fdi.location;fdi.milestones",
+    f20: "fdi.legal_entity;fdi.irc", f16: "fdi.investors", f14: "fdi.investors;fdi.phases", f19: "fdi.irc",
+    f5: "fdi.capital_registered;fdi.land", f3: "fdi.phases;fdi.capital_registered", f8: "fdi.phases",
+    f7: "fdi.land", f6: "fdi.capacity", f9: "fdi.capacity", f11: "fdi.products",
+    f10: "fdi.milestones", f23: "fdi.milestones", h1: "co.legal_name;co.id", h2: "co.revenue", h4: "co.profit",
+    h6: "co.assets", c1: "co.listing", h9: "co.international;co.business", g1: "co.founded",
+}
+for cid, tp in TOPICS.items():
+    update_claim(LG, cid, topic=tp)
+
 from aiic.ledger import propagate_corroboration  # noqa: E402
 print(f"Đối chứng hai chiều: nâng {propagate_corroboration(LG)} claim lên VERIFIED")
 print(f"Đã ghi {n} claim vào {LG}")

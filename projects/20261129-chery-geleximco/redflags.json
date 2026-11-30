@@ -1,0 +1,43 @@
+{
+ "RF01": {
+  "result": "NOT_CHECKED",
+  "note": "Tỷ lệ góp vốn liên doanh và cổ đông Geleximco chưa có; cổng ĐKKD cần tra thủ công."
+ },
+ "RF02": {
+  "result": "NOT_CHECKED",
+  "note": "Chưa tra cơ sở dữ liệu bản án/thi hành án (VN và TQ)."
+ },
+ "RF03": {
+  "result": "NOT_FOUND",
+  "based_on": "C-0069;C-0070;C-0071;C-0072;C-0073;C-0074",
+  "sources_checked": "OFAC Sanctions List Search 30/11/2026 (đối chứng dương ROSNEFT có kết quả); CHƯA tra EU/UN/UK."
+ },
+ "RF04": {
+  "result": "NOT_CHECKED",
+  "note": "tracuunnt.gdt.gov.vn từ chối kết nối."
+ },
+ "RF05": {
+  "result": "NOT_CHECKED",
+  "note": "Ngoài phạm vi ca thử."
+ },
+ "RF06": {
+  "result": "FOUND",
+  "based_on": "C-0044"
+ },
+ "RF07": {
+  "result": "FOUND",
+  "based_on": "C-0017;C-0018;C-0037"
+ },
+ "RF08": {
+  "result": "NOT_CHECKED",
+  "note": "Cần lịch sử đăng ký doanh nghiệp (dịch vụ có phí của cổng ĐKKD) — không tự mua."
+ },
+ "RF09": {
+  "result": "NOT_CHECKED",
+  "note": "Chưa rà soát truyền thông tiêu cực có hệ thống."
+ },
+ "RF10": {
+  "result": "FOUND",
+  "based_on": "C-0048"
+ }
+}

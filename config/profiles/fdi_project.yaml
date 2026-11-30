@@ -1,0 +1,18 @@
+# P2-05 Hồ sơ chuẩn dự án FDI (AG-07)
+name: Hồ sơ dự án FDI
+fields:
+  - {key: fdi.project, label: "Tên dự án", required: true}
+  - {key: fdi.legal_entity, label: "Pháp nhân thực hiện dự án", required: true}
+  - {key: fdi.investors, label: "Nhà đầu tư & quốc tịch", required: true}
+  - {key: fdi.ownership, label: "Tỷ lệ góp vốn", required: true}
+  - {key: fdi.irc, label: "GCN đăng ký đầu tư (số, ngày, cơ quan cấp)", required: true}
+  - {key: fdi.capital_registered, label: "Vốn đầu tư đăng ký", required: true}
+  - {key: fdi.capital_disbursed, label: "Vốn đã thực hiện", required: false}
+  - {key: fdi.phases, label: "Phân kỳ đầu tư", required: true}
+  - {key: fdi.location, label: "Địa điểm", required: true}
+  - {key: fdi.land, label: "Diện tích đất", required: false}
+  - {key: fdi.capacity, label: "Công suất", required: true}
+  - {key: fdi.products, label: "Sản phẩm", required: false}
+  - {key: fdi.milestones, label: "Mốc tiến độ", required: true}
+  - {key: fdi.jobs, label: "Lao động", required: false}
+  - {key: fdi.localization, label: "Tỷ lệ nội địa hóa", required: false}

@@ -18,6 +18,8 @@ from .ledger import read_ledger, validate_ledger
 
 TAG = re.compile(r"\[(C-\d{4}(?:\s*;\s*C-\d{4})*)\]")
 NUM = re.compile(r"\d")
+# Mã định danh nội bộ (RF04, P2-02, FR5, AG-10, Q1, SK-12) không phải số liệu
+CODE = re.compile(r"\b(?:RF|FR|P|AG|SK|Q|PR)\d{1,2}(?:-\d{1,2})?\b")
 
 
 def cited_ids(line: str) -> list[str]:
@@ -59,7 +61,7 @@ def run_qa(pdir: str | Path) -> dict:
         if any(claims.get(c) and claims[c].status == "ANALYSIS" for c in ids) and not is_analysis_line:
             issues.append({"type": "analysis-unlabelled", "where": f"dòng {i}",
                            "msg": "Dẫn claim ANALYSIS nhưng dòng không gắn nhãn 💡"})
-        text_wo_tags = TAG.sub("", line)
+        text_wo_tags = CODE.sub("", TAG.sub("", line))
         is_table_header = line.startswith("|") and i < len(report.splitlines()) and \
             re.fullmatch(r"\|?[\s:\-|]+\|?", report.splitlines()[i].strip() if i < len(report.splitlines()) else "")
         if NUM.search(text_wo_tags) and not ids and not is_table_header:

@@ -72,3 +72,17 @@ Hạn chế đã biết:
 - **Đính chính:** nhận định phiên bản 2 "12/5/2025 chỉ là khởi công KCN" là SAI. VOV + Cafeland cho thấy nhà máy động thổ 12/5/2025 và có lễ khởi công thứ hai 30/10/2025. Bài học: nhận định dựa trên tóm tắt tìm kiếm phải gắn độ tin cậy thấp — đã làm đúng (confidence=medium) và đã được sửa khi có nguồn gốc.
 - Kết quả: 49 claim — 27 ✅, 15 ⚠️, 7 💡. QA ĐẠT.
 - Cải tiến đề xuất: QA kiểm tra giá trị số trong câu báo cáo khớp với giá trị của claim được dẫn (hiện kiểm thủ công).
+
+## Giai đoạn 2 — Agent chuyên môn (30/11/2026)
+
+| Mã | Trạng thái | Kết quả | Kiểm chứng |
+|---|---|---|---|
+| P2-01 Phân tích tài chính | ✅ | `aiic/financials.py`: trích 20/20 khoản mục từ PDF HKEX, chỉ số 2 năm, 7 quy tắc cờ đỏ | Chỉ số tính lại khớp (test); ca thử: 5 cờ đỏ FOUND cho Chery |
+| P2-02 Ngành & thị trường | ◐ Công cụ xong, chưa chạy thật | `aiic/market.py` đối chiếu ước tính | Test đạt; cần mở tên miền nguồn ngành (VAMA, thống kê) |
+| P2-03 Thẩm định nhà đầu tư | ✅ (OFAC) / ◐ (EU/UN/UK) | `aiic/redflags.py`: OFAC tự động + đối chứng dương + rà soát khớp mờ; checklist RF01–RF10 | ROSNEFT 9 kết quả (đối chứng); GEL-O&J 4 khớp mờ → dương tính giả |
+| P2-04 Hồ sơ KCN | ✅ | `aiic/profile.py` + `config/profiles/kcn.yaml` | KCN Hưng Phú: độ phủ trường bắt buộc 78% (thiếu lấp đầy, giá thuê) |
+| P2-05 FDI | ✅ | `config/profiles/fdi_project.yaml` | GEL-O&J: độ phủ 90% (thiếu tỷ lệ góp vốn) |
+| P2-06 Chấm điểm đối tác | ✅ | `aiic/scoring.py` | Chery 3,73/5 trên 75% trọng số; điểm thiếu căn cứ bị từ chối (test) |
+
+Cải tiến QA: bỏ qua mã nội bộ (RF04, P2-02...) khi tìm số liệu thiếu nguồn. Kiểm thử: 26/26.
+Ca thử: 75 claim (45 ✅, 15 ⚠️, 15 💡), QA ĐẠT, 75/75 claim được dẫn.

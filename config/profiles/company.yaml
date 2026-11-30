@@ -1,0 +1,15 @@
+# P2 Hồ sơ chuẩn doanh nghiệp (AG-02 / AG-09)
+name: Hồ sơ doanh nghiệp
+fields:
+  - {key: co.legal_name, label: "Tên pháp nhân (tên gốc)", required: true}
+  - {key: co.id, label: "Mã số DN / mã niêm yết / USCC", required: true}
+  - {key: co.founded, label: "Năm thành lập", required: true}
+  - {key: co.hq, label: "Trụ sở", required: false}
+  - {key: co.leaders, label: "Lãnh đạo / người đại diện", required: true}
+  - {key: co.shareholders, label: "Cổ đông chính", required: true}
+  - {key: co.business, label: "Ngành nghề / sản phẩm", required: true}
+  - {key: co.revenue, label: "Doanh thu (kỳ gần nhất)", required: true}
+  - {key: co.profit, label: "Lợi nhuận (kỳ gần nhất)", required: true}
+  - {key: co.assets, label: "Tổng tài sản / vốn chủ", required: false}
+  - {key: co.listing, label: "Niêm yết", required: false}
+  - {key: co.international, label: "Hoạt động quốc tế", required: false}
