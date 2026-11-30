@@ -1,0 +1,157 @@
+{
+ "Chery Automobile (奇瑞汽车)": {
+  "claim": "C-0103",
+  "weighted": 3.5999999999999996,
+  "coverage": 0.75,
+  "inputs": {
+   "P1": {
+    "score": 3,
+    "based_on": "C-0047;C-0038;C-0042;C-0044",
+    "rationale": "Tiền ròng lớn; lợi nhuận 6T/2026 giảm, phụ thuộc thu nhập khác và vốn nhà cung cấp"
+   },
+   "P2": {
+    "score": 4,
+    "based_on": "C-0037;C-0063",
+    "rationale": "12 cơ sở sản xuất (3 ở nước ngoài); nhà máy GEL-O&J đã khánh thành"
+   },
+   "P3": {
+    "score": null,
+    "note": "Mới tra danh sách trừng phạt; chưa tra kiện tụng, vi phạm, thuế"
+   },
+   "P4": {
+    "score": 4,
+    "based_on": "C-0033;C-0034",
+    "rationale": "Hơn một nửa doanh thu 2025 ngoài Trung Quốc"
+   },
+   "P5": {
+    "score": 3,
+    "based_on": "C-0047",
+    "rationale": "R&D 4,7% doanh thu"
+   },
+   "P6": {
+    "score": 4,
+    "based_on": "C-0030;C-0031;C-0052",
+    "rationale": "Niêm yết HKEX, BCTC kiểm toán; không công bố riêng dự án Việt Nam"
+   },
+   "P7": {
+    "score": null,
+    "note": "Chưa phân tích rủi ro chính sách (thuế quan với xe Trung Quốc)"
+   }
+  }
+ },
+ "Tập đoàn Geleximco": {
+  "claim": "C-0104",
+  "weighted": 3.555555555555556,
+  "coverage": 0.44999999999999996,
+  "inputs": {
+   "P1": {
+    "score": null,
+    "note": "Chỉ có lợi nhuận 2022 và tổng tài sản không rõ kỳ — không đủ để chấm"
+   },
+   "P2": {
+    "score": 4,
+    "based_on": "C-0070;C-0063",
+    "rationale": "Chủ đầu tư KCN Hưng Phú (200 ha); liên doanh nhà máy ô tô đã khánh thành"
+   },
+   "P3": {
+    "score": null,
+    "note": "Mới tra danh sách trừng phạt; chưa tra kiện tụng, vi phạm, thuế"
+   },
+   "P4": {
+    "score": 4,
+    "based_on": "C-0079;C-0068",
+    "rationale": "Vừa có KCN vừa có liên doanh với nhà sản xuất nước ngoài"
+   },
+   "P5": {
+    "score": null,
+    "note": "Không áp dụng (vai trò đối tác hạ tầng và liên doanh)"
+   },
+   "P6": {
+    "score": 2,
+    "based_on": "C-0080",
+    "rationale": "Thông tin tài chính công khai mỏng và cũ"
+   },
+   "P7": {
+    "score": null,
+    "note": "Chưa phân tích rủi ro chính sách"
+   }
+  }
+ },
+ "KBC — Tổng Công ty Phát triển Đô thị Kinh Bắc": {
+  "claim": "C-0105",
+  "weighted": 3.0,
+  "coverage": 0.65,
+  "inputs": {
+   "P1": {
+    "score": 2,
+    "based_on": "C-0018;C-0020;C-0014",
+    "rationale": "Vốn chủ lớn nhưng nợ ròng/EBITDA 7 lần, dòng tiền tự do âm mạnh"
+   },
+   "P2": {
+    "score": 4,
+    "based_on": "C-0003;C-0004",
+    "rationale": "Quỹ đất KCN hơn 6.400 ha; bàn giao khoảng 123 ha năm 2025"
+   },
+   "P3": {
+    "score": null,
+    "note": "Mới tra danh sách trừng phạt; chưa tra kiện tụng, vi phạm, thuế"
+   },
+   "P4": {
+    "score": 3,
+    "based_on": "C-0005",
+    "rationale": "Đã có công ty con tại Quảng Trị nhưng chưa có dự án cụ thể"
+   },
+   "P5": {
+    "score": null,
+    "note": "Không áp dụng (nhà phát triển hạ tầng)"
+   },
+   "P6": {
+    "score": 3,
+    "based_on": "C-0017;C-0024",
+    "rationale": "Niêm yết HOSE nhưng 3 con số lợi nhuận khác nhau; 6 năm liền không đạt kế hoạch"
+   },
+   "P7": {
+    "score": null,
+    "note": "Chưa phân tích rủi ro chính sách"
+   }
+  }
+ },
+ "佰信集团 (Baixin) / Bayshine Vietnam": {
+  "claim": "C-0106",
+  "weighted": 2.111111111111111,
+  "coverage": 0.44999999999999996,
+  "inputs": {
+   "P1": {
+    "score": null,
+    "note": "Không tìm thấy dữ liệu tài chính"
+   },
+   "P2": {
+    "score": 2,
+    "based_on": "C-0085;C-0084",
+    "rationale": "Dịch vụ thương mại 13 năm; chi nhánh Việt Nam mới từ 06/2025"
+   },
+   "P3": {
+    "score": null,
+    "note": "Mới tra danh sách trừng phạt; chưa tra kiện tụng, vi phạm, thuế"
+   },
+   "P4": {
+    "score": 3,
+    "based_on": "C-0087;C-0089",
+    "rationale": "Đã liên kết với KCN Tân Đô, UNILAND (Long An) để đưa DN Trung Quốc vào"
+   },
+   "P5": {
+    "score": null,
+    "note": "Không áp dụng (doanh nghiệp dịch vụ)"
+   },
+   "P6": {
+    "score": 1,
+    "based_on": "C-0100",
+    "rationale": "Chỉ có nguồn hạng C (bài PR, tự công bố)"
+   },
+   "P7": {
+    "score": null,
+    "note": "Chưa phân tích rủi ro chính sách"
+   }
+  }
+ }
+}
