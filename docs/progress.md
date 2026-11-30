@@ -63,3 +63,12 @@ Hạn chế đã biết:
 - Kết quả: 48 claim — 23 ✅ Đã xác minh (9 từ HKEX hạng A), 18 ⚠️, 7 💡. QA ĐẠT.
 - Đọc trang gốc phát hiện 2 lỗi của tóm tắt tìm kiếm (quy mô IPO, diện tích) và giải thích được 2 mâu thuẫn (319/800 triệu USD; ngày 12/5/2025).
 - Còn mở: tra cổng đăng ký doanh nghiệp (captcha), 5 tên miền chưa mở (marklines.com, english.vov.vn, cafeland.vn, thuvienphapluat.vn, acnnewswire.com).
+
+## Cập nhật 30/11/2026 (2) — Ca thử phiên bản 3
+
+- Chủ dự án duyệt mở thêm 5 tên miền: marklines.com, english.vov.vn, cafeland.vn, thuvienphapluat.vn, acnnewswire.com.
+  - Đọc được: VOV, Cafeland, ACN. Không đọc được: MarkLines (cần tài khoản trả phí), thuvienphapluat (Cloudflare chặn) → không vượt.
+- Tra cổng ĐKKD (dichvuthongtin.dkkd.gov.vn): trang tìm kiếm không trả kết quả cho truy vấn tự động → cần tra thủ công.
+- **Đính chính:** nhận định phiên bản 2 "12/5/2025 chỉ là khởi công KCN" là SAI. VOV + Cafeland cho thấy nhà máy động thổ 12/5/2025 và có lễ khởi công thứ hai 30/10/2025. Bài học: nhận định dựa trên tóm tắt tìm kiếm phải gắn độ tin cậy thấp — đã làm đúng (confidence=medium) và đã được sửa khi có nguồn gốc.
+- Kết quả: 49 claim — 27 ✅, 15 ⚠️, 7 💡. QA ĐẠT.
+- Cải tiến đề xuất: QA kiểm tra giá trị số trong câu báo cáo khớp với giá trị của claim được dẫn (hiện kiểm thủ công).

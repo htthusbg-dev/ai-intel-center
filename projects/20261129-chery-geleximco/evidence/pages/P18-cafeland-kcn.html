@@ -1,0 +1,1833 @@
+<!DOCTYPE html><html class="no-js" lang="vi"><head><style type="text/css">.swal-icon--error{border-color:#f27474;-webkit-animation:animateErrorIcon .5s;animation:animateErrorIcon .5s}.swal-icon--error__x-mark{position:relative;display:block;-webkit-animation:animateXMark .5s;animation:animateXMark .5s}.swal-icon--error__line{position:absolute;height:5px;width:47px;background-color:#f27474;display:block;top:37px;border-radius:2px}.swal-icon--error__line--left{-webkit-transform:rotate(45deg);transform:rotate(45deg);left:17px}.swal-icon--error__line--right{-webkit-transform:rotate(-45deg);transform:rotate(-45deg);right:16px}@-webkit-keyframes animateErrorIcon{0%{-webkit-transform:rotateX(100deg);transform:rotateX(100deg);opacity:0}to{-webkit-transform:rotateX(0deg);transform:rotateX(0deg);opacity:1}}@keyframes animateErrorIcon{0%{-webkit-transform:rotateX(100deg);transform:rotateX(100deg);opacity:0}to{-webkit-transform:rotateX(0deg);transform:rotateX(0deg);opacity:1}}@-webkit-keyframes animateXMark{0%{-webkit-transform:scale(.4);transform:scale(.4);margin-top:26px;opacity:0}50%{-webkit-transform:scale(.4);transform:scale(.4);margin-top:26px;opacity:0}80%{-webkit-transform:scale(1.15);transform:scale(1.15);margin-top:-6px}to{-webkit-transform:scale(1);transform:scale(1);margin-top:0;opacity:1}}@keyframes animateXMark{0%{-webkit-transform:scale(.4);transform:scale(.4);margin-top:26px;opacity:0}50%{-webkit-transform:scale(.4);transform:scale(.4);margin-top:26px;opacity:0}80%{-webkit-transform:scale(1.15);transform:scale(1.15);margin-top:-6px}to{-webkit-transform:scale(1);transform:scale(1);margin-top:0;opacity:1}}.swal-icon--warning{border-color:#f8bb86;-webkit-animation:pulseWarning .75s infinite alternate;animation:pulseWarning .75s infinite alternate}.swal-icon--warning__body{width:5px;height:47px;top:10px;border-radius:2px;margin-left:-2px}.swal-icon--warning__body,.swal-icon--warning__dot{position:absolute;left:50%;background-color:#f8bb86}.swal-icon--warning__dot{width:7px;height:7px;border-radius:50%;margin-left:-4px;bottom:-11px}@-webkit-keyframes pulseWarning{0%{border-color:#f8d486}to{border-color:#f8bb86}}@keyframes pulseWarning{0%{border-color:#f8d486}to{border-color:#f8bb86}}.swal-icon--success{border-color:#a5dc86}.swal-icon--success:after,.swal-icon--success:before{content:"";border-radius:50%;position:absolute;width:60px;height:120px;background:#fff;-webkit-transform:rotate(45deg);transform:rotate(45deg)}.swal-icon--success:before{border-radius:120px 0 0 120px;top:-7px;left:-33px;-webkit-transform:rotate(-45deg);transform:rotate(-45deg);-webkit-transform-origin:60px 60px;transform-origin:60px 60px}.swal-icon--success:after{border-radius:0 120px 120px 0;top:-11px;left:30px;-webkit-transform:rotate(-45deg);transform:rotate(-45deg);-webkit-transform-origin:0 60px;transform-origin:0 60px;-webkit-animation:rotatePlaceholder 4.25s ease-in;animation:rotatePlaceholder 4.25s ease-in}.swal-icon--success__ring{width:80px;height:80px;border:4px solid hsla(98,55%,69%,.2);border-radius:50%;box-sizing:content-box;position:absolute;left:-4px;top:-4px;z-index:2}.swal-icon--success__hide-corners{width:5px;height:90px;background-color:#fff;padding:1px;position:absolute;left:28px;top:8px;z-index:1;-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}.swal-icon--success__line{height:5px;background-color:#a5dc86;display:block;border-radius:2px;position:absolute;z-index:2}.swal-icon--success__line--tip{width:25px;left:14px;top:46px;-webkit-transform:rotate(45deg);transform:rotate(45deg);-webkit-animation:animateSuccessTip .75s;animation:animateSuccessTip .75s}.swal-icon--success__line--long{width:47px;right:8px;top:38px;-webkit-transform:rotate(-45deg);transform:rotate(-45deg);-webkit-animation:animateSuccessLong .75s;animation:animateSuccessLong .75s}@-webkit-keyframes rotatePlaceholder{0%{-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}5%{-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}12%{-webkit-transform:rotate(-405deg);transform:rotate(-405deg)}to{-webkit-transform:rotate(-405deg);transform:rotate(-405deg)}}@keyframes rotatePlaceholder{0%{-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}5%{-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}12%{-webkit-transform:rotate(-405deg);transform:rotate(-405deg)}to{-webkit-transform:rotate(-405deg);transform:rotate(-405deg)}}@-webkit-keyframes animateSuccessTip{0%{width:0;left:1px;top:19px}54%{width:0;left:1px;top:19px}70%{width:50px;left:-8px;top:37px}84%{width:17px;left:21px;top:48px}to{width:25px;left:14px;top:45px}}@keyframes animateSuccessTip{0%{width:0;left:1px;top:19px}54%{width:0;left:1px;top:19px}70%{width:50px;left:-8px;top:37px}84%{width:17px;left:21px;top:48px}to{width:25px;left:14px;top:45px}}@-webkit-keyframes animateSuccessLong{0%{width:0;right:46px;top:54px}65%{width:0;right:46px;top:54px}84%{width:55px;right:0;top:35px}to{width:47px;right:8px;top:38px}}@keyframes animateSuccessLong{0%{width:0;right:46px;top:54px}65%{width:0;right:46px;top:54px}84%{width:55px;right:0;top:35px}to{width:47px;right:8px;top:38px}}.swal-icon--info{border-color:#c9dae1}.swal-icon--info:before{width:5px;height:29px;bottom:17px;border-radius:2px;margin-left:-2px}.swal-icon--info:after,.swal-icon--info:before{content:"";position:absolute;left:50%;background-color:#c9dae1}.swal-icon--info:after{width:7px;height:7px;border-radius:50%;margin-left:-3px;top:19px}.swal-icon{width:80px;height:80px;border-width:4px;border-style:solid;border-radius:50%;padding:0;position:relative;box-sizing:content-box;margin:20px auto}.swal-icon:first-child{margin-top:32px}.swal-icon--custom{width:auto;height:auto;max-width:100%;border:none;border-radius:0}.swal-icon img{max-width:100%;max-height:100%}.swal-title{color:rgba(0,0,0,.65);font-weight:600;text-transform:none;position:relative;display:block;padding:13px 16px;font-size:27px;line-height:normal;text-align:center;margin-bottom:0}.swal-title:first-child{margin-top:26px}.swal-title:not(:first-child){padding-bottom:0}.swal-title:not(:last-child){margin-bottom:13px}.swal-text{font-size:16px;position:relative;float:none;line-height:normal;vertical-align:top;text-align:left;display:inline-block;margin:0;padding:0 10px;font-weight:400;color:rgba(0,0,0,.64);max-width:calc(100% - 20px);overflow-wrap:break-word;box-sizing:border-box}.swal-text:first-child{margin-top:45px}.swal-text:last-child{margin-bottom:45px}.swal-footer{text-align:right;padding-top:13px;margin-top:13px;padding:13px 16px;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0}.swal-button-container{margin:5px;display:inline-block;position:relative}.swal-button{background-color:#7cd1f9;color:#fff;border:none;box-shadow:none;border-radius:5px;font-weight:600;font-size:14px;padding:10px 24px;margin:0;cursor:pointer}.swal-button:not([disabled]):hover{background-color:#78cbf2}.swal-button:active{background-color:#70bce0}.swal-button:focus{outline:none;box-shadow:0 0 0 1px #fff,0 0 0 3px rgba(43,114,165,.29)}.swal-button[disabled]{opacity:.5;cursor:default}.swal-button::-moz-focus-inner{border:0}.swal-button--cancel{color:#555;background-color:#efefef}.swal-button--cancel:not([disabled]):hover{background-color:#e8e8e8}.swal-button--cancel:active{background-color:#d7d7d7}.swal-button--cancel:focus{box-shadow:0 0 0 1px #fff,0 0 0 3px rgba(116,136,150,.29)}.swal-button--danger{background-color:#e64942}.swal-button--danger:not([disabled]):hover{background-color:#df4740}.swal-button--danger:active{background-color:#cf423b}.swal-button--danger:focus{box-shadow:0 0 0 1px #fff,0 0 0 3px rgba(165,43,43,.29)}.swal-content{padding:0 20px;margin-top:20px;font-size:medium}.swal-content:last-child{margin-bottom:20px}.swal-content__input,.swal-content__textarea{-webkit-appearance:none;background-color:#fff;border:none;font-size:14px;display:block;box-sizing:border-box;width:100%;border:1px solid rgba(0,0,0,.14);padding:10px 13px;border-radius:2px;transition:border-color .2s}.swal-content__input:focus,.swal-content__textarea:focus{outline:none;border-color:#6db8ff}.swal-content__textarea{resize:vertical}.swal-button--loading{color:transparent}.swal-button--loading~.swal-button__loader{opacity:1}.swal-button__loader{position:absolute;height:auto;width:43px;z-index:2;left:50%;top:50%;-webkit-transform:translateX(-50%) translateY(-50%);transform:translateX(-50%) translateY(-50%);text-align:center;pointer-events:none;opacity:0}.swal-button__loader div{display:inline-block;float:none;vertical-align:baseline;width:9px;height:9px;padding:0;border:none;margin:2px;opacity:.4;border-radius:7px;background-color:hsla(0,0%,100%,.9);transition:background .2s;-webkit-animation:swal-loading-anim 1s infinite;animation:swal-loading-anim 1s infinite}.swal-button__loader div:nth-child(3n+2){-webkit-animation-delay:.15s;animation-delay:.15s}.swal-button__loader div:nth-child(3n+3){-webkit-animation-delay:.3s;animation-delay:.3s}@-webkit-keyframes swal-loading-anim{0%{opacity:.4}20%{opacity:.4}50%{opacity:1}to{opacity:.4}}@keyframes swal-loading-anim{0%{opacity:.4}20%{opacity:.4}50%{opacity:1}to{opacity:.4}}.swal-overlay{position:fixed;top:0;bottom:0;left:0;right:0;text-align:center;font-size:0;overflow-y:auto;background-color:rgba(0,0,0,.4);z-index:10000;pointer-events:none;opacity:0;transition:opacity .3s}.swal-overlay:before{content:" ";display:inline-block;vertical-align:middle;height:100%}.swal-overlay--show-modal{opacity:1;pointer-events:auto}.swal-overlay--show-modal .swal-modal{opacity:1;pointer-events:auto;box-sizing:border-box;-webkit-animation:showSweetAlert .3s;animation:showSweetAlert .3s;will-change:transform}.swal-modal{width:478px;opacity:0;pointer-events:none;background-color:#fff;text-align:center;border-radius:5px;position:static;margin:20px auto;display:inline-block;vertical-align:middle;-webkit-transform:scale(1);transform:scale(1);-webkit-transform-origin:50% 50%;transform-origin:50% 50%;z-index:10001;transition:opacity .2s,-webkit-transform .3s;transition:transform .3s,opacity .2s;transition:transform .3s,opacity .2s,-webkit-transform .3s}@media (max-width:500px){.swal-modal{width:calc(100% - 20px)}}@-webkit-keyframes showSweetAlert{0%{-webkit-transform:scale(1);transform:scale(1)}1%{-webkit-transform:scale(.5);transform:scale(.5)}45%{-webkit-transform:scale(1.05);transform:scale(1.05)}80%{-webkit-transform:scale(.95);transform:scale(.95)}to{-webkit-transform:scale(1);transform:scale(1)}}@keyframes showSweetAlert{0%{-webkit-transform:scale(1);transform:scale(1)}1%{-webkit-transform:scale(.5);transform:scale(.5)}45%{-webkit-transform:scale(1.05);transform:scale(1.05)}80%{-webkit-transform:scale(.95);transform:scale(.95)}to{-webkit-transform:scale(1);transform:scale(1)}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+<meta name="csrf-token" content="cDLtBN2eEe1vJQ4XBuTtvTNe6aYJHelgNPFuXgdT">
+<link rel="icon" type="image/png" href="/static/images/favicons/favicon-new.png" sizes="16x16">
+<meta name="apple-mobile-web-app-title" content="Cafeland.vn">
+<meta name="application-name" content="Cafeland.vn">
+<meta name="theme-color" content="#ffffff">
+
+<meta name="robots" content="index,follow">
+
+<title>Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công - CafeLand.Vn</title>
+<meta name="description" content="Ngày 12/5 tới đây, tỉnh Thái Bình sẽ chính thức khởi công xây dựng Khu công nghiệp Hưng Phú tại xã Nam Hưng, huyện Tiền Hải với tổng mức đầu tư gần 2.000 tỷ đồng. - CafeLand.Vn">
+<meta name="keywords" content="khoi cong,khu cong nghiep,Khu kinh te Thai Binh">
+<meta name="news_keywords" content="khoi cong,khu cong nghiep,Khu kinh te Thai Binh">
+<meta http-equiv="Content-Language" content="vi">
+<meta name="language" content="vietnamese">
+
+<meta name="DC.title" content="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công - CafeLand.Vn">
+<meta name="geo.region" content="VN">
+<meta name="geo.placename" content="Ho Chi Minh">
+<meta name="geo.position" content="10.800711;106.679547">
+<meta name="ICBM" content="10.800711, 106.679547">
+
+<link rel="canonical" href="https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html">
+<!-- Meta for Facebook -> Image size 1200 x 630 -->
+<meta property="og:title" content="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công - CafeLand.Vn">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html">
+<meta property="og:image" content="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/05/10/195/ChatGPT-Image-11_02_30-10-thg-5-2025.jpg">
+<meta property="og:image:alt" content="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công - CafeLand.Vn">
+<meta property="og:description" content="Ngày 12/5 tới đây, tỉnh Thái Bình sẽ chính thức khởi công xây dựng Khu công nghiệp Hưng Phú tại xã Nam Hưng, huyện Tiền Hải với tổng mức đầu tư gần 2.000 tỷ đồng. - CafeLand.Vn">
+<meta property="og:site_name" content="Tin nhanh bất động sản CafeLand">
+<meta property="article:tag" content="khoi cong,khu cong nghiep,Khu kinh te Thai Binh">
+<meta property="article:author" content="https://www.facebook.com/batdongsancafeland">
+<meta property="article:publisher" content="https://www.facebook.com/batdongsancafeland">
+<meta property="og:see_also" content="https://cafeland.vn">
+<meta property="fb:app_id" content="600372793366266">
+<meta property="fb:admins" content="100001527503148">
+<meta property="op:markup_url" content="https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html">
+
+<!-- Meta for Twiter -> Image size 280 x 150 -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@BDS_CafeLand">
+<meta name="twitter:title" content="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công - CafeLand.Vn">
+<meta name="twitter:description" content="Ngày 12/5 tới đây, tỉnh Thái Bình sẽ chính thức khởi công xây dựng Khu công nghiệp Hưng Phú tại xã Nam Hưng, huyện Tiền Hải với tổng mức đầu tư gần 2.000 tỷ đồng. - CafeLand.Vn">
+<meta name="twitter:creator" content="@BDS_CafeLand">
+<meta name="twitter:image:src" content="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/05/10/195/ChatGPT-Image-11_02_30-10-thg-5-2025.jpg">
+
+<!-- Meta for Discoverability -->
+<meta property="place:location:latitude" content="10.800711">
+<meta property="place:location:longitude" content="106.679547">
+<meta property="business:contact_data:street_address" content="842/1/84 Nguyễn Kiệm, Phường 3, Quận Gò vấp, Tp. Hồ Chí Minh">
+<meta property="business:contact_data:locality" content="Hồ Chí Minh">
+<meta property="business:contact_data:postal_code" content="700000">
+<meta property="business:contact_data:country_name" content="Việt Nam">
+<meta property="business:contact_data:email" content="info@cafeland.vn">
+<meta property="business:contact_data:phone_number" content="0942825711">
+<meta property="business:contact_data:website" content="https://cafeland.vn">
+<meta name="copyright" content="Cafeland.vn">
+<meta name="author" content="Cafeland.vn">
+<meta name="owner" content="Bất động sản Cafeland">
+
+<!-- Meta validate Domain -->
+<meta name="google-site-verification" content="Og2TNntwnXAOFdUYeqgsdZarZPzqHvUEcPYfGwT7Y5M">
+<meta name="dmca-site-verification" content="WXR4YUtCMDZTNGNpMmd1aTgxNnRwdz090">
+<meta name="zalo-platform-site-verification" content="E_cl0lpm2XbztA4xelC9EdN0ZpEPjbHgCJCm">
+<meta name="alexaVerifyID" content="SADB45osyrQpP3Ni2kdXG81w7go">
+<script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-TC3DLV5T"></script><script type="text/javascript" src="/static/js/vendor/jquery-1.11.3.min.js"></script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () {
+    window.dataLayer.push(arguments);
+};
+
+window.gtag('consent', 'default', {
+    analytics_storage: 'granted',
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+    wait_for_update: 500
+});
+
+window.gtag('set', 'ads_data_redaction', true);
+window.gtag('set', 'url_passthrough', true);
+</script>
+<script>
+window.dataLayer = window.dataLayer || [];
+window.CAFELAND_DATALAYER_CONFIG = {"schema_version":"cafeland_cdp_1.1","site_section":"cafeland","platform":"web","identity":{"anonymous_cookie":"cf_anonymous_id","anonymous_cookie_days":395,"session_cookie":"cf_session_id","session_activity_cookie":"cf_session_last_activity","session_timeout_minutes":30,"endpoint":"\/datalayer\/identity","timeout_milliseconds":3000},"cookie":{"domain":".cafeland.vn","secure":true,"same_site":"Lax"},"consent":{"cookie_name":"cf_consent_v1","cookie_days":180,"version":"1.0","analytics_always_enabled":true,"policy_url":"\/ho-tro\/chinh-sach-bao-ve-du-lieu-ca-nhan-89.html","ui_enabled":false,"defaults":{"analytics":"unknown","ads":"unknown","personalization":"unknown"}},"user_id":null,"cdp_person_id":null,"debug":false};
+</script>
+<script type="text/javascript" src="/static/js/cafelibs/cafeland-datalayer.js?v=0.4.3"></script>
+<script type="text/javascript" src="/static/js/cafelibs/cafeland-datalayer-forms.js?v=0.1.3"></script>
+<script type="text/javascript" src="/static/js/cafelibs/cafeland-datalayer-media-bridge.js?v=0.2.0"></script>
+<script>
+if (window.CafelandDataLayer) {
+    window.CafelandDataLayer.init(window.CAFELAND_DATALAYER_CONFIG);
+}
+</script>
+<script>
+window.dataLayer = window.dataLayer || [];
+// Make the public page taxonomy available to GTM before the container starts.
+// This is a state update only; intentionally omit `event` so it cannot create
+// a second GA4 page_view.
+window.dataLayer.push({"route_name":"page.sukien.viewpage","page_type":"article_detail","page_group":"article","page_template":"article_view","content_type":"article","category_level_1":"thi_truong","category_level_2":"su_kien","category_level_3":"su_kien_doanh_nghiep","page_path":"\/su-kien\/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html","page_number":1,"category_alias":"su_kien","category_id":"2","sub_category_id":"52","article_id":"138107","content_id":"138107","author_id":"195","province_id":"34","district_id":"9616","ward_id":"9844","project_id":null,"publish_time":"2025-05-11T02:15:00+07:00","topic_type":null});
+
+if (window.CafelandDataLayer) {
+    window.CafelandDataLayer.setPageContext({"route_name":"page.sukien.viewpage","page_type":"article_detail","page_group":"article","page_template":"article_view","content_type":"article","category_level_1":"thi_truong","category_level_2":"su_kien","category_level_3":"su_kien_doanh_nghiep","page_path":"\/su-kien\/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html","page_number":1,"category_alias":"su_kien","category_id":"2","sub_category_id":"52","article_id":"138107","content_id":"138107","author_id":"195","province_id":"34","district_id":"9616","ward_id":"9844","project_id":null,"publish_time":"2025-05-11T02:15:00+07:00","topic_type":null});
+}
+</script>
+
+
+
+<script type="text/javascript" src="/static/js/cafelibs/cafeland-datalayer-article-detail.js?v=0.3.4" defer=""></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TC3DLV5T');</script>
+<!-- End Google Tag Manager -->
+
+	
+	
+		<link type="text/css" rel="stylesheet" href="/static/css/style.css?v=a.3.6">
+			<link type="text/css" rel="stylesheet" href="/static/css/style-menu.css?v=20261112-3">
+					
+		<script type="text/javascript" src="/static/js/cafelib.js?v=1e8"></script>
+	<script type="text/javascript">
+		var winWidth = window.innerWidth;
+		var lazyLoaded = 0;
+		function func_lazyload(){ lazyLoaded = 1; }
+		setTimeout(function(){
+			func_lazyload();
+		},1800);
+	</script>
+	<!-- Lib ADS -->
+	<link href="/adsLib/adsCss.css?v=0.0.1a102" rel="stylesheet">
+	<link href="/search/js/owl/css/owl.carousel.min.css" rel="stylesheet">
+	<script src="/search/js/owl/owl.carousel.js?v=0.0.0.1" type="text/javascript"></script>
+	<script src="/adsLib/adsLibs.js?v=0.0.1a54b98" type="text/javascript"></script>	
+</head>
+<body data-page="other">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TC3DLV5T"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+															    <div id="header" class="header">
+														        <input type="checkbox" id="show-menu" role="button" style="">
+<div class="menu-main menu-pc-news menu-pc-primary   menu-pc-detail " id="sevenFloatTopMenu">
+    <div class="container">
+		<div class="menu-pc-left">
+			<ul class="nav navbar-top">            
+				<li class="icon-home">
+					<a href="https://cafeland.vn" title="Bất động sản CafeLand">
+												<img class="replace-2x" src="/static/images/news/logo-new-2024.png" width="190" height="52" alt="Bất động sản CafeLand"><!--logo-new-2024.png-->
+					</a>
+				</li>
+								  					<li class="dropdown ">
+						<a href="https://cafeland.vn/tin-tuc/" title="Thị Trường">Thị Trường</a>
+						<ul class="hidden dropdown-menu">
+							<li><a href="/tin-tuc/thi-truong/1/" title="Thị Trường">Thị Trường</a></li>
+							<li><a href="/quy-hoach/" title="Quy hoạch">Quy hoạch</a></li>
+							<li><a href="/tin-tuc/ha-tang/49/" title="Hạ Tầng">Hạ Tầng</a></li>
+							<li><a href="/tin-tuc/tai-chinh/3/" title="Tài Chính">Tài Chính</a></li>
+							<li><a href="/tin-tuc/the-gioi/6/" title="Thế Giới">Thế Giới</a></li>
+							<li><a href="/su-kien/" title="Sự Kiện">Sự Kiện</a></li>
+							<li><a href="/tin-tuc/doanh-nghiep/8/" title="Doanh Nghiệp">Doanh Nghiệp</a></li>
+							<li><a href="/doanh-nhan/" title="Doanh nhân">Doanh nhân</a></li>
+							<li><a href="/phan-tich/" title="Chuyên Gia">Chuyên Gia</a></li>
+						</ul>
+					</li>
+				  							
+				<li class="">
+					<a href="https://cafeland.vn/video/" title="Video">Video</a>
+				</li>
+			
+								  					<li class="dropdown ">
+						<a href="https://cafeland.vn/vat-lieu-xay-dung/" title="VLXD">VLXD</a>
+													<ul class="hidden dropdown-menu">                
+							 								<li><a href="https://cafeland.vn/vat-lieu-xay-dung/vat-lieu-co-ban/57/" title="Vật liệu cơ bản">Vật liệu cơ bản</a></li>
+							 								<li><a href="https://cafeland.vn/vat-lieu-xay-dung/vat-lieu-moi-cong-nghe-moi/58/" title="Vật liệu mới - công nghệ mới">Vật liệu mới - công nghệ mới</a></li>
+							 								<li><a href="https://cafeland.vn/vat-lieu-xay-dung/trang-thiet-bi-noi-ngoai-that/59/" title="Trang thiết bị nội - ngoại thất">Trang thiết bị nội - ngoại thất</a></li>
+							 								<li><a href="https://cafeland.vn/vat-lieu-xay-dung/bang-gia-vlxd/60/" title="Bảng giá VLXD">Bảng giá VLXD</a></li>
+							 							</ul>
+											</li>
+				  				
+								  					<li class="dropdown ">
+						<a href="https://cafeland.vn/du-an/" title="Dự án">Dự án</a>
+													<ul class="hidden dropdown-menu">
+							 								<li><a href="https://cafeland.vn/du-an/can-ho-chung-cu/" title="Căn hộ chung cư">Căn hộ chung cư</a></li>
+							 								<li><a href="https://cafeland.vn/du-an/nha-o-xa-hoi/" title="Nhà ở xã hội">Nhà ở xã hội</a></li>
+							 								<li><a href="https://cafeland.vn/du-an/khu-do-thi/" title="Khu Đô Thị">Khu Đô Thị</a></li>
+							 								<li><a href="https://cafeland.vn/du-an/bat-dong-san-nghi-duong/" title="Bất Động Sản Nghỉ Dưỡng">Bất Động Sản Nghỉ Dưỡng</a></li>
+							 								<li><a href="https://cafeland.vn/du-an/dat-nen-du-an/" title="Đất Nền Dự Án">Đất Nền Dự Án</a></li>
+							 								<li><a href="https://cafeland.vn/du-an/nha-pho-biet-thu/" title="Nhà Phố - Biệt Thự">Nhà Phố - Biệt Thự</a></li>
+							 								<li><a href="https://cafeland.vn/du-an/khu-cong-nghiep/" title="Khu công nghiệp">Khu công nghiệp</a></li>
+							 								<li><a href="https://cafeland.vn/du-an/loai-hinh-khac/" title="Loại Hình Khác">Loại Hình Khác</a></li>
+							 							</ul>
+											</li>
+				  				            
+
+								  					<li class="dropdown ">
+						<a href="https://cafeland.vn/xu-huong/" title="Xu hướng">Xu hướng</a>
+													<ul class="hidden dropdown-menu">
+							 								<li><a href="https://cafeland.vn/xu-huong/phong-thuy/17/" title="Phong thủy">Phong thủy</a></li>
+							 								<li><a href="https://cafeland.vn/xu-huong/kham-pha/16/" title="Khám phá">Khám phá</a></li>
+							 								<li><a href="https://cafeland.vn/xu-huong/noi-ngoai-that/13/" title="Nội-Ngoại Thất">Nội-Ngoại Thất</a></li>
+							 								<li><a href="https://cafeland.vn/xu-huong/khong-gian-song/12/" title="Không gian sống">Không gian sống</a></li>
+							 							 							   								 <li><a href="https://cafeland.vn/hinh-anh/" title="Album Hình Ảnh">Album Hình Ảnh</a></li>
+							   							 							</ul>
+											</li>
+				  				     
+								  					<li class="dropdown ">
+						<a href="https://cafeland.vn/kien-thuc/" title="Kiến thức">Kiến thức</a>
+													<ul class="hidden dropdown-menu">                
+							 								<li><a href="https://cafeland.vn/kien-thuc/tu-van-hoi-dap/18/" title="Tư Vấn Hỏi Đáp">Tư Vấn Hỏi Đáp</a></li>
+							 								<li><a href="https://cafeland.vn/kien-thuc/kien-thuc-bat-dong-san/47/" title="Kiến thức bất động sản">Kiến thức bất động sản</a></li>
+							 								<li><a href="https://cafeland.vn/kien-thuc/bao-cao-phan-tich/" title="Báo cáo phân tích">Báo cáo phân tích</a></li>
+							 								<li><a href="https://cafeland.vn/kien-thuc/van-ban-phap-luat/" title="Văn bản pháp luật">Văn bản pháp luật</a></li>
+							 								<li><a href="https://cafeland.vn/kien-thuc/mau-van-ban/" title="Mẫu văn bản">Mẫu văn bản</a></li>
+							 								<li><a href="https://cafeland.vn/bang-gia-du-an/" title="Bảng giá dự án">Bảng giá dự án</a></li>
+							 								<li><a href="https://cafeland.vn/kien-thuc/bang-gia-dat/" title="Bảng giá đất">Bảng giá đất</a></li>
+							 							</ul>
+											</li>
+				  								<li>
+					<a href="/mxh/" title="MXH" target="_blank">MXH</a>
+				</li>
+				<li>
+					<a href="https://cafeland.vn/map" title="Bản đồ bất đổng sản" target="_blank">MAP</a>
+				</li>
+				<li class="dropdown">
+					<a target="_blank" href="https://nhadat.cafeland.vn" title="Nhà đất">Nhà đất</a>
+					<ul class="hidden dropdown-menu">
+						<li><a href="https://nhadat.cafeland.vn/nha-dat-ban/" target="_blank" title="Nhà đất bán">Nhà đất bán</a></li>
+						<li><a href="https://nhadat.cafeland.vn/cho-thue/" target="_blank" title="Cho thuê">Cho thuê</a></li>
+						<li><a href="https://nhadat.cafeland.vn/moi-gioi/" target="_blank" title="Cộng đồng môi giới">Cộng đồng môi giới</a></li>
+					</ul>
+				</li>
+			</ul><!-- end nav navbar nav -->
+		</div>
+		<div class="menu-pc-right">
+			<ul class="nav navbar-top" id="ul-ajax-item-list">
+								<li><a href="/ho-tro/" title="Blog hỗ trợ">Blog hỗ trợ</a></li>
+							<li><a target="_blank" href="https://nhadat.cafeland.vn/dang-nhap.html" rel="nofollow" title="Đăng nhập">Đăng nhập</a></li><li class="btn-register"><a target="_blank" href="https://nhadat.cafeland.vn/dang-ky.html" rel="nofollow" title="Đăng ký">Đăng ký</a></li></ul>
+			<script>
+				$.ajax({
+                    url: "https://cafeland.vn/get-user-nd",
+                    type: "GET",
+                    success: function (response) {
+                        $("#ul-ajax-item-list").append(response.item);
+                    },
+                    error: function () {
+                        console.log("No Cookie!");
+                    }
+                });
+			</script>
+		</div>
+        <div class="clearfix"></div>
+    </div>
+    <div class="clearfix"></div>
+</div><!-- end menu main -->
+
+		    	    </div>
+	    <!-- end header -->
+
+				
+							<div class="wrap-main get-main-home  get-boder-main-home ">
+												<div class="container wrap-main-page ">
+					<!-- ADS -->
+											<style>
+							.get-boder-main-home:before {
+								display: none;
+							}
+						</style>
+						<div class="banner-ads banner-ads-top-full pb10 topFullBannerSize" style="cursor: pointer;height: 180px;width:1170px;">
+							<a rel="nofollow" target="_blank" href="https://cafeland.vn/ads-header/11786/">
+								<iframe class="topFullBannerSize" style="height: 180px;width:1170px;" allowtrancparency="yes" frameborder="0" src="https://static1.cafeland.vn/cafelandnew/upload/quangcao/2026/TOP-BANNER-1170x180/index.html" width="100%" scrolling="no"></iframe>
+							</a>
+						</div>
+																<script>   
+		var interval_obj = setInterval(function(){
+			var new_id = 138107
+			$.ajax({
+			   type:'POST',
+			   url:'/check-up-view',
+			   headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+			   data:{new_id:new_id},
+			   success:function(data){
+					console.log(data.success);
+			   }
+			});
+			clearInterval(interval_obj);
+		}, 1000);
+	</script>
+			<div class="breakcrumb-pc">
+			<div class="left-bot-col">
+				<div class="breakcrumbNews">
+					<ul itemscope="" itemtype="https://schema.org/BreadcrumbList">
+												  						  					  	
+							<li class="active" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+																	<a href="https://cafeland.vn/" itemprop="item"><span itemprop="name"> <span style="display: none;">Trang chủ</span><img src="/static/images/news/ion_home-sharp.png" width="20" height="20"> </span></a>
+																<meta itemprop="position" content="1">
+							</li>
+							  
+						  					  	
+							<li class="active" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+																	<a href="https://cafeland.vn/su-kien/" itemprop="item"><span itemprop="name"> Sự Kiện </span></a>
+																<meta itemprop="position" content="2">
+							</li>
+							  
+						  					  	
+							<li class="active" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+																	<a href="https://cafeland.vn/su-kien/su-kien-doanh-nghiep/52/" itemprop="item"><span itemprop="name">Sự kiện doanh nghiệp</span></a>
+																<meta itemprop="position" content="3">
+							</li>
+							  
+						  								
+					</ul>				
+				</div>
+			</div>
+			<div class="right-bot-col">
+				<div class="boxGoogleSearchTop">
+    <div class="boxGoogleSearch">
+	    <input type="hidden" class="catGoogleSearch" name="catGoogleSearch" value="" style="">
+	    <input type="text" class="inputGoogleSearch" name="inputGoogleSearch" placeholder="Tìm kiếm" value="" style="">
+	    <input type="button" class="okGoogleSearch" style="">
+    </div><!-- box google search -->
+</div>			</div>
+			<div class="clearfix"></div>
+		</div>
+		<div class="block">
+			<div class="box-post-main-title pb15">
+                <h1 class="sevenPostTitle blue" itemprop="headline" id="scrollToPost"><a href="https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html">Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công</a></h1>
+            </div><!-- end post main title -->
+		</div>
+	    <div class="left-col">
+        <div class="block pb15">
+			<div class="box-post-main-title">
+								<div class="info-date right" style="display: inline-flex;">
+																		<div style="display: contents;">
+								<audio controls="" controlslist="nodownload" style="width: revert;margin-right: 10px;height: 30px;">
+									<source src="https://static1.cafeland.vn/cafelandnew/upload/2024/585c997f-7216-4ea4-bd85-275fdfae9bdb.mp3" type="audio/mpeg">
+								</audio>
+							</div>
+																10/05/2025 7:15 PM
+				</div>
+            </div><!-- end post main title -->
+            <div class="sevenPostShare pb15">
+	<div>
+		<div style="float:left;width:auto;height: 20px;margin-right: 0px;margin-top: 0px;margin-left: 0px;">
+			<div class="fb-share-button" data-href="https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" data-layout="button_count" data-size="small"><a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Chia sẻ</a></div>
+		</div>
+					<div style="float: left;margin-top: 2px;">
+				<a href="https://news.google.com/publications/CAAqBwgKMKySuAswua3PAw?ceid=VN:vi" target="_blank" style="border-radius: 10px;border: 1px solid #d3d3d3;color: #979393;padding: 2px 5px;font-size: 12px;margin-left: 5px;">Theo dõi Cafeland trên<img src="https://static1.cafeland.vn/cafelandnew/hinh-anh/2022/05/31/104/Google_News_2015.png" width="54" height="10" alt="Theo dõi Cafeland trên" style="height: 16px;padding-top: 6px;padding-left: 5px;"></a></div>
+				<div class="clearfix"></div>
+    </div>
+    <div class="clearfix"></div>
+</div><!-- end sevenPostShare -->        </div>
+        <div class="block">            
+            <a href="javascript:void(0);" class="popUpRatingProject" name="2691" rel="nofollow" style="display: none;">10 năm nay</a>
+            			
+            <div class="page-content" style="">
+                <div class="sevenPostWrap pb10" itemprop="articleBody">                   
+                    <div id="sevenBoxNewContentInfoNo" class="sevenPostContent " style="position: relative; z-index: 1000;">
+                        <div class="sevenPostDes">Ngày 12/5 tới đây, tỉnh Thái Bình sẽ chính thức khởi công xây dựng Khu công nghiệp Hưng Phú tại xã Nam Hưng, huyện Tiền Hải với tổng mức đầu tư gần 2.000 tỷ đồng.</div>
+					</div>
+											<div id="sevenBoxNewContentInfoNo" class="sevenPostContent" style="position: relative; z-index: 1000;">
+							<div class="box-content box-relate-content">
+								<ul class="list-type-yop">
+																										 <li>
+										<a href="https://cafeland.vn/su-kien/thanh-hoa-sap-khoi-cong-khu-cong-nghiep-gan-2000-ty-dong-157049.html" title="Thanh Hóa sắp khởi công khu công nghiệp gần 2.000 tỷ đồng">
+											Thanh Hóa sắp khởi công khu công nghiệp gần 2.000 tỷ đồng
+										</a>
+										<div class="clearfix"></div>
+									 </li>
+									 																										 <li>
+										<a href="https://cafeland.vn/tin-tuc/khoi-cong-khu-do-thi-hon-2900-ty-dong-tai-phu-tho-157043.html" title="Khởi công khu đô thị hơn 2.900 tỷ đồng tại Phú Thọ">
+											Khởi công khu đô thị hơn 2.900 tỷ đồng tại Phú Thọ
+										</a>
+										<div class="clearfix"></div>
+									 </li>
+									 																																																																																				</ul>
+								<div class="clearfix"></div>
+							</div>
+						</div>
+										<div id="sevenBoxNewContentInfo" class="sevenPostContent postNews " style="position: relative; z-index: 1000;">
+						<p style="text-align: center;"><div class="checkRichMedia"><img longdesc="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công" title="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công- Ảnh 1." alt="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công- Ảnh 1." src="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/05/10/195/ChatGPT-Image-11_02_30-10-thg-5-2025.jpg" style="height: auto;"><div id="getRichMediaList"></div><div class="bannerADSG bannerImageFooter" id="bannerImageFooterADS"><div class="bannerClose"><button name="closeBanner" onclick="adsContentJS.closeAdsEvent('.bannerImageFooter')">✕</button></div><div class="bannerContainer"><div id="slideBannerImgFtr" class="owl-carousel owl-banner owl-theme owl-loaded owl-drag"><div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 680px;"><div class="owl-item active" style="width: 330px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=d6347f5a7b49bae7c8f8dea1151c2838&amp;bps=4&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/static01/sgd/news/2026/11/18/nha-kho-xuong-da-nang-lien-chieu-1794998064-nhadat.cafeland.vn.jpg" alt=""></div><div class="info"><div class="title">CHO THUÊ KHO XƯỞNG KCN HÒA KHÁNH - LIÊN CHIỂU - ĐÀ NẴNG</div><div class="vmore" style="font-size:13px !important;">Xem thêm</div></div></a></div></div><div class="owl-item active" style="width: 330px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=7732cee8bb5985b9e02272ca150a88e9&amp;bps=4&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://nhadat.cafeland.vn/image-data/540-315/static1.cafeland.vn/cafelandnew/hinh-anh/2026/06/04/215/kcn-hoa-khanh.png" alt=""></div><div class="info"><div class="title">Cho thuê Khu công nghiệp Khu công nghiệp Hòa Khánh</div><div class="vmore" style="font-size:13px !important;">Xem thêm</div></div></a></div></div></div></div><div class="owl-nav disabled"><button type="button" aria-label="Nav element" class="owl-prev"><span aria-label="Previous">‹</span></button><button type="button" aria-label="Nav element" class="owl-next"><span aria-label="Next">›</span></button></div><div class="owl-dots disabled"><button role="button" aria-label="Button Dots" class="owl-dot active"><span></span></button></div></div></div><div class="bannerSponsorship"><a href="https://cafeland.vn/ho-tro/quang-cao-banner-66.html" target="_blank" title="Sponsored" rel="nofollow"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16" style="margin-top:4px;"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"></path><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"></path></svg><span style="font-size:12px !important;">Sponsored</span></a></div></div></div></p>
+
+<p style="text-align: center;"><em>Khu công nghiệp Hưng Phú được quy hoạch hướng tới thu hút các nhà đầu tư đến từ Hàn Quốc, Nhật Bản, châu Âu -  Ảnh minh họa. </em></p><div class="bannerADSG bannerCarouselContentADS slideCarouselCtnDef" id="bannerCarouselContentADS"><div class="bannerClose"><button name="closeBanner" onclick="adsContentJS.closeAdsEvent('.bannerCarouselContentADS')">✕</button></div><div class="bannerContainer"><div id="slideBannerCarouselCtn" class="owl-carousel owl-banner owl-theme owl-loaded owl-drag"><div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(-820px, 0px, 0px); transition: all; width: 3280px;"><div class="owl-item cloned" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=ef1bb286f346b161faf75848d16effc3&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/VIP%20TR%E1%BB%8CN%20%C4%90%E1%BB%9CI%20SOCIAL.png" alt=""></div><div class="info"><div class="title">Chỉ hết VIP khi bạn có khách - hiển thị trọn đời tại HƯNG YÊN</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div><div class="owl-item cloned" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=c621fb8131c47e5832166b3b940b92bb&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/map.png" alt=""></div><div class="info"><div class="title">Bản đồ nhà đất HƯNG YÊN</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div><div class="owl-item active" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=78af5d2ff29c28364a5c2d2c17dfede7&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/24.png" alt=""></div><div class="info"><div class="title">Nhà ở xã hội Hưng Yên</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div><div class="owl-item active" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=f1983222fc9379445c6e82593ad096eb&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/TO%C3%80N%20QU%E1%BB%90C.png" alt=""></div><div class="info"><div class="title">Nhà ở xã hội TOÀN QUỐC</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div><div class="owl-item" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=ef1bb286f346b161faf75848d16effc3&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/VIP%20TR%E1%BB%8CN%20%C4%90%E1%BB%9CI%20SOCIAL.png" alt=""></div><div class="info"><div class="title">Chỉ hết VIP khi bạn có khách - hiển thị trọn đời tại HƯNG YÊN</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div><div class="owl-item" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=c621fb8131c47e5832166b3b940b92bb&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/map.png" alt=""></div><div class="info"><div class="title">Bản đồ nhà đất HƯNG YÊN</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div><div class="owl-item cloned" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=78af5d2ff29c28364a5c2d2c17dfede7&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/24.png" alt=""></div><div class="info"><div class="title">Nhà ở xã hội Hưng Yên</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div><div class="owl-item cloned" style="width: 400px; margin-right: 10px;"><div class="item"><a href="https://nhadat.cafeland.vn/analytics-ads/ctag?ctm=f1983222fc9379445c6e82593ad096eb&amp;bps=8&amp;ref=https%3A%2F%2Fcafeland.vn%2Fsu-kien%2Fkhu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" target="_blank" title="" rel="nofollow"><div class="img"><img src="https://static2.cafeland.vn/nhadat/files/TO%C3%80N%20QU%E1%BB%90C.png" alt=""></div><div class="info"><div class="title">Nhà ở xã hội TOÀN QUỐC</div><div class="preview"></div><div class="vmore" style="font-size:14px !important;">Xem thêm</div></div></a></div></div></div></div><div class="owl-nav disabled"><button type="button" aria-label="Nav element" class="owl-prev"><span aria-label="Previous">‹</span></button><button type="button" aria-label="Nav element" class="owl-next"><span aria-label="Next">›</span></button></div><div class="owl-dots disabled"></div></div></div><div class="bannerSponsorship"><a href="https://cafeland.vn/ho-tro/quang-cao-banner-66.html" target="_blank" title="Sponsored" rel="nofollow"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16" style="margin-top:4px;"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"></path><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"></path></svg><span style="font-size:12px !important;">Sponsored</span></a></div></div>
+
+<p>Khu Công nghiệp Hưng Phú được Thủ tướng Chính phủ chấp thuận chủ trương đầu tư từ tháng 9/2024, với tổng vốn đầu tư 1.939,64 tỷ đồng, trong đó vốn góp của nhà đầu tư là 300 tỷ đồng. Dự án được triển khai bởi Công ty cổ phần Khu công nghiệp Geleximco Hưng Phú (thuộc Tập đoàn Geleximco). Thời hạn hoạt động là 50 năm kể từ ngày được phê duyệt chủ trương đầu tư.</p>
+
+<p>Toàn bộ dự án sẽ được quy hoạch đồng bộ với hệ thống đường giao thông nội bộ, hạ tầng kỹ thuật, xử lý nước thải, cấp điện, cấp nước, thông tin liên lạc và các công trình phụ trợ phục vụ sản xuất – kinh doanh. Đặc biệt, khu công nghiệp còn được tích hợp quỹ đất để xây dựng khu nhà ở công nhân và tiện ích phục vụ đời sống người lao động, góp phần giải bài toán thiếu hụt hạ tầng an sinh tại các khu công nghiệp mới.</p>
+
+<p>Cùng ngày, Nhà máy sản xuất ô tô GEL-O&amp;J tại khu công nghiệp Hưng Phú, với tổng vốn đầu tư 319 triệu USD (gần 8.300 tỷ đồng) cũng sẽ được khởi công. Nhà máy được có công suất thiết kế 120.000 xe/năm, doanh thu kỳ vọng đạt 75.000 tỷ đồng/năm và tạo việc làm cho hơn 1.000 lao động địa phương.</p>
+
+<p>Theo quy hoạch tổng thể quốc gia và quy hoạch vùng Đồng bằng sông Hồng, Thái Bình được định hướng là tỉnh công nghiệp – dịch vụ, tập trung phát triển các ngành công nghệ cao, thân thiện môi trường và có khả năng xuất khẩu. Khu công nghiệp Hưng Phú là một trong những khu công nghiệp mới được quy hoạch hướng tới thu hút các nhà đầu tư đến từ Hàn Quốc, Nhật Bản, châu Âu và đặc biệt là các tập đoàn sản xuất xe điện và công nghiệp phụ trợ đến từ Trung Quốc.</p>
+
+<p>Trước đó, Thái Bình cũng chứng kiến hàng loạt dự án lớn đổ bộ vào các khu công nghiệp như Liên Hà Thái và Cầu Nghìn, trong đó có: Nhà máy sản xuất quạt trần Yuan Long (3.000 tỷ đồng); Nhà máy kính áp tròng Pegavision (200 triệu USD); Nhà máy Good Way Việt Nam (45 triệu USD); Nhà máy Mylux Việt Nam; Dự án phụ tùng ô tô của Geleximco và đối tác Trung Quốc (400 triệu USD)…</p>
+
+ 
+<!--Sat May 10 2025 09:08:31 GMT+0700 (Indochina Time) -- Sat May 10 2025 09:08:31 GMT+0700 (Indochina Time) -- Sat May 10 2025 16:41:32 GMT+0700 (Indochina Time)-->
+						                    </div>
+                    <div class="clearfix"></div>
+					
+										
+					
+                    						<div class="pb15">
+							<div class="title-pc-keys">Có thể bạn quan tâm</div>
+							<ul class="list-type-14 page-box-hot-share">
+																	<li>
+										<a href="https://cafeland.vn/su-kien/sap-khoi-cong-nha-may-san-xuat-o-to-gan-8300-ty-dong-tai-thai-binh-138102.html" class="wrap-img animated-background" style="max-width: 140px;" title="Sắp khởi công nhà máy sản xuất ô tô gần 8.300 tỷ đồng tại Thái Bình">
+											<img data-src="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/05/10/195/nha-may-san-xuat-o-to.jpeg" src="/static/images/img_empty.png" width="140" height="97" alt="Sắp khởi công nhà máy sản xuất ô tô gần 8.300 tỷ đồng tại Thái Bình" class="lazyload">
+										</a>
+										<p class="box-title-share"><a href="https://cafeland.vn/su-kien/sap-khoi-cong-nha-may-san-xuat-o-to-gan-8300-ty-dong-tai-thai-binh-138102.html" title="Sắp khởi công nhà máy sản xuất ô tô gần 8.300 tỷ đồng tại Thái Bình">Sắp khởi công nhà máy sản xuất ô tô gần 8.300 tỷ đồng tại Thái Bình</a></p>
+										<p class="box-content-share">Ngày 12/5 tới đây, tỉnh Thái Bình sẽ khởi công dự án Nhà máy sản xuất ô tô GEL-O&amp;J tại Khu công nghiệp Hưng Phú (huyện Tiền Hải). Dự án có tổng vốn đầu tư 319 triệu USD (tương đương khoảng 8.287 tỷ đồng), được kỳ vọng sẽ trở thành động lực phát triển kinh tế - công nghiệp mới cho khu vực ven biển Đồng bằng sông Hồng.</p>
+										<div class="clearfix"></div>
+									</li>
+																	<li>
+										<a href="https://cafeland.vn/tin-tuc/khu-cong-nghiep-gan-5000-ty-tai-thai-binh-chinh-thuc-khoi-cong-136242.html" class="wrap-img animated-background" style="max-width: 140px;" title="Khu công nghiệp gần 5.000 tỷ tại Thái Bình chính thức khởi công">
+											<img data-src="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/03/26/195/vsip_thai_binh.jpg" src="/static/images/img_empty.png" width="140" height="97" alt="Khu công nghiệp gần 5.000 tỷ tại Thái Bình chính thức khởi công" class="lazyload">
+										</a>
+										<p class="box-title-share"><a href="https://cafeland.vn/tin-tuc/khu-cong-nghiep-gan-5000-ty-tai-thai-binh-chinh-thuc-khoi-cong-136242.html" title="Khu công nghiệp gần 5.000 tỷ tại Thái Bình chính thức khởi công">Khu công nghiệp gần 5.000 tỷ tại Thái Bình chính thức khởi công</a></p>
+										<p class="box-content-share">Sáng 26/3, Thủ tướng Chính phủ Phạm Minh Chính và Thủ tướng Cộng hòa Singapore Lawrence Wong đã cùng tham dự lễ khởi công xây dựng Khu công nghiệp Việt Nam – Singapore (VSIP) Thái Bình và trao các văn kiện hợp tác kinh tế. Đây là dấu mốc quan trọng trong quan hệ hợp tác kinh tế giữa hai quốc gia, mở ra cơ hội thu hút đầu tư và thúc đẩy phát triển kinh tế tỉnh Thái Bình.</p>
+										<div class="clearfix"></div>
+									</li>
+																	<li>
+										<a href="https://cafeland.vn/tin-tuc/thai-binh-sap-co-them-khu-cong-nghiep-gan-5000-ty-dong-rong-hon-nua-quan-hoan-kiem-135617.html" class="wrap-img animated-background" style="max-width: 140px;" title="Thái Bình sắp có thêm khu công nghiệp gần 5.000 tỷ đồng, rộng hơn nửa quận Hoàn Kiếm">
+											<img data-src="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/03/12/195/khu_cong_nghiep_vsip_thai_binh.jpg" src="/static/images/img_empty.png" width="140" height="97" alt="Thái Bình sắp có thêm khu công nghiệp gần 5.000 tỷ đồng, rộng hơn nửa quận Hoàn Kiếm" class="lazyload">
+										</a>
+										<p class="box-title-share"><a href="https://cafeland.vn/tin-tuc/thai-binh-sap-co-them-khu-cong-nghiep-gan-5000-ty-dong-rong-hon-nua-quan-hoan-kiem-135617.html" title="Thái Bình sắp có thêm khu công nghiệp gần 5.000 tỷ đồng, rộng hơn nửa quận Hoàn Kiếm">Thái Bình sắp có thêm khu công nghiệp gần 5.000 tỷ đồng, rộng hơn nửa quận Hoàn Kiếm</a></p>
+										<p class="box-content-share">Sau thời gian chuẩn bị và giải phóng mặt bằng, tỉnh Thái Bình sắp đón thêm một khu công nghiệp quy mô lớn với tổng vốn đầu tư gần 5.000 tỷ đồng. Đây là dự án KCN VSIP Thái Bình, do Công ty Cổ phần Phát triển đô thị và khu công nghiệp Việt Nam - Singapore (VSIP) làm chủ đầu tư, dự kiến sẽ khởi công vào cuối tháng 3/2025.</p>
+										<div class="clearfix"></div>
+									</li>
+															</ul>
+						</div>
+                    																<div class="sevenPostAuthor"><a href="https://cafeland.vn/tac-gia/bao-minh-27/" title="Bảo Minh">Bảo Minh</a></div><!-- sevenPostAuthor -->
+																				
+																									<div class="link-source-wrapper noactive" style="text-align: right;margin-top: 0px;float: right;position: relative;">
+								<p>
+									<a href="javascript:;" rel="nofollow" class="btn-copy-link-source box-v-ndt">
+																					<i>theo Thanhnienviet</i>
+																			</a>
+								</p>
+								<div class="link-source-detail">
+									<span class="link-source-detail-title">Link bài gốc</span>
+									<span class="btn-copy-link-source copy-source"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 2.08333C2.38949 2.08333 2.28351 2.12723 2.20537 2.20537C2.12723 2.28351 2.08333 2.38949 2.08333 2.5V8.33333C2.08333 8.44384 2.12723 8.54982 2.20537 8.62796C2.28351 8.7061 2.38949 8.75 2.5 8.75H7.5C7.61051 8.75 7.71649 8.7061 7.79463 8.62796C7.87277 8.54982 7.91667 8.44384 7.91667 8.33333V2.5C7.91667 2.38949 7.87277 2.28351 7.79463 2.20537C7.71649 2.12723 7.61051 2.08333 7.5 2.08333H6.66667C6.43655 2.08333 6.25 1.89679 6.25 1.66667C6.25 1.43655 6.43655 1.25 6.66667 1.25H7.5C7.83152 1.25 8.14946 1.3817 8.38388 1.61612C8.6183 1.85054 8.75 2.16848 8.75 2.5V8.33333C8.75 8.66485 8.6183 8.9828 8.38388 9.21722C8.14946 9.45164 7.83152 9.58333 7.5 9.58333H2.5C2.16848 9.58333 1.85054 9.45164 1.61612 9.21722C1.3817 8.9828 1.25 8.66485 1.25 8.33333V2.5C1.25 2.16848 1.3817 1.85054 1.61612 1.61612C1.85054 1.3817 2.16848 1.25 2.5 1.25H3.33333C3.56345 1.25 3.75 1.43655 3.75 1.66667C3.75 1.89679 3.56345 2.08333 3.33333 2.08333H2.5Z" fill="white"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M2.91666 1.25C2.91666 0.789762 3.28976 0.416667 3.75 0.416667H6.25C6.71023 0.416667 7.08333 0.789762 7.08333 1.25V2.08333C7.08333 2.54357 6.71023 2.91667 6.25 2.91667H3.75C3.28976 2.91667 2.91666 2.54357 2.91666 2.08333V1.25ZM6.25 1.25H3.75V2.08333H6.25V1.25Z" fill="white"></path></svg><i>Lấy link</i></span>
+									<span class="link-source-full"><input type="text" value="https://thanhnienviet.vn/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-209251005110832104.htm" id="clipboard-area" style=""></span>
+									<div class="arrow-down"></div>
+								</div>
+							</div>
+							<script>
+								$('.copy-source').click(function() {
+									var copyText = document.querySelector("#clipboard-area");
+									copyText.focus();
+									copyText.select();
+									document.execCommand("copy");
+								});
+								$('.btn-copy-link-source').click(function() {
+								  var $this = $('.link-source-wrapper');
+								  if ($this.hasClass('active')) {
+									$this.removeClass('active').addClass('noactive');
+								  } else {
+									$this.addClass('active').removeClass('noactive');
+								  }
+								});
+							</script>
+							<style>
+								.link-source-wrapper.noactive .link-source-detail{
+									display: none;
+								}
+								.link-source-wrapper.active .link-source-detail{
+									display: block;
+								}
+								.link-source-detail {
+									background: #838383;
+									border-radius: 6px;
+									width: 300px;
+									position: absolute;
+									right: 0;
+									bottom: 30px;
+									padding: 10px 12px;
+								}
+								.link-source-detail span.link-source-detail-title {
+									color: rgba(255,255,255,0.8);
+									float: left;
+									font-size: 13px;
+								}
+								.link-source-detail span.btn-copy-link-source.copy-source {
+									padding: 3px;
+									border: 1px solid;
+									border-radius: 5px;
+									color: white;
+									opacity: 0.4;
+									cursor: pointer;
+									float: right;
+									font-size: 12px;
+									margin-bottom: 5px;
+									line-height: initial;
+								}
+								.link-source-detail .link-source-full {
+									color: #fff!important;
+									display: block;
+									word-break: break-all;
+									margin-top: 20px;
+									clear: both;
+									border: 1px solid;
+									padding: 0 10px;
+									border-radius: 5px;
+									font-size: 13px;
+								}
+								.link-source-detail .arrow-down {
+									width: 0;
+									height: 0;
+									border-left: 10px solid transparent;
+									border-right: 10px solid transparent;
+									border-top: 10px solid #838383;
+									position: absolute;
+									bottom: -10px;
+									right: 16px;
+								}
+								#clipboard-area{
+									width: 100%;
+									border: none;
+									color: #fff;
+									height: 35px;
+								}
+								.box-v-ndt{
+									padding: 2px 10px;
+									font-size: 12px;
+									line-height: 24px;
+									background: #f7f7f7;
+									box-sizing: border-box;
+									border-radius: 10px;
+									color: #8f8f8f;
+									font-weight: 100;
+									float: right;
+									margin-top: -2px;
+								}
+							</style>
+																		
+					<div class="clearfix"></div>
+					
+																
+											<div class="nhaDatSpecialVip">
+		<div>
+			<div class="box-title hover-suggestions hasTooltip" style="display: block; max-height: 65px;">
+				<ul class="box-title-content">
+					<li class="active">
+						<h2 class="sevenMainTitle hover-suggestions" style="display: contents"><a href="https://nhadat.cafeland.vn/nha-dat-ban-tai-dong-chau-hung-yen/" title="Mua bán nhà đất tại Đồng Châu, Hưng Yên" target="_blank">Mua bán nhà đất tại Đồng Châu, Hưng Yên</a></h2>
+						<a rel="nofollow" target="_blank" class="a-hover-suggestions tooltipInfo dishidden" href="https://nhadat.cafeland.vn/ho-tro/tin-nao-se-duoc-hien-thi-o-muc-mua-ban-nha-dat-noi-bat-181.html"><i class="fa fa-info-circle tool-tip"></i><span class="tooltiptext">Bạn muốn tin đăng của bạn hiển thị ở đây ?</span></a>
+					</li>
+					<li class="text-creat">
+						<a href="https://nhadat.cafeland.vn/member/dang-tin.html?tinhthanh=34&amp;quanhuyen=0" target="_blank" title="Thêm tài sản của bạn vào đây" rel="nofollow">Thêm tài sản của bạn vào đây &gt;&gt;</a>
+					</li>
+				</ul>
+				<div class="clearfix"></div>
+			</div>
+			<div class="box-content an-bot-nha-dat">
+				<div id="propertySlide" class="row-cust owl-carousel owl-theme">
+					<div class="itemRow col-12-cust col-md-3-cust item">
+						<div class="itemReals property-vip-card">
+							<iframe class="property-vip-frame" src="https://static1.cafeland.vn/cafelandnew/quangcao/2026/cafeland-news-vip/banner-area.html?layout=listing&amp;height=304&amp;placement=property_block&amp;area_type=ward&amp;area_id=9844&amp;area_name=%C4%90%E1%BB%93ng%20Ch%C3%A2u" title="Đăng tin nhà đất trên CafeLand" width="420" height="304" loading="lazy" style="display:block;width:100%;max-width:420px;height:304px;border:0"></iframe>
+						</div>
+					</div>
+											<div class="itemRow col-12-cust col-md-3-cust item">
+							<div class="itemReals">
+																                    
+								<a href="https://nhadat.cafeland.vn/ban-dat-tho-cu-ban-dat-180m2-co-san-180-m2-tho-cu-gia-35-ty-tai-xa-dong-co-huy-3154950.html" class="img" target="_blank" title="Bán đất thổ cư: Bán Đất 180m2 có sẵn 180 m2 thổ cư giá 3.5 tỷ tại Xã Đông Cơ Huy">
+									 <img src="https://nhadat.cafeland.vn/user/assets/img/properties/property-no.jpg" alt="Bán đất thổ cư: Bán Đất 180m2 có sẵn 180 m2 thổ cư giá 3.5 tỷ tại Xã Đông Cơ Huy" width="200" height="170" onerror="this.src='https://nhadat.cafeland.vn/user/assets/img/properties/property-no.jpg'"> 																		<div class="poptool-icon"><span class="icon-img"></span><span class="infor-text">2</span></div>
+								</a>
+								<div class="item-content">
+									<a href="https://nhadat.cafeland.vn/ban-dat-tho-cu-ban-dat-180m2-co-san-180-m2-tho-cu-gia-35-ty-tai-xa-dong-co-huy-3154950.html" class="title mb-2 mb-title-cust" target="_blank" title="Bán đất thổ cư: Bán Đất 180m2 có sẵn 180 m2 thổ cư giá 3.5 tỷ tại Xã Đông Cơ Huy">Bán đất thổ cư: Bán Đất 180m2 có sẵn 180 m2 thổ cư giá 3.5 tỷ tại Xã Đông Cơ Huy</a>
+									<div class="mb-2-cust"><span class="price">3 tỷ 500 triệu</span><span class="area">- 180m2</span></div>
+									<div class="location mb-2-cust"><span class="fa fa-map-marker"></span> Đồng Châu, Hưng Yên</div>
+									<div class="postTime w-49 d-inline-cust">Hôm nay</div>
+									<div class="contactTel w-49 d-inline-cust"><div class="btnContactTel" title="Điện thoại liên lạc" data-phone="0904761311">0904761***</div></div>
+								</div>
+							</div>
+						</div>            
+									</div>
+			</div>
+		</div>
+		<style>
+			.nhaDatSpecialVip .hover-suggestions {padding-right: 0;}
+			.nhaDatSpecialVip .box-title-content {display: inline-flex; width: 100%;margin-left: 0;}
+			.nhaDatSpecialVip .box-title-content li.active{width: 65%;padding-left: 0px;}
+			.nhaDatSpecialVip .box-title-content li.text-creat{width: 35%;text-align: right;padding-right: 0px;font-weight: bold;color: #005ba0;}
+			.row-cust { --bs-gutter-x: 1.5rem; --bs-gutter-y: 0; display: flex; flex-wrap: wrap;}
+			.row-cust>*{flex-shrink: 0; width: 100%; max-width: 100%;}
+			.col{flex: 1 0 0%;}
+			.col-12-cust{flex: 0 0 auto; width: 100%;}
+			.col-md-3-cust{flex: 0 0 auto; width: 23.7%;}
+			.w-49{width:49%;}
+			.mb-2-cust{margin-bottom:.2rem!important;display: -webkit-box;-webkit-line-clamp: 1;-webkit-box-orient: vertical;overflow: hidden;}
+			.d-inline-cust{display: inline-block;}
+			
+			.nhaDatSpecialVip{padding: 0px 15px; background: #f2f2f2; border-radius: 10px;}
+			.nhaDatSpecialVip .box-title{margin-top:10px;padding-top: 5px;}
+			.nhaDatSpecialVip .box-content{padding-top: 18px;padding-bottom:0px;}
+			.itemRow{margin-right:13px;margin-bottom:14px;}        
+			.itemRow:nth-child(4n){margin-right:0px;}        
+			.itemReals{border-radius:8px;box-shadow: rgba(0, 0, 0, .1) 0 2px 3px 0; border: 1px solid #f2f2f2; line-height:20px; position: relative;background: #fff;height: 304px;}
+			.nhaDatSpecialVip .itemReals.property-vip-card{display:flex;align-items:center;justify-content:center;height:304px;overflow:hidden;}
+			.itemReals .item-content{padding:10px;font-size: 13px;}
+			.itemReals .img{width:100%; background-color:#f5f5f5; height: 170px; overflow: hidden; display: block; position: relative;}
+			.itemReals .img img{width:100%;object-fit: cover; height: 170px; border-radius: 8px 8px 0px 0px;}
+			.itemReals .img .icon-video-full{ width: 50px; height: 50px; position: absolute; z-index: 1; top: 0; left: 0; bottom: 0; right: 0; margin: auto;
+				background: url('https://nhadat.cafeland.vn/light_theme/css/images/icon-video-larg.svg') no-repeat; background-size: cover; display: inline-block;
+			}
+			.itemReals .reals-typevip {background: url('https://nhadat.cafeland.vn/light_theme/css/images/frame-red.svg') no-repeat; background-position: right; border-top-left-radius: 5px;
+				border-bottom-left-radius: 5px; width: 35px; height: 23px; position: absolute; z-index: 1; right: -5px; color: #fff; font-size: 14px; text-align: left; padding: 3px 0 3px 17px;
+				font-style: normal; font-weight: 700; margin-top: 7px; top:0;
+			}
+			.itemReals .reals-uytin {background: url('https://nhadat.cafeland.vn/light_theme/css/images/frame-yellow.svg') no-repeat; height: 24px; width: 75px; position: absolute; z-index: 1; left: -10px; height: 35px; color: #fff; font-size: 14px; text-align: left; padding: 6px 0 0 27px; font-style: normal; font-weight: 700; margin-top: 3px;}
+			.itemReals .title{color:#005ba0; font-weight: 600; font-size: 14px;}
+			.itemReals .price{color: #e03c31; margin-right:7px; font-weight: bold;}
+			.itemReals .location span{margin-right:3px;}
+			.itemReals .contactTel{text-align: right;}
+			.itemReals .contactTel div{background-color: #005ba0;color:#FFF; padding:3px 5px 3px 5px; border-radius: 5px;}
+			.itemReals .contactTel div:hover{cursor: pointer;color: #fff}
+			
+
+			.itemReals .poptool-icon{position: absolute; z-index: 2; right: 0; padding: 5px; right: 5px; bottom:0px;}
+			.itemReals .poptool-icon .icon-img {width: 22px;height: 22px;background: url('https://nhadat.cafeland.vn/light_theme/css/images/icon-image.svg') no-repeat;display: inline-block;}
+			.itemReals .poptool-icon .infor-text {color: #fff; font-weight: 700; font-size: normal; float: right; padding: 2px 2px 2px 5px;}
+
+			.itemRow.vip{background-color:#ffedcc;}
+			.itemRow.vip .itemReals{border:1px solid #ffa400;}
+			
+			#propertySlide{display: flex;}
+			#propertySlide .owl-stage-outer{display: inline-block;}
+			#propertySlide .owl-stage-outer .owl-item .col-md-3-cust.item{display: inline;}
+			#propertySlide .box-image-ads{height: 304px;object-fit: cover;border-radius: 8px;}
+
+			#propertySlide .owl-nav .owl-prev, #propertySlide .owl-nav .owl-next {
+				color: #c3c3c3;
+				border: 1px solid #c3c3c3;
+				border-radius: 50%;
+				width: 25px;
+				height: 25px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				font-size: 25px;
+				line-height: 1;
+				transition: background 0.3s;
+				position: absolute;
+				top: 44%;
+				transform: translateY(-50%);
+				background: #fff;
+				font-weight: bold;
+			}
+			#propertySlide .owl-nav .owl-prev span, #propertySlide .owl-nav .owl-next span {
+				margin-top: -6px;
+			}
+
+			#propertySlide .owl-nav .owl-prev:hover, #propertySlide .owl-nav .owl-next:hover {
+			}
+
+			#propertySlide .owl-nav .owl-prev {
+				left: -10px;
+			}
+
+			#propertySlide .owl-nav .owl-next {
+				right: -10px;
+			}
+			
+			.nhaDatSpecialVip .box-contact-oa{
+				text-align: right;
+				padding-bottom: 15px;
+				margin-top: -5px;
+			}
+			.nhaDatSpecialVip .box-contact-oa .icon-zalo-oa{
+				background: #fff;
+				border-radius: 8px;
+				box-shadow: rgba(0, 0, 0, .1) 0 2px 3px 0;
+				border: 1px solid #f2f2f2;
+				padding: 8px 10px;
+			}
+			.mb-title-cust{
+				display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical;overflow: hidden;
+			}
+			
+			@media (max-width: 820px){
+				.nhaDatSpecialVip .col-md-3-cust{width:32%;}
+				.nhaDatSpecialVip .itemRow:nth-child(4n){margin-right:14px;}
+				.nhaDatSpecialVip .itemRow:nth-child(3n){margin-right:0px;}
+				#propertySlide .box-image-ads{height:304px;}
+			}
+			@media (max-width: 710px){
+				.nhaDatSpecialVip .col-md-3-cust{width:31%;}            
+				.nhaDatSpecialVip .w-49{width:49%;}
+			}
+			@media (max-width: 600px){
+				.nhaDatSpecialVip .col-md-3-cust{width:48.5%;}            
+				.nhaDatSpecialVip .w-49{width:49%;}
+				.nhaDatSpecialVip .itemRow:nth-child(4n){margin-right:14px;}
+				.nhaDatSpecialVip .itemRow:nth-child(3n){margin-right:14px;}
+				.nhaDatSpecialVip .itemRow:nth-child(2n){margin-right:0px;}
+			}
+			@media (max-width: 485px){
+				.nhaDatSpecialVip .col-md-3-cust{width:48%;}                        
+			}
+			@media (max-width: 476px){
+				.nhaDatSpecialVip .w-49{width:49%;}
+			}
+			@media (max-width: 410px){
+				.nhaDatSpecialVip .col-md-3-cust{width:100%;}
+				.nhaDatSpecialVip .w-49{width:49%;}
+				.itemReals .img{height: 170px;}            
+				.itemReals .contactTel div{max-width: fit-content; margin-right: 0px; margin-left: auto;}
+			}
+		</style>
+		<script>
+		$(function(){ $('.btnContactTel').click(function(){ 
+			var telContact = $(this).data('phone'); $(this).html('<a href="tel:'+telContact+'">'+telContact+'</a>')}) 
+		})</script>
+	</div>
+					
+										
+					
+										
+                    <div class="sevenPostZalo">
+	<ul class="the-seven-share">
+	 <li class="btnFacebook"><a href="javascript:fbshareCurrentPage()" alt="Share on Facebook"><span class="ti-facebook"></span>Facebook</a></li>
+	 <li class="btnSevenZalo zalo-share-button" data-href="https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html" data-oaid="539973473463920862" data-layout="icon-text" data-customize="true"><a href="javascript:void(0);" title="Chia sẻ Zalo"><span class="ti-zalo"></span> Chia sẻ</a></li>
+		<script language="javascript">
+			function fbshareCurrentPage()
+			{window.open("https://www.facebook.com/sharer/sharer.php?u="+escape(window.location.href)+"&t="+document.title, '', 
+			'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=300,width=600');
+			return false; }
+		</script>
+		<script>
+			$(function(){
+				setTimeout(function(){
+					$.getScript('https://sp.zalo.me/plugins/sdk.js')
+				},5000);
+			});
+		</script>
+			<li class="btnSave btn-save-login"><a href="javascript:void(0);" alt="Lưu Tin"><span class="fa fa-save"></span>&nbsp;&nbsp;Lưu tin</a></li>
+		<li class="btnBCVP">
+			<script type="text/javascript" src="/static/js/libs_report_violation.js"></script>
+			<a href="javascript:void(0);" title="Báo cáo vi phạm" id="actReportViol" onclick="jsLibReportViol.showReport()"><span class="fa fa-warning"></span>&nbsp;&nbsp;Báo cáo</a>
+
+			<div class="popUpFormBinhLuan" id="popUpFormReportViolResult">
+				<p class="background-popUp"></p>
+				<div class="wrapper">					
+					<div class="popRating-title">Báo cáo vi phạm</div>
+					<div class="popupChartRating popupReportCtn">
+					<form method="get" action="" onsubmit="return jsLibReportViol.checkReportForm('#sendReport');">
+												<input type="hidden" name="report_newsid" id="report_newsid" value="138107" style="">						
+						<input type="hidden" name="_token" value="cDLtBN2eEe1vJQ4XBuTtvTNe6aYJHelgNPFuXgdT" id="_token" style="">
+						<div class="msg_report"></div>
+						<div class="itemRows">
+							<label><b>Họ và Tên:</b></label>
+							<input type="text" name="report_fullname" id="report_fullname" required="" value="" style="">
+						</div>
+						<div class="itemRows">
+							<label><b>Số điện thoại:</b></label>
+							<input type="number" name="report_phone" id="report_phone" required="" value="" style="">
+						</div>
+						<div class="itemRows">
+							<label><b>Email:</b></label>
+							<input type="email" name="report_email" id="report_email" required="" value="" style="">
+						</div>						
+						<div class="itemRows">
+							<label><b>Nội dung muốn báo cáo:</b></label>
+							<textarea name="report_msg" id="report_msg" rows="4" required="" style=""></textarea>
+						</div>
+						<div class="itemRows">						   
+							<input type="submit" name="sendReport" id="sendReport" class="btn btn-primary w100" value="Gửi" data-submit="https://cafeland.vn/ajax/send-report-violation" data-newstitle="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công" style="">&nbsp;
+							<input type="button" name="closeReport" id="closeReport" class="btn w100" value="Đóng" onclick="jsLibReportViol.offReport()" style="">
+						</div>				
+					</form>
+					</div>
+				</div>
+			</div>				
+			<style>	
+				#sendReport{color: #fff; background-color: #e72a1a; border-color: #e72a1a;}
+				.btnBCVP{padding: 2px 10px; font-size: 14px;}
+				#popUpFormReportViolResult .popRating-title{margin-top:0px;}
+				#popUpFormReportViolResult .msg_report{font-size: 14x; color: red;}
+				.popupReportCtn .itemRows, .popupReportCtn .itemRows label{width:100%; display: block; font-size: 14px;}
+				.popupReportCtn .itemRows label{text-align: left;}
+				.popupReportCtn .itemRows input,.popupReportCtn .itemRows textarea{font-size: 14px; width:100%; border: 1px solid #ced4da; border-radius: 0.25rem; padding:5px; box-sizing: border-box;}			
+				.popupReportCtn .itemRows input.w100{width:48%;}
+				@media (max-width:500px){
+					.popUpFormBinhLuan > div.wrapper{width:80%;}
+				}
+				.btnOA {
+					padding: 2px 10px;
+					font-size: 14px;
+					float: right !important;
+					margin-right: 0px !important;
+				}
+				.btnOA .box-contact-oa img{padding-top: 4px;}
+				@media (max-width:768px){
+					.btnOA {
+						float: left !important;
+						margin-right: 5px !important;
+					}
+				}
+			</style>
+	
+		</li>
+		<li class="btnOA">
+			<div class="box-contact-oa">
+				<a href="https://zalo.me/3435801193180833862" title="Chat với bộ phận hỗ trợ khách hàng" class="icon-zalo-oa" target="_blank">
+					<img src="https://nhadat.cafeland.vn/light_theme/css/images/icon-support.png" width="30px" height="27px" alt="Chat với bộ phận hỗ trợ khách hàng"> Liên hệ
+				</a>
+			</div>
+		</li>
+	</ul>
+	<!-- Popup -->
+	<script>
+		$(document).on('click', '.btn-save-login', function () {
+			$('#authPopup').css('display', 'flex');
+		});
+
+		function closeAuthPopup(){
+			$('#authPopup').hide();
+		}
+
+		$(document).mouseup(function(e){
+			let popup = $(".auth-popup-box");
+
+			if (!popup.is(e.target) && popup.has(e.target).length === 0) {
+				$('#authPopup').hide();
+			}
+		});
+	</script>
+	<div class="auth-popup-overlay" id="authPopup">
+		<div class="auth-popup-box">
+			<button class="auth-close" onclick="closeAuthPopup()">×</button>
+
+			<div class="auth-popup-icon">
+				<img src="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/11/26/104/SAVE.svg" width="40" height="40" alt="Save">
+			</div>
+
+			<div class="auth-popup-title">
+				Đăng nhập để lưu tin
+			</div>
+
+			<div class="auth-popup-desc">
+				Lưu lại bất động sản yêu thích và theo dõi dễ dàng bất cứ lúc nào.
+			</div>
+
+			<div class="auth-popup-actions">
+				<a href="https://nhadat.cafeland.vn/dang-nhap.html" class="btn-auth-login" target="_blank" title="Đăng nhập">
+					Đăng nhập
+				</a>
+
+				<a href="https://nhadat.cafeland.vn/dang-ky.html" class="btn-auth-register" target="_blank" title="Đăng ký">
+					Đăng ký
+				</a>
+			</div>
+		</div>
+	</div>
+    <div class="clearfix"></div>
+</div><!-- end sevenPostShare -->
+					
+					<div class="over-dk" style="background: #f7f7f7;">
+                        <a href="https://www.youtube.com/cafelandvietnam?sub_confirmation=1" target="_blank"><img data-src="/static/images/youtube_small.png" width="25" height="25" src="/static/images/img_empty.png" alt="Đăng ký kênh Youtube CafeLand" class="lazyload"> Đăng ký kênh
+                            Youtube CafeLand để theo dõi các video  mới nhất!</a>
+                    </div>
+                </div><!-- end sevenPostWrap -->
+
+                <!-- tin lien quan -->
+									<div class="box-title box-title-02" style="margin-top: 30px;margin-bottom: 20px;">
+						<ul>
+															<li class="active"><h3 class="sevenMainTitle"><a href="https://cafeland.vn/chu-de-nong/bat-dong-san-thai-binh-980/" title="Bất động sản Thái Bình">Bất động sản Thái Bình</a></h3></li>
+													</ul>
+						<div class="clearfix"></div>
+					</div>
+					<div class="box-content pb10 boxTinLienQuan blkLoadCtnFr">
+						
+													
+												
+					</div><!-- end box content tin lien quan -->
+								
+				<script>    
+					varTinLienQuanView = $(".boxTinLienQuan").html(); $(".boxTinLienQuan").children().remove(); $(".boxTinLienQuan").addClass('blkLoadCtnFr');
+					loadBoxTinLiqnQuan = setInterval(function(){ 
+						if(lazyLoaded){
+						  setTimeout(function(){
+							$(".boxTinLienQuan").html(varTinLienQuanView); $(".boxTinLienQuan").removeClass('blkLoadCtnFr');
+							func_lazyload();  
+							clearInterval(loadBoxTinLiqnQuan);
+						  },1500)  
+						}
+					},4000);
+				</script>
+	
+                <div class="box-content">
+	<div class="boxTextGray">Mọi ý kiến đóng góp cũng như thắc mắc liên quan đến thị trường bất động sản xin gửi về địa chỉ email: info@cafeland.vn; Đường dây nóng: 0942.825.711.</div>
+	<div class="clearfix"></div>
+</div><!-- end box content -->                <div class="box-content pb15 mt10">
+                    <div class="boxTextGray" itemprop="keywords">Tags:  <a rel="nofollow" href="https://cafeland.vn/tags/khoi-cong/">khoi cong</a>,  <a rel="nofollow" href="https://cafeland.vn/tags/khu-cong-nghiep/">khu cong nghiep</a>,  <a rel="nofollow" href="https://cafeland.vn/tags/khu-kinh-te-thai-binh/">Khu kinh te Thai Binh</a></div>
+                    <div class="clearfix"></div>
+                </div><!-- end box content -->
+
+                            </div><!-- end page content -->            
+            <div class="clearfix"></div>                        
+        </div>
+		
+						
+        <div id="ajaxTin"></div>
+        <!-- Load tin doc them bang ajax -->
+		<script>
+			window.APP_DATA = window.APP_DATA || {};
+
+			function getGAClientId() {
+				var match = document.cookie.match(/_ga=GA\d+\.\d+\.(\d+\.\d+)/);
+				return match ? match[1] : null;
+			}
+
+			function getGAFull() {
+				var match = document.cookie.match(/_ga=(GA\d+\.\d+\.\d+\.\d+)/);
+				return match ? match[1] : null;
+			}
+
+			function getClientInfo() {
+				var ua = navigator.userAgent;
+
+				var os = 'Unknown';
+				if (/Windows/i.test(ua)) os = 'Windows';
+				else if (/Mac/i.test(ua)) os = 'MacOS';
+				else if (/Android/i.test(ua)) os = 'Android';
+				else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+				else if (/Linux/i.test(ua)) os = 'Linux';
+
+				var browser = 'Unknown';
+				if (/Chrome/i.test(ua) && !/Edg|Edge|OPR/i.test(ua)) browser = 'Chrome';
+				else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = 'Safari';
+				else if (/Firefox/i.test(ua)) browser = 'Firefox';
+				else if (/Edg|Edge/i.test(ua)) browser = 'Edge';
+				else if (/OPR/i.test(ua)) browser = 'Opera';
+
+				var device_category = 'desktop';
+				if (/Mobi|Android/i.test(ua)) device_category = 'mobile';
+				if (/Tablet|iPad/i.test(ua)) device_category = 'tablet';
+
+				var platform = navigator.platform || 'unknown';
+				var screen_resolution = window.screen.width + 'x' + window.screen.height;
+				var host = window.location.host;
+
+				return {
+					os: os,
+					browser: browser,
+					device_category: device_category,
+					platform: platform,
+					screen_resolution: screen_resolution,
+					host: host
+				};
+			}
+
+			document.addEventListener('click', function (e) {
+
+				var el = e.target.closest('.js-content-link');
+				if (!el) return;
+
+				var client = getClientInfo();
+
+				var payload = {
+					url: el.getAttribute('href'),
+					text: el.innerText.trim(),
+
+					id: el.dataset.id || null,
+					type: el.dataset.type || null,
+					position: el.dataset.position || null,
+					article_id: el.dataset.article || null,
+					keyword: el.dataset.keyword || null,
+
+					ga_client_id: getGAClientId(),
+					ga_full: getGAFull(),
+
+					platform: client.platform,
+					device_category: client.device_category,
+					os: client.os,
+					browser: client.browser,
+					screen_resolution: client.screen_resolution,
+					host: client.host,
+
+					user_agent: navigator.userAgent,
+					referrer: document.referrer,
+					current_url: window.location.href,
+
+					clicked_at: new Date().toISOString(),
+
+					category_id: '2',
+					sub_category_id: '52',
+					author_id: '195',
+					province_id: '34',
+					ward_id: '9844',
+					project_id: ''
+				};
+
+				fetch('/ajax/tracking/content-link-click', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+					},
+					body: JSON.stringify(payload),
+					keepalive: true
+				});
+			});
+		</script>
+				
+		        <script>
+    $(document).ready(function () {
+		//$('html, body').animate({scrollTop:$('#scrollToPost').offset().top - 100}, 300);
+
+		$('.noSSL').each(function() {
+			var textLink = $(this).html();
+			var hrefLink = $(this).attr("href");
+			hrefLink = hrefLink.replace("https://", "http://");
+			textLink = textLink.replace("https://", "http://");
+			$(this).attr('href',hrefLink);
+			$(this).html(textLink);
+		})
+    });
+        
+var tinInforDetail = 0;
+
+var tinAutoLink = 0;
+
+var ImgFullResize = '600-0';
+var txtReplace = 'https://';
+if(tinInforDetail){
+   var ImgFullResize = '700-0'; 
+}
+if(winWidth < 600 && winWidth > 480){
+   var ImgFullResize = '580-0';
+}
+if(winWidth < 480 && winWidth > 320){
+   var ImgFullResize = '360-0';
+}
+if(winWidth < 360 && winWidth > 240){
+   var ImgFullResize = '320-0';
+}
+var urlResizeImg = 'https://cafeland.vn/image-data/'+ImgFullResize+'/';
+var endForeach = 0;
+
+    var numKeyCheck = 0;
+   	var countImgCtn = $("#sevenBoxNewContentInfo img").length;
+    //var activeWebp = "&amp;t=1";
+    var activeWebp = "";
+    var elementContent = '#sevenBoxNewContentInfo';
+
+    if(!$(elementContent).length){
+        elementContent = '#sevenBoxNewContentInfoNo';
+    }
+
+    $(elementContent+" img").each(function(){
+        numKeyCheck = numKeyCheck + 1;                            
+        if(numKeyCheck == 1){                               
+            titleImg = $(this).attr("title");
+            altImg = $(this).attr("alt");
+            longdescImg = $(this).attr("longdesc");
+            thealtHinh="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công";
+            if(titleImg == '' || titleImg == undefined){
+              titleImg = thealtHinh; 
+            }
+            if(longdescImg == '' || longdescImg == undefined){
+              longdescImg = thealtHinh; 
+            }   
+            if(altImg == '' || altImg == undefined){
+              altImg = thealtHinh; 
+            } 
+
+            if($(this).hasClass('lazyload')){
+                linkhinh = $(this).attr("data-src");
+                linksrcload = '/static/images/img_empty.png'; //$(this).attr("src");
+
+                if(tinAutoLink == 1){
+                    linkhinhResize = linkhinh;
+                    activeWebp = '';
+                }else{
+                    if(tinInforDetail){
+                        //linkhinhResize = linkhinh.replace(txtReplace, urlResizeImg);
+                        linkhinhResize = linkhinh;
+                    }else{
+                        //linkhinhResize = linkhinh.replace(txtReplace, urlResizeImg);
+                        linkhinhResize = linkhinh;
+                    }
+                }
+
+                activeWebpImg = activeWebp;
+                if(linkhinhResize.toLowerCase().match(/\.(gif)/g)) {
+                    activeWebpImg = '';
+                }
+
+                $(this).replaceWith('<div class="checkRichMedia"><img longdesc="'+longdescImg+'" title="'+titleImg+'" alt="'+altImg+'"  data-src="'+linkhinhResize+activeWebpImg+'" src="'+linksrcload+'" class="lazyload" /><div id="getRichMediaList"></div></div>');
+            }else{
+                linkhinh=$(this).attr("src");
+
+                activeWebpImg = activeWebp;
+                if(linkhinh.toLowerCase().match(/\.(gif)/g)) {
+                    activeWebpImg = '';
+                }
+                $(this).replaceWith('<div class="checkRichMedia"><img longdesc="'+longdescImg+'" title="'+titleImg+'" alt="'+altImg+'" src="'+linkhinh+activeWebpImg+'" /><div id="getRichMediaList"></div></div>');
+            }
+        }else{
+            t = $(this).attr('id') ;
+            heightnoidung=$(this).height();
+            widthnoidung=$(this).width();
+            stylenoidung=$(this).attr("style");
+            thealthinh="Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công";
+            titleImg = $(this).attr("title");
+            longdescImg = $(this).attr("longdesc");
+            altImg = $(this).attr("alt");
+            if(titleImg == '' || titleImg == undefined){
+              titleImg = thealtHinh; 
+            }
+            if(longdescImg == '' || longdescImg == undefined){
+              longdescImg = thealtHinh; 
+            }   
+            if(altImg == '' || altImg == undefined){
+              altImg = thealtHinh; 
+            }            
+
+            //$(this).attr("alt",thealthinh);                                
+
+            if($(this).hasClass('lazyload')){                                   
+                linkhinhnoidung = $(this).attr("data-src");
+                linklazyload = '/static/images/img_empty.png'; //$(this).attr("src");  
+                if(tinInforDetail){
+                    //linkhinhnoidungResize = linkhinhnoidung.replace(txtReplace, urlResizeImg);
+                    linkhinhnoidungResize = linkhinhnoidung;
+                }else{                                  
+                    //linkhinhnoidungResize = linkhinhnoidung.replace(txtReplace, urlResizeImg);
+                    linkhinhnoidungResize = linkhinhnoidung;
+                }
+
+                activeWebpImg = activeWebp;
+                if(linkhinhnoidungResize.toLowerCase().match(/\.(gif)/g)) {
+                    activeWebpImg = '';
+                }
+
+                $(this).replaceWith('<a class="highslide" onclick="return hs.expand(this)" href="'+linkhinhnoidung+'" title="'+titleImg+'"><img border="0" longdesc="'+longdescImg+'" title="'+titleImg+'" alt="'+altImg+'" src="'+linklazyload+'" data-src="'+linkhinhnoidungResize+activeWebpImg+'" class="lazyload" style="'+stylenoidung+'"/></a>');
+            }else{                                  
+                linkhinhnoidung = $(this).attr("src");
+                if(tinInforDetail){
+                    linkhinhnoidungResize = linkhinhnoidung;
+                }else{
+                    //linkhinhnoidungResize = linkhinhnoidung.replace(txtReplace, urlResizeImg);
+                    linkhinhnoidungResize = linkhinhnoidung;
+                }
+
+                activeWebpImg = activeWebp;
+                if(linkhinhnoidungResize.toLowerCase().match(/\.(gif)/g)) {
+                    activeWebpImg = '';
+                }
+                $(this).replaceWith('<a class="highslide" onclick="return hs.expand(this)" href="'+linkhinhnoidung+'" title="'+titleImg+'"><img border="0"  longdesc="'+longdescImg+'" title="'+titleImg+'" alt="'+altImg+'" src="'+linkhinhnoidungResize+activeWebpImg+'" style="'+stylenoidung+'"/></a>');
+            }
+        }  
+        endForeach = endForeach + 1;
+    });
+
+    $(elementContent+" iframe").each(function(){
+        var dataIframe = $(this).data('src');
+        if(dataIframe){
+          $(this).attr('src',dataIframe);  
+        }
+    }); 
+
+var endBuildImg = setInterval(reloadLazy, 1000);
+function reloadLazy() {                          
+  if(countImgCtn == endForeach){
+	    func_lazyload();
+    clearInterval(endBuildImg);
+  }
+}
+</script>
+
+<!--begin higth light anh-->
+<!--<script type="text/javascript" language='javascript1.2' src="https://static1.cafeland.vn/cafeauto/script/highslide/highslide-with-gallery.js"></script>-->
+<link rel="stylesheet" type="text/css" href="https://static1.cafeland.vn/cafeauto/script/highslide/highslide.css">
+<script type="text/javascript">
+loadHighSlide = setInterval(function(){ 
+    if(lazyLoaded){        
+        $.getScript('https://cafeland.vn/static/js/highslide-with-gallery.js?v=0.0.0.1bc');
+        setTimeout(function(){
+            hs.graphicsDir = 'https://static1.cafeland.vn/cafeauto/script/highslide/graphics/';
+            hs.align = 'center';
+            hs.transitions = ['expand', 'crossfade'];
+            hs.outlineType = 'glossy-dark';
+            hs.wrapperClassName = 'dark';
+            hs.fadeInOut = true;
+            hs.allowSizeReduction = false;
+            hs.numberPosition = 'caption';
+            hs.dimmingOpacity = 0.75;
+
+            // Add the controlbar
+            if (hs.addSlideshow) hs.addSlideshow({
+                //slideshowGroup: 'group1',
+                interval: 5000,
+                repeat: false,
+                useControls: true,
+                fixedControls: 'fit',
+                overlayOptions: {
+                    opacity: .75,
+                    position: 'bottom center',
+                    hideOnMouseOut: true
+                }
+            });
+        },1000);
+        clearInterval(loadHighSlide);
+    }
+});    
+</script>
+    </div><!-- end left col -->
+     
+    <div class="right-col right-detail-col" style="position: relative;">
+                    <div class="box-right pb10 bannerRight">
+				<div class="banner-ads banner-ads-big" style="cursor: pointer;">
+					<a rel="nofollow" target="_blank" href="https://cafeland.vn/ads-header/11787/" class="wrap-img recFullBannerSize" style="display:block !important"> </a>
+				</div>
+			</div><!-- end box right -->
+			<script>			 	 
+		 		varRecIrFullBanner = $("a.recFullBannerSize").html();
+		 		$("a.recFullBannerSize").html(' ');
+		 		setTimeout(function(){
+		 			$("a.recFullBannerSize").html(varRecIrFullBanner);
+		 		},5000);
+			</script>
+					<div class="clearfix"></div>
+<div class="block-menu-real">
+	<div class="blk-title title">Đừng bỏ lỡ</div>
+	<div class="blk-content content">
+					<div class="btn-full-shadow">
+				<a href="https://nhadat.cafeland.vn/nha-dat-ban-tai-hung-yen/" target="_blank" title="Mua bán nhà đất Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-ban-nha.svg" alt="Mua bán nhà đất Hưng Yên"></span> 
+					Mua bán nhà đất Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://map.cafeland.vn/bat-dong-san-tai-hung-yen/" target="_blank" title="Quy hoạch Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-quy-hoach.svg" alt="Quy hoạch Hưng Yên"></span> 
+					Quy hoạch Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/chu-de-nong/bat-dong-san-hung-yen-958/" target="_blank" title="Bất động sản Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-dinh-gia.svg" alt="Bất động sản Hưng Yên"></span> 
+					Bất động sản Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/du-an/bat-dong-san-nghi-duong-tai-hung-yen/" target="_blank" title="Bất Động Sản Nghỉ Dưỡng Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-du-an-4.svg" alt="Bất Động Sản Nghỉ Dưỡng Hưng Yên"></span> 
+					Bất Động Sản Nghỉ Dưỡng Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/du-an/khu-cong-nghiep-tai-hung-yen/" target="_blank" title="Khu công nghiệp Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-du-an-5.svg" alt="Khu công nghiệp Hưng Yên"></span> 
+					Khu công nghiệp Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/du-an/khu-do-thi-tai-hung-yen/" target="_blank" title="Khu Đô Thị Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-du-an-6.svg" alt="Khu Đô Thị Hưng Yên"></span> 
+					Khu Đô Thị Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/du-an/nha-pho-biet-thu-tai-hung-yen/" target="_blank" title="Nhà Phố - Biệt Thự Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-du-an-7.svg" alt="Nhà Phố - Biệt Thự Hưng Yên"></span> 
+					Nhà Phố - Biệt Thự Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/du-an/dat-nen-du-an-tai-hung-yen/" target="_blank" title="Đất Nền Dự Án Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-du-an-9.svg" alt="Đất Nền Dự Án Hưng Yên"></span> 
+					Đất Nền Dự Án Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/du-an/can-ho-chung-cu-tai-hung-yen/" target="_blank" title="Căn hộ chung cư Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-du-an-10.svg" alt="Căn hộ chung cư Hưng Yên"></span> 
+					Căn hộ chung cư Hưng Yên
+				</a>
+			</div>
+					<div class="btn-full-shadow">
+				<a href="https://cafeland.vn/du-an/loai-hinh-khac-tai-hung-yen/" target="_blank" title="Loại Hình Khác Hưng Yên">
+					<span class="icon-menu-circle"><img src="/static/css/images/icon-du-an-11.svg" alt="Loại Hình Khác Hưng Yên"></span> 
+					Loại Hình Khác Hưng Yên
+				</a>
+			</div>
+			</div>
+</div>
+<style>
+	.block-menu-real {
+		margin-top: 20px;
+	}
+	.block-menu-real .blk-title {
+		font-style: normal;
+		font-weight: 700;
+		font-size: 17px;
+		color: #222222;
+		line-height: 31px;
+		text-transform: uppercase;
+	}
+	.block-menu-real .blk-content {
+		border-top: 1px solid #E0E0E0;
+		padding-top: 20px;
+	}
+	.block-menu-real .btn-full-shadow {
+		width: 100%;
+		display: block;
+		font-size: 16px;
+		box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.05);
+		border-radius: 5px;
+		color: #222;
+		position: relative;
+		border: 1px solid #F2F2F2;
+		margin-bottom: 8px;
+		padding: 0px 0px 9px 0px;
+	}
+	.block-menu-real .content a {
+		padding-left: 50px;
+		position: relative;
+		font-size: 14px;
+		display: -webkit-box;
+		-webkit-line-clamp: 1;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		padding-top: 10px;
+		padding-bottom: 3px;
+		text-transform: capitalize;
+	}
+	.block-menu-real .content a span.icon-menu-circle {
+		content: ' ';
+		position: absolute;
+		z-index: 1;
+		width: 32px;
+		height: 32px;
+		top: 6px;
+		left: 10px;
+		background-color: #E0E0E0;
+		border-radius: 50%;
+		text-align: center;
+	}
+	.block-menu-real .content a span.icon-menu-circle img {
+		margin-top: 5px;
+	}
+</style>
+<div class="box-right box-sukien">
+		<div class="box-title hasTooltip">
+			<ul>
+				<li class="active">
+					<span class="sevenMainTitle hover-suggestions">
+						<a href="https://cafeland.vn/su-kien/" title="Lịch sự kiện">
+							<img class="replace-2x" height="20" width="18" src="/static/images/icon/fa-regular_calendar-check.png" alt="Lịch sự kiện"> Lịch sự kiện
+						</a>
+						<a rel="nofollow" target="_blank" class="a-hover-suggestions tooltipInfo dishidden" style="display: none;" href="https://cafeland.vn/ho-tro/thong-bao-su-kien-sap-dien-ra-180.html">
+							<i class="fa fa-info-circle tool-tip"></i>
+							<span class="tooltiptext">Bạn muốn thông báo sự kiện sắp diễn ra tại đây ?</span>
+						</a>
+					</span>
+					<a href="/lien-he/10-0-0-0/" class="seven-buttom" style="float: right;margin-right: -20px;" title="Chia sẻ thông tin sự kiện">
+						<img class="replace-2x" width="23" height="20" src="/static/images/write-icon.png" alt="Chia sẻ thông tin sự kiện">
+					</a>
+				</li>
+			</ul>
+			<div class="clearfix"></div>
+		</div><!-- end box title -->
+		<div class="box-content">
+			<div class="home-lich-su-kien">
+								<div class="event-item color2">
+					<div class="detail">
+						<span class="date">04/12</span><a href="https://cafeland.vn/su-kien/quang-tri-chuan-bi-dua-loat-du-an-quy-mo-lon-den-hoi-nghi-xuc-tien-dau-tu-tai-tphcm-157021.html" rel="nofollow" title="Quảng Trị chuẩn bị đưa loạt dự án quy mô lớn đến hội nghị xúc tiến đầu tư tại TP.HCM"><h4>Quảng Trị chuẩn bị đưa loạt dự án quy mô lớn đến hội nghị xúc tiến đầu tư tại TP.HCM</h4></a>
+					</div>
+				</div>
+								<div class="event-item color1">
+					<div class="detail">
+						<span class="date">08/12</span><a href="https://cafeland.vn/su-kien/gia-lai-chuan-bi-don-lan-song-dau-tu-moi-vao-thang-12-157106.html" rel="nofollow" title="Gia Lai chuẩn bị đón làn sóng đầu tư mới vào tháng 12"><h4>Gia Lai chuẩn bị đón làn sóng đầu tư mới vào tháng 12</h4></a>
+					</div>
+				</div>
+								<div class="event-item color2">
+					<div class="detail">
+						<span class="date">11/12</span><a href="https://cafeland.vn/su-kien/tphcm-chot-ngay-dau-gia-3790-can-ho-tai-thu-thiem-156714.html" rel="nofollow" title="TP.HCM chốt ngày đấu giá 3.790 căn hộ tại Thủ Thiêm"><h4>TP.HCM chốt ngày đấu giá 3.790 căn hộ tại Thủ Thiêm</h4></a>
+					</div>
+				</div>
+								<div class="event-item color1">
+					<div class="detail">
+						<span class="date">19/12</span><a href="https://cafeland.vn/su-kien/thanh-hoa-sap-khoi-cong-khu-cong-nghiep-gan-2000-ty-dong-157049.html" rel="nofollow" title="Thanh Hóa sắp khởi công khu công nghiệp gần 2.000 tỷ đồng"><h4>Thanh Hóa sắp khởi công khu công nghiệp gần 2.000 tỷ đồng</h4></a>
+					</div>
+				</div>
+							</div>
+		</div><!-- end box content -->
+		<div class="clearfix"></div>
+</div><!-- end box right -->
+<div class="box-right pb10 blkToolUtiliGroup">
+	<div class="box-title">
+    	<ul>
+    		<li class="active"><span class="sevenMainTitle"><a rel="nofollow" href="javascript:;" title="Tiện Ích">Tiện Ích</a></span></li>
+    	</ul>
+    	<div class="clearfix"></div>
+	</div><!-- end box title -->
+	<div class="box-content blkToolUtili blkLoadCtnFr">
+		    	
+	</div><!-- end box content -->
+    <div class="clearfix"></div>
+</div><!-- end box right -->
+<script>				
+ 	varToolTienIch = $(".blkToolUtili").html(); 
+ 	$(".blkToolUtili ul").remove();
+ 	$(".blkToolUtili").addClass('blkLoadCtnFr');			 	
+ 	setTimeout(function(){
+ 	  $(".blkToolUtili").html(varToolTienIch);
+	  $(".blkToolUtili").removeClass('blkLoadCtnFr');	
+	  func_lazyload();
+ 	},3500)
+</script>
+
+<div class="box-right pb10 blkToolUtiliPhogThuyGroup">
+	<div class="box-title">
+    	<ul><li class="active"><span class="sevenMainTitle"><a rel="nofollow" href="javascript:;" title="Tiện Ích">Tiện Ích phong thủy</a></span></li></ul>
+    	<div class="clearfix"></div>
+	</div><!-- end box title -->
+	<div class="box-content blkToolUtiliPhogThuy">		
+    	<ul class="list-with-icon mt10">
+	      <li>
+	        <a rel="nofollow" target="_blank" href="https://nhadat.cafeland.vn/xu-huong-phong-thuy.html" title="Xu hướng phong thủy"><i class="fa fa-angle-double-right"></i> Xu hướng phong thủy</a>
+	      </li>
+	      <li>
+	        <a rel="nofollow" target="_blank" href="https://nhadat.cafeland.vn/xem-tuoi-xay-nha.html" title="Xem tuổi xây nhà"><i class="fa fa-angle-double-right"></i>  Xem tuổi xây nhà</a>
+	      </li>
+	      <li>
+	        <a rel="nofollow" target="_blank" href="https://nhadat.cafeland.vn/phong-thuy-van-phong.html" title="Phong thủy văn phòng"><i class="fa fa-angle-double-right"></i> Phong thủy văn phòng</a>
+	      </li>
+	      <li>
+	        <a rel="nofollow" target="_blank" href="https://nhadat.cafeland.vn/chon-mau-son-phong-thuy.html" title="Phong thủy màu sơn nhà"><i class="fa fa-angle-double-right"></i> Phong thủy màu sơn nhà</a>
+	      </li>
+    	</ul>
+	</div><!-- end box content -->
+    <div class="clearfix"></div>
+</div>
+
+<div class="box-right pb10 blkToolUtiliLamNha">
+	<div class="box-title">
+    	<ul><li class="active"><span class="sevenMainTitle"><a rel="nofollow" href="javascript:;" title="Tiện Ích dự tính chi phí làm nhà">Dự tính chi phí làm nhà</a></span></li></ul>
+    	<div class="clearfix"></div>
+	</div><!-- end box title -->
+	<div class="box-content">		
+    	<ul class="list-with-icon mt10">
+	      <li>
+	        <a rel="nofollow" target="_blank" href="https://nhadat.cafeland.vn/du-toan-chi-tiet-xay-nha.html" title="Dự toán chi tiết xây nhà"><i class="fa fa-angle-double-right"></i> Dự toán chi tiết xây nhà</a>
+	      </li>
+	      <li>
+	        <a rel="nofollow" target="_blank" href="https://nhadat.cafeland.vn/khai-toan-so-luoc-xay-nha.html" title="Khái toán sơ lược xây dựng"><i class="fa fa-angle-double-right"></i>  Khái toán sơ lược xây dựng</a>
+	      </li>
+	      <li>
+	        <a rel="nofollow" target="_blank" href="https://nhadat.cafeland.vn/du-tru-vat-tu-xay-nha.html" title="Dự trù vật tư xây dựng"><i class="fa fa-angle-double-right"></i> Dự trù vật tư xây dựng</a>
+	      </li>
+    	</ul>
+	</div><!-- end box content -->
+    <div class="clearfix"></div>	
+</div>
+
+<div class="box-right pb10" id="dang_ky_nhan_ban_tin_div">
+    <div class="box-title">
+        <ul>
+            <li class="active">
+                <span class="sevenMainTitle"><a href="javascript:void(0);" title="Đăng ký nhận bản tin Cafeland">Đăng ký nhận bản tin Cafeland</a></span>
+            </li>
+        </ul>        
+    </div><!-- end box title -->
+    <div class="box-content pt10">
+        <form action="" method="get" class="newsletter" id="letter-news" data-cafeland-lifecycle-bound="1">
+            <input name="dang_ky_nhan_ban_tin_email" id="dang_ky_nhan_ban_tin_email" type="text" class="txt-letter" onfocus="javascript: if (this.value=='Nhập Email') this.value=''" onblur="javascript: if (this.value=='') this.value='Nhập Email'" value="Nhập Email" style="">
+            <input id="dang_ky_nhan_ban_tin_button" type="button" class="btn-letter" value="Đăng Ký" style="">
+        </form>
+    </div>
+</div>
+<script>
+    var cafelandNewsletterDefinition = {
+        form_id: 'site_newsletter',
+        form_type: 'newsletter',
+        form_context: 'sidebar_newsletter',
+        lead_type: 'newsletter',
+        cta_position: 'sidebar_newsletter',
+        content_type: 'page'
+    };
+    var cafelandNewsletterLifecycle = null;
+
+    if (window.CafelandFormLifecycle && window.CafelandDataLayer) {
+        var cafelandNewsletterContext = window.CafelandDataLayer.getContext();
+        if (!cafelandNewsletterContext || cafelandNewsletterContext.page_type !== 'home') {
+            cafelandNewsletterLifecycle = window.CafelandFormLifecycle.bind(
+                document.getElementById('letter-news'),
+                cafelandNewsletterDefinition
+            );
+        }
+    }
+
+    function trackNewsletterResult(succeeded, status) {
+        if (window.CafelandHomeTracking &&
+                window.CafelandDataLayer.getContext().page_type === 'home') {
+            return window.CafelandHomeTracking.formResult(
+                'home_newsletter', succeeded, status
+            );
+        }
+        if (!cafelandNewsletterLifecycle) { return null; }
+        return succeeded
+            ? cafelandNewsletterLifecycle.success({
+                submit_type: 'ajax',
+                lead_status: status || 'success'
+            })
+            : cafelandNewsletterLifecycle.error({
+                submit_type: 'ajax',
+                error_type: status || 'request'
+            });
+    }
+
+    $("#dang_ky_nhan_ban_tin_button").click(function () {
+        if (cafelandNewsletterLifecycle) {
+            cafelandNewsletterLifecycle.attempt();
+        }
+        var dang_ky_nhan_ban_tin_email = $("#dang_ky_nhan_ban_tin_email").val();
+        var atpos = dang_ky_nhan_ban_tin_email.indexOf("@");
+        var dotpos = dang_ky_nhan_ban_tin_email.lastIndexOf(".");
+        if (dang_ky_nhan_ban_tin_email == '' || dang_ky_nhan_ban_tin_email == 'Nhập Email' || atpos < 1 || dotpos < atpos + 2 || dotpos + 2 >= dang_ky_nhan_ban_tin_email.length) {
+            trackNewsletterResult(false, 'validation');
+            alert('Email bạn chưa nhập hoặc không hợp lệ!');
+        } else {
+            $.ajax({
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}, type: "POST",
+                url: 'https://cafeland.vn/ajax/dang-ky-nhan-ban-tin',
+                data: { email: dang_ky_nhan_ban_tin_email},
+                success: function (response) {
+                    if (!response || response.success !== true) {
+                        trackNewsletterResult(false, 'invalid_response');
+                        return;
+                    }
+                    trackNewsletterResult(true, response.subscription_status || 'success');
+                    alert("Xin cảm ơn bạn đã liên hệ. Chúng tôi sẽ sắp xếp và trả lời bạn trong thời gian sớm nhất !");
+                    $("#dang_ky_nhan_ban_tin_div").remove();
+                },
+                error: function (xhr) {
+                    var response = xhr && xhr.responseJSON ? xhr.responseJSON : null;
+                    trackNewsletterResult(false,
+                        response && response.error_type ? response.error_type : 'request');
+                }
+            });
+        }
+        return false; // avoid to execute the actual submit of the form.
+    });
+</script>
+           
+            </div><!-- end right col -->
+    <div class="clearfix"></div>
+
+		
+					
+					<div class="clearfix"></div>
+				  					<div class="block pb15 fSize12 infoPageFooter">CafeLand.vn là Network <a target="_blank" title="bất động sản" href="https://cafeland.vn/"><b>bất động sản</b></a> hàng đầu tại Việt Nam và duy nhất chuyên về bất động sản. Cập nhật <b>thực trạng thị trường bất động sản hiện nay</b>, cung cấp cho các độc giả những thông tin chính xác và những góc nhìn phân tích nhận định về <a target="_blank" title="thị trường bất động sản" href="https://cafeland.vn/tin-tuc/"><b>thị trường bất động sản</b></a> từ các chuyên gia trong ngành. Ngoài ra, CafeLand còn cung cấp cho độc giả tất cả các thông tin về sự kiên, dự án, các xu hướng phong thủy, nhà ở để các bạn có cái nhìn tổng quan hơn về thông tin <a target="_blank" title="mua bán nhà đất" href="https://nhadat.cafeland.vn/nha-dat-ban/"><b>mua bán nhà đất</b></a> tại Việt Nam.</div>
+									  				</div><!-- end wrap main page -->
+			</div><!-- end wrap main -->
+		
+	     			<script>
+            var sendBallon = {"city":34,"ward":9844,"anchor":"news","cat":2};
+        adsContentJS.getDataAsynchronous('https://cafeland.vn/ajax/advertising/balloon/',6,sendBallon);
+</script>
+
+<script>
+            var sendRich = {"city":34,"ward":9844,"anchor":"news","cat":2};
+        adsContentJS.getDataAsynchronous('https://cafeland.vn/ajax/advertising/adsinimg/',4,sendRich);
+</script>
+
+
+
+
+
+<script>
+            var sendCarousel = {"city":34,"ward":9844,"anchor":"news","cat":2};
+        adsContentJS.getDataAsynchronous('https://cafeland.vn/ajax/advertising/carousel-content/',8,sendCarousel);
+</script>
+
+
+
+
+<script>
+            var sendRecAds = {"city":34,"ward":9844,"anchor":"news","cat":2};
+        adsContentJS.getDataAsynchronous('https://cafeland.vn/ajax/advertising/rectange/',1,sendRecAds);
+</script>
+<style>.bannerRight .banner-ads a.wrap-img{display:none !important;} .right-col .bannerRight .banner-ads{min-height:250px; max-height:620px !important;}</style>
+
+
+
+
+
+
+<script>
+            var sendPopBottom = {"city":34,"ward":9844,"anchor":"news","cat":2};
+        adsContentJS.getDataAsynchronous('https://cafeland.vn/ajax/advertising/anchor/',7,sendPopBottom);
+</script>
+
+
+
+
+		
+					<div class="clearfix"></div>
+			<div class="wrap-main backgound-footer seoFooter blkLoadCtn animated-background" id="seoFooterShow"> </div>
+			<div class="clearfix"></div>
+							<script>
+				 	varSeoFooter = $(".seoFooter").html();
+				 	$(".seoFooter").html(' ');
+				 	$(".seoFooter").addClass('blkLoadCtn');
+				 	$(".seoFooter").addClass('animated-background');
+				 	setTimeout(function(){
+				 	  $(".seoFooter").html(varSeoFooter);
+					  $(".seoFooter").removeClass('blkLoadCtn');
+			  		  $(".seoFooter").removeClass('animated-background');
+				 	},3500)
+				</script>
+					
+	    <!-- Footer -->
+	    		    <footer class="footer-list">
+
+    <div class="menu-main footer-menu">
+    	<div class="container">
+	    	<ul class="nav navbar-top">
+		    	<li><a href="https://cafeland.vn/lien-he/" rel="nofollow" title="Liên hệ">Liên hệ</a></li>
+	    		<li><a href="https://cafeland.vn/ho-tro/quy-dinh-su-dung-88.html" rel="nofollow" title="Quy định sử dụng">Quy định sử dụng</a></li>
+	    		<li><a href="https://cafeland.vn/ho-tro/chinh-sach-bao-mat-89.html" rel="nofollow" title="Chính sách bảo mật">Chính sách bảo mật</a></li>
+	    		<li><a href="https://thanhtoan.cafeland.vn/" rel="nofollow" title="Nạp tiền đăng tin">Nạp tiền đăng tin</a></li>
+	    						<li><a href="/sitemap.html" title="Sitemap">Sitemap</a></li>
+    		</ul><!-- end nav navbar nav -->
+    		<div class="clearfix"></div>
+    	</div>
+    	<div class="clearfix"></div>
+	</div><!-- end menu main -->	
+	<div class="copyright">
+    	<div class="container">
+	    	<div class="footer-col col-left-f">
+		    	<p>
+					Địa chỉ (GD): 842/1/33 Nguyễn Kiệm, Phường Hạnh Thông, TP.HCM<br>
+					Địa chỉ: Số 55/4 Tân Chánh Hiệp 17, Phường Trung Mỹ Tây, TP.HCM<br>
+					Điện thoại: (028) 39897939 <span>Fax: (028) 39897959</span><br>
+					Email: info@cafeland.vn  <span>Đường dây nóng: 0942.825.711</span><br>
+					Trang TTĐT Đầu tư Bất động sản CafeLand - vận hành: Công ty CP Tiếp Thị Thịnh Phát<br>
+					Chịu trách nhiệm nội dung: Lê Đức Minh<br>
+					Copyright 2010-2026 - CafeLand
+		    	</p>
+	    	</div><!-- end footer cold -->
+	    	<div class="footer-col col-right-f">
+		    	<div>
+					Kết nối với chúng tôi:<br>Đường dây nóng: 0903.762.768
+					<div class="pt5">
+					  <span style="text-transform: uppercase;font-weight: bold;line-height: 2;padding-right: 5px;">Follow us</span>
+					  <a href="https://www.youtube.com/cafelandvietnam" rel="nofollow" target="_blank" title="CafeLand youtube"><img alt="CafeLand youtube" width="27" height="27" src="/static/images/icon/frame.png" class="lazyload"></a>
+					  <a href="https://www.facebook.com/batdongsancafeland/?fref=ts" rel="nofollow" title="CafeLand facebook" target="_blank"><img alt="CafeLand facebook" width="27" height="27" src="/static/images/icon/frame-3.png" class="lazyload"></a>
+					  <a href="https://www.linkedin.com/company/cafeland" rel="nofollow" title="CafeLand linkedin" target="_blank"><img alt="CafeLand linkedin" width="27" height="27" src="/static/images/icon/frame-1.png" class="lazyload"></a>
+					  <a href="https://www.tiktok.com/@cafelandtv_official" rel="nofollow" title="CafeLand tiktok" target="_blank"><img alt="CafeLand tiktok" width="27" height="27" src="/static/images/icon/icon-tiktok.jpg" class="lazyload"></a> 
+					  <a href="//www.dmca.com/Protection/Status.aspx?ID=9103e129-fb1e-49f6-84d3-3715d49890c6&amp;refurl=https://cafeland.vn/tin-tuc/chuyen-nhuong-bat-dong-san-ke-khai-thue-trung-thuc-de-tranh-rui-ro-156467.html" rel="nofollow" title="DMCA.com Protection Pro Status" class="dmca-badge" target="_blank"> <img data-src="/static/images/news/dmca.png" src="/static/images/img_empty.png" width="121" height="24" class="lazyload" alt="DMCA.com Protection Status"></a>
+					  
+					</div>
+					<div class="pt5">
+					  <a href="#" onclick="window.open('http://online.gov.vn/Home/WebDetails/62636', '_blank')" rel="nofollow" title="Đã đăng ký với Bộ Công Thương">
+						<img src="https://nhadat.cafeland.vn/user/img/xac-thuc-bo-cong-thuong.jpg" alt="Đã đăng ký với Bộ Công Thương" width="150" height="56" class="lazyload" style="display: inline-block;">
+					  </a>
+					  
+					  <p class="box-partners">
+						<b>Partners</b><br>
+						<a href="https://www.99.co/id" target="_blank" style="color: inherit;" title="99.co/id">99.co/id</a><br>
+						<a href="https://www.otosaigon.com/" target="_blank" style="color: inherit;" title="Otosaigon">Otosaigon</a>
+					  </p>
+					</div>
+		    	</div>
+				<div>
+					<p style="font-weight: bold; margin-top: 10px; margin-bottom: 5px;">Tải ứng dụng CafeLand Proptech</p>
+					<p>
+						<a href="https://play.google.com/store/apps/details?id=com.cafeland.icdmg" target="_blank" rel="nofollow" title="Tải ứng dụng CafeLand Proptech Google play"><img src="/static/images/button/googleplay.png" width="150px" height="45px" alt="Tải ứng dụng CafeLand Proptech Google play"></a>
+						<a href="https://apps.apple.com/app/cafeland-proptech/id1670050408" target="_blank" rel="nofollow" title="Tải ứng dụng CafeLand Proptech Apple store"><img src="/static/images/button/applestore.png" width="150px" height="45px" alt="Tải ứng dụng CafeLand Proptech Apple store"></a>
+					</p>
+				</div>
+	    	</div><!-- end footer cold -->
+	    	<div class="clearfix"></div>
+    	</div><!-- end container -->
+    	<div id="sevenBoxSearch"></div>
+		
+<script>	
+var myCallback = function() {
+  if (document.readyState == 'complete') {
+    // Document is ready when CSE element is initialized.
+    // Render an element with both search box and search results in div with id 'test'.
+    google.search.cse.element.render(
+        {
+          div: "sevenBoxSearch", tag: 'search'
+         });
+  } else {
+    // Document is not ready yet, when CSE element is initialized.
+    google.setOnLoadCallback(function() {
+       // Render an element with both search box and search results in div with id 'test'.
+        google.search.cse.element.render(
+            {
+              div: "sevenBoxSearch",
+              tag: 'search'
+            });
+    }, true);
+  }
+};
+
+// Insert it before the CSE code snippet so that cse.js can take the script
+// parameters, like parsetags, callbacks.
+setTimeout(function(){	
+	window.__gcse = {
+	  parsetags: 'explicit',
+	  callback: myCallback
+	};
+
+	(function() {
+	  var cx = '008326991916828533588:cdgdvlxeh4s'; // Insert your own Custom Search engine ID here
+	  var gcse = document.createElement('script'); gcse.type = 'text/javascript';
+	  gcse.async = true;
+	  gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+	  var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(gcse, s);
+	})();
+},10000);
+</script>
+<style>
+#sevenBoxSearch{height: 0px; z-index: 1000000000000; position: relative; background: none;}
+#sevenBoxSearch .gsc-adBlock{display: none !important;}
+#sevenBoxSearch .gsc-search-box-tools{display: none;}
+#sevenBoxSearch .gsc-control-cse{background: none; border: none;}
+</style>
+	<div class="container">
+		<p class="pb0">
+			Giấy phép: Số 8067/GP-TTĐT do Sở Văn Hóa và Thể Thao cấp ngày 25 tháng 12 năm 2025<br>
+			Giấy phép cung cấp dịch vụ MXH số 41/GP-BVHTTDL do Bộ Văn Hóa, Thể Thao và Du Lịch cấp ngày 20/05/2025
+		</p>
+	</div><!-- end container -->
+</div><!-- end copyright -->
+</footer>
+				<div id="fixed-social-network" class="hidden-sm">
+        <a href="https://cafeland.vn/lien-he/10-11-9616-0/" class="gy-icon"><img src="/static/images/icon/icon-create.png" alt="Chia sẻ bài viết" style="width: 33px;padding: 2px;"> Chia sẻ bài viết</a>
+    <a href="https://cafeland.vn/lien-he/4-11-9616-0/" data-toggle="modal" data-target="#myModalGopY" class="gy-icon"><img src="/static/images/icon/icon-18.png" width="35px" alt="Góp ý"> Góp ý</a>
+    <a href="mailto:hotro@cafeland.vn " title="hotro@cafeland.vn" class="gy-icon"><img src="/static/images/icon/icon-14.png" width="35px" alt="Để lại thông tin">hotro@cafeland.vn</a>
+    <a href="tel:0942825711" id="detailTel" class="gy-icon"><img src="/static/images/icon/icon-15.png" width="35px" alt="Để lại thông tin"><span id="detailTelSpan"> 0942.825.711</span></a>
+</div>
+
+
+<!--[if lte IE 8]>
+	<script type="text/javascript" src="/static/js/vendor/html5.js"></script>
+<![endif]-->
+<!--[if lt IE 9]>
+	<link type="text/css" rel="stylesheet" href="/static/css/ie.css">
+<![endif]-->
+
+<script>
+$(function(){
+  	setTimeout(function(){
+	  	$.getScript('/static/js/vendor/modernizr-2.8.3.min.js')
+	  	$.getScript('/static/js/vendor/respond.src.js')
+	  	$.getScript('/static/js/vendor/ical/js/coda.js')
+	},7000);
+})
+</script>
+<script type="text/javascript" src="/static/js/main.js?v=1.0.0.24"></script>
+<script type="text/javascript" src="/static/js/sweetalert.min.js?v=0.0.1"></script>
+<script>
+    $(function(){
+        $('.regCdmg').click(function(){
+            swal({
+                title: "Chào mừng bạn gia nhập iCDMG",
+                text:"",icon: "info",className: "infoCdmg",
+                cancelButtonColor: '#d33',
+                buttons: ["Thông tin về iCĐMG", "Tới trang web iCĐMG"],
+                dangerMode: true,
+            }).then((willDelete) => {
+                if (willDelete) {
+                    window.top.location = "https://nhadat.cafeland.vn/moi-gioi/";
+                }else{
+                    window.top.location = "https://nhadat.cafeland.vn/tham-gia-cong-dong-moi-gioi-nha-dat-cafeland/";
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+  var loadTimeCss = 1800;
+$(document).ready(function() {
+	setTimeout(function(){
+		var fontAwesomeMin = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css';
+	    var newSS = document.createElement('link');
+		newSS.rel ='stylesheet';
+		newSS.type = 'text/css';
+		newSS.href = fontAwesomeMin;
+		document.getElementsByTagName("head")[0].appendChild(newSS);
+	},loadTimeCss);
+});
+</script>
+
+	<script>
+		$(document).ready(function() {
+			if (Notification.permission !== "granted") {
+				Notification.requestPermission();
+			}
+		});
+	</script>
+
+	
+	
+	
+<script src="/static/js/vendor/CustomFileInputs/js/jquery.custom-file-input.js"></script>
+<img src="https://static1.cafeland.vn/cafelandnew/hinh-anh/2025/05/10/195/ChatGPT-Image-11_02_30-10-thg-5-2025.jpg" alt="" style="display:none; width: 1px; height: 1px;">
+	<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a626fbfe3b75d644',t:'MTc5NjAxMTYzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a626fbfe3b75d644',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;4891c40a4ccd4cb68f3f44615ea8a26d&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

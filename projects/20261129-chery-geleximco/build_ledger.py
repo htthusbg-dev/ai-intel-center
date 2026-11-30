@@ -37,6 +37,9 @@ PAGES = {
     "P11": ("https://www.thestandard.com.hk/finance/article/312522/Chery-Auto-Listed-on-HKEX-Backed-by-Cornerstone-Investors-Dual-Drivers-of-New-Energy-and-Globalization-Accelerate-Growth", "The Standard (HK) — Chery Auto Listed on HKEX", "P11-thestandard-listing"),
     "P13": ("https://www.thestandard.com.hk/finance/article/312466/Chinas-Chery-Automobile-shares-surge-in-Hong-Kong-after-US12-billion-IPO", "The Standard (HK) — Chery Automobile shares surge after US$1.2 billion IPO", "P13-thestandard-ipo"),
     "P14": ("https://viettimes.vn/tap-doan-geleximco-cua-dai-gia-vu-van-tien-kinh-doanh-the-nao-post176003.html", "VietTimes — Tập đoàn Geleximco của đại gia Vũ Văn Tiền kinh doanh thế nào", "P14-viettimes-geleximco"),
+    "P17": ("https://english.vov.vn/en/economy/work-begins-on-us319-million-auto-factory-by-geleximco-and-chinese-partners-in-thai-binh-post1198811.vov", "VOV — Work begins on US$319 million auto factory by Geleximco and Chinese partners in Thai Binh", "P17-vov-khoicong"),
+    "P18": ("https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html", "Cafeland — Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công", "P18-cafeland-kcn"),
+    "P20": ("https://www.acnnewswire.com/press-release/English/102743/Chery-Auto-Listed-on-HKEX:-Bac", "ACN Newswire — Chery Auto Listed on HKEX (thông cáo báo chí)", "P20-acn-chery"),
     "P15": ("https://viettimes.vn/geleximco-bao-lai-66-ti-dong-nam-2022-tong-tai-san-dat-gan-28000-ti-dong-post168473.html", "VietTimes — Geleximco báo lãi 66 tỉ đồng năm 2022", "P15-viettimes-2022"),
 }
 HKEX_URL = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800323.pdf"
@@ -143,7 +146,7 @@ f18 = search(NM, "MarkLines: theo thỏa thuận 04/2024, GĐ1 đầu tư 220 tr
              "https://www.marklines.com/cn/news/335167", "MarkLines (bản tiếng Trung)", "B",
              "Tóm tắt WebSearch: 2024年4月的协议中，工厂原定一期投资2.2亿美元，预计2026年第一季度完工，年产能5万辆。",
              value="220", unit="triệu USD", period="Kế hoạch GĐ1 (2024)", language="zh-Hans", confidence="low",
-             notes="MÂU THUẪN với C-0017 (300 triệu USD). marklines.com chưa được mở mạng → chưa đọc trang gốc.")
+             notes="MÂU THUẪN với C-0017 (300 triệu USD). Đã mở marklines.com nhưng nội dung bài cần đăng nhập trả phí → không đọc được, không tự đăng ký.")
 f19 = page("P09", JV, "VCCI: Chủ tịch UBND tỉnh Thái Bình Nguyễn Khắc Thận trao GCN đăng ký đầu tư; dự kiến tổng mức đầu tư 800 triệu USD, công suất tới 50.000 xe/năm khi hoàn thiện năm 2026",
            "Nhà máy sản xuất tại khu công nghiệp Hưng Phú dự kiến có tổng mức đầu tư 800 triệu USD, với công suất lên tới 50.000 xe/năm khi hoàn thiện vào năm 2026.",
            value="50000", unit="xe/năm", period="Kế hoạch 2024", confidence="medium")
@@ -155,17 +158,17 @@ f20 = page("P10", JV, "Pháp nhân dự án: Công ty cổ phần ô tô GEL-O&J
 f21 = page("P03", KCN, "KCN Hưng Phú do Công ty Cổ phần khu công nghiệp Geleximco Hưng Phú làm chủ đầu tư, tổng diện tích khoảng 200 ha, khởi công tháng 5/2025",
            "do Công ty Cổ phần khu công nghiệp Geleximco Hưng Phú làm chủ đầu tư có tổng diện tích khoảng 200ha đã được khởi công vào tháng 5 vừa qua",
            value="200", unit="ha", period="2025", confidence="medium")
-f22 = search(KCN, "Cafeland: KCN Hưng Phú (xã Nam Hưng, huyện Tiền Hải, Thái Bình) tổng mức đầu tư gần 2.000 tỷ đồng, dự kiến khởi công 12/5/2025",
-             "https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html",
-             "Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công", "B",
-             "Tóm tắt WebSearch: Ngày 12/5 tới đây, tỉnh Thái Bình sẽ chính thức khởi công xây dựng Khu công nghiệp Hưng Phú tại xã Nam Hưng, huyện Tiền Hải với tổng mức đầu tư gần 2.000 tỷ đồng.",
-             value="~2000", unit="tỷ đồng", period="2025", confidence="medium", corroborated_by=f21)
-f23 = search(NM, "VOV đưa tin khởi công dự án 319 triệu USD tại Thái Bình với ngày 12/5/2025",
-             "https://english.vov.vn/en/economy/work-begins-on-us319-million-auto-factory-by-geleximco-and-chinese-partners-in-thai-binh-post1198811.vov",
-             "VOV — Work begins on US$319 million auto factory by Geleximco and Chinese partners in Thai Binh", "B",
-             "Tóm tắt WebSearch: 越南VOV称项目于5月12日动工，而其他来源均为2025年10月30日。",
-             value="12/05/2025", period="2025", language="en", confidence="low",
-             notes="MÂU THUẪN với C-0010 (khởi công nhà máy 30/10/2025). english.vov.vn chưa mở mạng.")
+f22 = page("P18", KCN, "KCN Hưng Phú được Thủ tướng chấp thuận chủ trương đầu tư từ 09/2024, tổng vốn 1.939,64 tỷ đồng (vốn góp nhà đầu tư 300 tỷ đồng); chủ đầu tư: CTCP KCN Geleximco Hưng Phú (thuộc Tập đoàn Geleximco)",
+           "Khu Công nghiệp Hưng Phú được Thủ tướng Chính phủ chấp thuận chủ trương đầu tư từ tháng 9/2024, với tổng vốn đầu tư 1.939,64 tỷ đồng",
+           value="1939.64", unit="tỷ đồng", period="Chủ trương đầu tư 09/2024", confidence="high", status="VERIFIED", corr=f21,
+           notes="Cùng bài: 'Dự án được triển khai bởi Công ty cổ phần Khu công nghiệp Geleximco Hưng Phú (thuộc Tập đoàn Geleximco)'.")
+f22b = page("P18", NM, "Cafeland (bài trước sự kiện): cùng ngày 12/5/2025, nhà máy GEL-O&J vốn 319 triệu USD cũng sẽ được khởi công cùng KCN Hưng Phú",
+            "Cùng ngày, Nhà máy sản xuất ô tô GEL-O&J tại khu công nghiệp Hưng Phú, với tổng vốn đầu tư 319 triệu USD",
+            value="12/05/2025", period="2025", confidence="medium")
+f23 = page("P17", NM, "VOV: ngày 12/5/2025 liên danh Geleximco và đối tác Trung Quốc động thổ nhà máy GEL-O&J tại KCN Hưng Phú, huyện Tiền Hải, tỉnh Thái Bình",
+           "on May 12 broke ground on the GEL-O&J auto manufacturing plant at Hung Phu Industrial Park in Tien Hai District, Thai Binh province.",
+           value="12/05/2025", period="2025", language="en", confidence="high", status="VERIFIED", corr=f22b,
+           notes="Không mâu thuẫn với C-0010: nhà máy có 2 lễ khởi công/động thổ được báo chí ghi nhận (12/5/2025 khi còn thuộc Thái Bình; 30/10/2025 tại Hưng Yên).")
 f24 = search(KCN, "Tỉnh Thái Bình hợp nhất vào Hưng Yên từ 07/2025; KCN Hưng Phú nay thuộc Hưng Yên",
              "https://www.marklines.com/cn/news/335167", "MarkLines (bản tiếng Trung)", "B",
              "Tóm tắt WebSearch: 该项目位于前太平省的Hung Phu工业园区（太平省于7月与兴安省合并，现属兴安省）",
@@ -199,12 +202,10 @@ c2 = page("P13", CH, "IPO: bán 297,4 triệu cổ phiếu giá 30,75 HKD; quy m
           "Chery last week sold 297.4 million shares at HK$30.75 each", value="30.75", unit="HKD/cổ phiếu",
           period="IPO 09/2025", language="en", confidence="high",
           notes="Tóm tắt WebSearch ngày 29/11 ghi 9,14 tỷ HKD — SAI so với trang gốc (9,36 tỷ HKD). Lỗi đã được loại khỏi sổ.")
-c3 = search(CH, "Thông cáo báo chí: doanh thu nước ngoài 2024 đạt 97,87 tỷ NDT, chiếm 39,7% doanh thu",
-            "https://www.acnnewswire.com/press-release/English/102743/Chery-Auto-Listed-on-HKEX:-Bac",
-            "ACN Newswire — Chery Auto Listed on HKEX (thông cáo báo chí)", "C",
-            "Tóm tắt WebSearch: generating overseas revenue of RMB97.87 billion, accounting for 39.7% of its total revenue.",
-            value="97.87", unit="tỷ NDT", period="FY2024", language="en", confidence="low",
-            notes="MÂU THUẪN với C-0029 (HKEX: doanh thu 'Other countries/regions' 2024 = 100.897 triệu NDT). Có thể khác định nghĩa; ưu tiên số liệu HKEX.")
+c3 = page("P20", CH, "Thông cáo báo chí (ACN Newswire): doanh thu nước ngoài 2024 đạt 97,87 tỷ NDT, chiếm 39,7% doanh thu",
+          "generating overseas revenue of RMB97.87 billion, accounting for 39.7% of its total reven",
+          tier="C", value="97.87", unit="tỷ NDT", period="FY2024", language="en", confidence="medium",
+          notes=f"MÂU THUẪN với {h5} (HKEX: doanh thu 'Other countries/regions' 2024 = 100.897 triệu NDT, ≈37,4%). Khả năng khác định nghĩa (doanh thu xuất khẩu theo đơn vị bán vs theo địa điểm khách hàng); ưu tiên số liệu HKEX.")
 
 # ===== Geleximco =====
 g1 = page("P15", GX, "Geleximco tiền thân là Công ty TNHH Xuất nhập khẩu tổng hợp Hà Nội, thành lập năm 1993",
@@ -218,7 +219,7 @@ g3 = search(GX, "Tên pháp nhân Tập đoàn Geleximco – Công ty Cổ phầ
             "Tập đoàn Geleximco - Công ty CP — MST 0100514947 (trang tổng hợp)", "C",
             "Tóm tắt WebSearch: tập đoàn hiện là công ty cổ phần, mã số thuế cấp năm 1998, tên quốc tế Geleximco Group Joint Stock Company ... Chủ tịch HĐQT kiêm Tổng Giám đốc.",
             value="0100514947", period="Hiện hành (tra cứu 29/11/2026)", confidence="medium",
-            notes="Trang tổng hợp hạng C; cần đối chiếu dangkykinhdoanh.gov.vn.")
+            notes="Trang tổng hợp hạng C; thuvienphapluat.vn chặn truy cập tự động (Cloudflare) → không vượt. Cổng ĐKKD không trả kết quả cho truy vấn tự động → cần tra thủ công.")
 g4 = page("P15", GX, "Năm 2022 Geleximco lãi sau thuế 66 tỷ đồng, giảm 86,4% so với năm trước",
           "báo lãi sau thuế ở mức 66 tỉ đồng, giảm 86,4% so với cùng kỳ năm trước",
           value="66", unit="tỷ đồng", period="FY2022", confidence="medium",
@@ -238,15 +239,15 @@ analysis(JV, "Mâu thuẫn 319 và 800 triệu USD được giải thích: 319 t
          f"{f3};{f8};{f14}", conf="high")
 analysis(NM, "Tiến độ: GĐ1 dự kiến xong quý I/2026 theo kế hoạch 2024 nhưng khánh thành 29/11/2026 — chậm khoảng 3 quý; đồng thời công suất giai đoạn đầu được nâng từ 50.000 lên 120.000 xe/năm",
          f"{f14};{f19};{f1};{f3}", conf="high")
-analysis(KCN, "Ngày 12/5/2025 trong bài VOV nhiều khả năng là lễ khởi công hạ tầng KCN Hưng Phú (khởi công tháng 5/2025), không phải nhà máy (khởi công 30/10/2025)",
-         f"{f23};{f21};{f22};{f10}", conf="medium")
+analysis(NM, "ĐÍNH CHÍNH nhận định phiên bản 2: ngày 12/5/2025 KHÔNG chỉ là khởi công KCN. Báo chí ghi nhận nhà máy có 2 lễ: động thổ 12/5/2025 (cùng KCN, khi địa bàn còn thuộc Thái Bình) và lễ khởi công 30/10/2025 tại Hưng Yên sau hợp nhất tỉnh; tính chất của lễ thứ hai (khởi công xây dựng nhà xưởng hay nghi thức lại) chưa xác minh",
+         f"{f23};{f22b};{f10};{f24}", conf="medium")
 analysis(CH, f"Chery FY2025: biên lợi nhuận gộp {fin['gross_margin']['value']:.1%}, biên lợi nhuận ròng {fin['net_margin']['value']:.1%}, hệ số thanh toán hiện hành {fin['current_ratio']['value']:.2f} (tính bằng aiic.finance từ số liệu HKEX)",
          f"{h2};{h3};{h4};{h7};{h8}", conf="high",
          notes="ROE theo vốn chủ cuối kỳ không dùng vì vốn chủ tăng gấp đôi sau IPO 09/2025.")
 analysis(CH, f"Tỷ trọng doanh thu ngoài Trung Quốc tăng từ {ov24:.1%} (2024) lên {ov25:.1%} (2025): Chery đã phụ thuộc hơn một nửa vào thị trường nước ngoài; nhà máy Việt Nam (thương hiệu Omoda & Jaecoo hướng xuất khẩu) phù hợp chiến lược này",
          f"{h2};{h5};{h9}", conf="high")
 analysis(GX, "Geleximco vừa là chủ đầu tư hạ tầng KCN Hưng Phú (qua công ty mang tên Geleximco Hưng Phú) vừa là đối tác liên doanh nhà máy: lợi thế chủ động mặt bằng, nhưng tập trung rủi ro vào một nhóm doanh nghiệp",
-         f"{f21};{f13}", conf="low", notes="Quan hệ sở hữu giữa Geleximco và CTCP KCN Geleximco Hưng Phú mới suy từ tên gọi — chưa xác minh.")
+         f"{f21};{f22};{f13}", conf="medium", notes="Cafeland (C-0022) nêu CTCP KCN Geleximco Hưng Phú 'thuộc Tập đoàn Geleximco'; tỷ lệ sở hữu cụ thể chưa xác minh.")
 analysis(GX, "Thông tin tài chính công khai của Geleximco mỏng và cũ (lợi nhuận 2022 giảm mạnh; tổng tài sản không rõ kỳ); đánh giá năng lực tài chính đối tác Việt Nam cần BCTC kiểm toán",
          f"{g4};{g5}", conf="medium")
 from aiic.ledger import propagate_corroboration  # noqa: E402
