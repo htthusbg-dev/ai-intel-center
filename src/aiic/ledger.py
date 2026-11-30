@@ -149,3 +149,22 @@ if __name__ == "__main__":
         print(cid, "→", "; ".join(errs))
     print("OK" if not rep else f"{len(rep)} dòng lỗi")
     sys.exit(1 if rep else 0)
+
+
+def propagate_corroboration(path: str | Path) -> int:
+    """Đối chứng là quan hệ hai chiều: nếu claim X (VERIFIED, đọc trực tiếp) được đối chứng bởi Y,
+    thì Y cũng được nâng VERIFIED khi Y đọc trực tiếp (không phải tóm tắt tìm kiếm) và có hạng A/B."""
+    claims = read_ledger(path)
+    by_id = {c.claim_id: c for c in claims}
+    changed = 0
+    for c in claims:
+        if c.status != "VERIFIED":
+            continue
+        for ref in filter(None, (r.strip() for r in c.corroborated_by.split(";"))):
+            y = by_id.get(ref)
+            if y and y.status == "UNVERIFIED" and y.collected_via not in ("websearch", "") and y.source_tier in ("A", "B"):
+                y.status = "VERIFIED"
+                y.corroborated_by = ";".join(filter(None, [y.corroborated_by, c.claim_id]))
+                changed += 1
+    write_ledger(path, claims)
+    return changed

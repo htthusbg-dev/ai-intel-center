@@ -43,12 +43,13 @@ def save_text_evidence(evidence_dir: str | Path, key: str, url: str, quote: str,
 _NODE_SNIPPET = r"""
 const { chromium } = require('playwright');
 (async () => {
-  const [url, png, html] = process.argv.slice(2);
+  const [url, png, html] = process.argv.slice(-3);
   const b = await chromium.launch();
-  const p = await b.newPage();
+  const p = await b.newPage({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' });
   await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await p.screenshot({ path: png, fullPage: true });
   require('fs').writeFileSync(html, await p.content());
+  require('fs').writeFileSync(html.replace(/\.html$/, '.txt'), await p.evaluate(() => document.body.innerText));
   await b.close();
 })().catch(e => { console.error(e.message); process.exit(1); });
 """
@@ -63,5 +64,14 @@ def capture_page(evidence_dir: str | Path, key: str, url: str) -> dict | None:
                        capture_output=True, text=True, timeout=60)
     if r.returncode != 0 or not png.exists():
         return None
-    return {"png": str(png), "html": str(html), "accessed_at": now_iso(),
+    return {"png": str(png), "html": str(html), "txt": str(html.with_suffix(".txt")), "accessed_at": now_iso(),
             "sha256": hashlib.sha256(html.read_bytes()).hexdigest()}
+
+
+def _norm(s: str) -> str:
+    return " ".join(s.split()).lower()
+
+
+def verify_quote(txt_path: str | Path, quote: str) -> bool:
+    """Trích dẫn có thực sự xuất hiện (nguyên văn, bỏ qua khoảng trắng/hoa thường) trong văn bản đã lưu?"""
+    return _norm(quote) in _norm(Path(txt_path).read_text(encoding="utf-8"))

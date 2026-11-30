@@ -5,11 +5,11 @@ sources:
     tier: A
     use: [đăng ký doanh nghiệp, cổ đông, xử phạt hành chính]
     note: Có captcha, có thể chặn truy cập từ nước ngoài. KHÔNG vượt captcha.
-    verified_domain: true
+    verified_domain: true  # Trả 403 chống truy cập tự động (30/11/2026) — không vượt.
   - name: 巨潮资讯网 (CNINFO) — công bố thông tin DN niêm yết A-share
     host: www.cninfo.com.cn
     tier: A
-    verified_domain: true
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: 上海证券交易所
     host: www.sse.com.cn
     tier: A
@@ -21,7 +21,7 @@ sources:
   - name: 披露易 HKEXnews — công bố DN niêm yết Hồng Kông
     host: www.hkexnews.hk
     tier: A
-    verified_domain: true
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: 信用中国
     host: www.creditchina.gov.cn
     tier: A

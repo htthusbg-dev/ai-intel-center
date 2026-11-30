@@ -4,7 +4,7 @@
 
 ## Thống kê sổ bằng chứng
 
-- Tổng claim: 29 (được dẫn trong báo cáo: 29)
-- ✅ Đã xác minh: 0 · ⚠️ Chưa xác minh: 24 · 💡 Nhận định: 5
-- Nguồn hạng A: 0 · Có tệp bằng chứng: 24
+- Tổng claim: 48 (được dẫn trong báo cáo: 48)
+- ✅ Đã xác minh: 23 · ⚠️ Chưa xác minh: 18 · 💡 Nhận định: 7
+- Nguồn hạng A: 9 · Có tệp bằng chứng: 41
 

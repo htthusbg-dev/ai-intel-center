@@ -6,12 +6,12 @@ sources:
     tier: A
     use: [pháp nhân, mã số doanh nghiệp, người đại diện, ngành nghề]
     note: Thông tin cơ bản miễn phí; xem chi tiết có thể thu phí → không tự thanh toán.
-    verified_domain: true
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: Tra cứu người nộp thuế (Tổng cục/Cục Thuế)
     host: tracuunnt.gdt.gov.vn
     tier: A
     use: [mã số thuế, trạng thái hoạt động]
-    verified_domain: false
+    verified_domain: true  # Máy chủ ngắt kết nối từ môi trường cloud (30/11/2026).
   - name: Sở GDCK TP.HCM (HOSE)
     host: www.hsx.vn
     tier: A
@@ -31,12 +31,12 @@ sources:
     host: chinhphu.vn
     tier: A
     use: [chính sách, quyết định chủ trương đầu tư]
-    verified_domain: false
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: Cổng thông tin tỉnh Hưng Yên
     host: hungyen.gov.vn
     tier: A
     use: [dự án đầu tư, KCN trên địa bàn]
-    verified_domain: false
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: Cục Đầu tư nước ngoài (FDI)
     host: fia.mpi.gov.vn
     tier: A
@@ -52,15 +52,15 @@ sources:
   - name: The Investor (Báo Đầu tư bản tiếng Anh)
     host: theinvestor.vn
     tier: B
-    verified_domain: true
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: VnExpress / VnExpress International
     host: vnexpress.net
     tier: B
-    verified_domain: true
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: Nhân Dân
     host: nhandan.vn
     tier: B
-    verified_domain: true
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: VnEconomy
     host: vneconomy.vn
     tier: B

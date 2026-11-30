@@ -1,191 +1,254 @@
-"""Tái tạo sổ bằng chứng cho ca thử Chery × Geleximco (P1-06).
+"""Sổ bằng chứng ca thử Chery × Geleximco — phiên bản 2 (30/11/2026).
 
-Toàn bộ thông tin thu qua WebSearch ngày 29/11/2026 (web-fetch và truy cập trực tiếp bị chặn mạng),
-nên không claim nào được phép VERIFIED. Bằng chứng = đoạn tóm tắt/kết quả của công cụ tìm kiếm.
+Phiên bản 1 (29/11): chỉ có tóm tắt WebSearch → 0 claim VERIFIED.
+Phiên bản 2: sau khi chủ dự án mở mạng, đã chụp 15 trang báo + tải thông báo kết quả năm 2025 của
+Chery trên HKEXnews (hạng A). Mọi trích dẫn được kiểm tra nguyên văn trong văn bản đã lưu.
 """
+import shutil
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from aiic.ledger import add_claim, write_ledger  # noqa: E402
-from aiic.evidence import save_text_evidence  # noqa: E402
+from aiic.evidence import save_text_evidence, verify_quote  # noqa: E402
+from aiic.finance import compute  # noqa: E402
 
-LG = HERE / "ledger.csv"
-EV = HERE / "evidence"
+LG, EV = HERE / "ledger.csv", HERE / "evidence"
+PG, DOC = EV / "pages", EV / "docs"
+shutil.rmtree(EV / "quotes", ignore_errors=True)
+shutil.rmtree(EV / "search", ignore_errors=True)
+for old in EV.glob("C-*.json"):
+    old.unlink()
 write_ledger(LG, [])
-import shutil; shutil.rmtree(EV, ignore_errors=True)
 n = 0
 
+PAGES = {
+    "P01": ("https://www.vietnam.vn/khanh-thanh-nha-may-san-xuat-o-to-tai-hung-yen-voi-tong-von-dau-tu-319-trieu-usd", "Vietnam.vn — Khánh thành nhà máy sản xuất ô tô tại Hưng Yên với tổng vốn đầu tư 319 triệu USD", "P01-vietnamvn-khanhthanh"),
+    "P02": ("https://autopro.com.vn/nha-may-omoda-jaecoo-319-trieu-usd-tai-hung-yen-chinh-thuc-hoat-dong-jaecoo-j5-va-icaur-v27-duoc-lap-rap-dau-tien-quy-mo-120000-xe-nam-177261129141923461.chn", "Autopro — Nhà máy Omoda & Jaecoo 319 triệu USD tại Hưng Yên chính thức hoạt động", "P02-autopro-khanhthanh"),
+    "P03": ("https://nhandan.vn/hung-yen-khoi-cong-nha-may-san-xuat-o-to-gel-oj-von-dau-tu-319-trieu-usd-post919289.html", "Nhân Dân — Hưng Yên khởi công Nhà máy sản xuất ô-tô GEL-O&J vốn đầu tư 319 triệu USD", "P03-nhandan-khoicong"),
+    "P04": ("https://theinvestor.vn/vietnamese-conglomerate-geleximco-chinas-chery-auto-sign-800-mln-auto-factory-deal-d7274.html", "The Investor — Geleximco, Chery Auto sign $800 mln auto factory deal", "P04-theinvestor-800m"),
+    "P05": ("https://baodautu.vn/lien-doanh-geleximco-va-omodajaecoo-dau-tu-nha-may-san-xuat-o-to-tri-gia-hon-800-trieu-usd-d212316.html", "Báo Đầu tư — Liên doanh Geleximco và Omoda&Jaecoo đầu tư nhà máy ô tô trị giá hơn 800 triệu USD", "P05-baodautu-800m-2024"),
+    "P06": ("https://www.vietnam.vn/nha-may-san-xuat-o-to-cong-suat-120-nghin-xe-nam-tai-hung-yen", "Vietnam.vn — Nhà máy sản xuất ô tô công suất 120 nghìn xe/năm tại Hưng Yên", "P06-vietnamvn-120k"),
+    "P07": ("https://www.vietnam.vn/khanh-thanh-nha-may-oto-khoi-cong-nha-may-chip-ban-dan-va-robot-tai-hung-yen", "Vietnam.vn — Khánh thành nhà máy ôtô, khởi công nhà máy chip bán dẫn và robot tại Hưng Yên", "P07-vietnamvn-chip-robot"),
+    "P08": ("https://theleader.vn/geleximco-lien-doanh-voi-omoda-jaecoo-dau-tu-nha-may-o-to-tai-viet-nam-d5100.html", "The Leader — Geleximco liên doanh với Omoda & Jaecoo đầu tư nhà máy ô tô", "P08-theleader-hdld"),
+    "P09": ("https://vcci.com.vn/tin-tuc/trao-giay-chung-nhan-dang-ky-dau-tu-cho-lien-doanh-geleximco-chery", "VCCI — Trao giấy chứng nhận đăng ký đầu tư cho liên doanh Geleximco - Chery", "P09-vcci-gcn"),
+    "P10": ("https://baodautu.vn/cong-ty-co-phan-o-to-gel-oj-nhan-giay-chung-nhan-dau-tu-tai-thai-binh-d277499.html", "Báo Đầu tư — Công ty cổ phần ô tô GEL-O&J nhận Giấy chứng nhận đầu tư tại Thái Bình", "P10-baodautu-gelo-j"),
+    "P11": ("https://www.thestandard.com.hk/finance/article/312522/Chery-Auto-Listed-on-HKEX-Backed-by-Cornerstone-Investors-Dual-Drivers-of-New-Energy-and-Globalization-Accelerate-Growth", "The Standard (HK) — Chery Auto Listed on HKEX", "P11-thestandard-listing"),
+    "P13": ("https://www.thestandard.com.hk/finance/article/312466/Chinas-Chery-Automobile-shares-surge-in-Hong-Kong-after-US12-billion-IPO", "The Standard (HK) — Chery Automobile shares surge after US$1.2 billion IPO", "P13-thestandard-ipo"),
+    "P14": ("https://viettimes.vn/tap-doan-geleximco-cua-dai-gia-vu-van-tien-kinh-doanh-the-nao-post176003.html", "VietTimes — Tập đoàn Geleximco của đại gia Vũ Văn Tiền kinh doanh thế nào", "P14-viettimes-geleximco"),
+    "P15": ("https://viettimes.vn/geleximco-bao-lai-66-ti-dong-nam-2022-tong-tai-san-dat-gan-28000-ti-dong-post168473.html", "VietTimes — Geleximco báo lãi 66 tỉ đồng năm 2022", "P15-viettimes-2022"),
+}
+HKEX_URL = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800323.pdf"
+HKEX_TITLE = "HKEXnews — Chery Automobile Co., Ltd. (9973) Annual Results Announcement for the year ended 31 December 2025 (18/03/2026)"
+HKEX_TXT = DOC / "HKEX-9973-2025-annual-results.txt"
 
-def fact(entity, statement, url, title, tier, quote, value="", unit="", period="", lang="vi",
-         conf="medium", notes="", corr=""):
+
+def _base(**kw):
     global n
     n += 1
-    ev = save_text_evidence(EV, f"C-{n:04d}", url, quote, tool="websearch", title=title)
-    return add_claim(LG, entity=entity, statement=statement, value=value, unit=unit, period=period,
-                     source_url=url, source_title=title, source_tier=tier, language=lang,
-                     evidence_path=str(ev.relative_to(HERE)), collected_via="websearch",
-                     status="UNVERIFIED", confidence=conf, notes=notes, corroborated_by=corr).claim_id
+    return add_claim(LG, **kw).claim_id
 
 
-def analysis(entity, statement, based_on, conf="low", notes=""):
-    global n
-    n += 1
-    return add_claim(LG, entity=entity, statement=statement, status="ANALYSIS",
-                     based_on=based_on, confidence=conf, notes=notes).claim_id
+def page(page_id, entity, statement, quote, tier="B", status="UNVERIFIED", corr="", **kw):
+    url, title, stem = PAGES[page_id]
+    txt = PG / f"{stem}.txt"
+    if not verify_quote(txt, quote):
+        raise SystemExit(f"Trích dẫn KHÔNG có trong trang {page_id}: {quote[:80]}")
+    q = save_text_evidence(EV / "quotes", f"{page_id}-{n+1:04d}", url, quote, tool="playwright-capture", title=title)
+    return _base(entity=entity, statement=statement, source_url=url, source_title=title, source_tier=tier,
+                 evidence_path=f"evidence/pages/{stem}.png; {q.relative_to(HERE)}", collected_via="capture",
+                 status=status, corroborated_by=corr, language=kw.pop("language", "vi"), **kw)
+
+
+def hkex(entity, statement, quote, **kw):
+    if not verify_quote(HKEX_TXT, quote):
+        raise SystemExit(f"Trích dẫn KHÔNG có trong PDF HKEX: {quote}")
+    q = save_text_evidence(EV / "quotes", f"HKEX-{n+1:04d}", HKEX_URL, quote, tool="pdf-download", title=HKEX_TITLE)
+    return _base(entity=entity, statement=statement, source_url=HKEX_URL, source_title=HKEX_TITLE, source_tier="A",
+                 evidence_path=f"evidence/docs/HKEX-9973-2025-annual-results.pdf; {q.relative_to(HERE)}",
+                 collected_via="document", status="VERIFIED", language="en", confidence="high", **kw)
+
+
+def search(entity, statement, url, title, tier, summary, **kw):
+    q = save_text_evidence(EV / "search", f"S-{n+1:04d}", url, summary, tool="websearch", title=title)
+    return _base(entity=entity, statement=statement, source_url=url, source_title=title, source_tier=tier,
+                 evidence_path=str(q.relative_to(HERE)), collected_via="websearch", status="UNVERIFIED", **kw)
+
+
+def analysis(entity, statement, based_on, conf="medium", notes=""):
+    return _base(entity=entity, statement=statement, status="ANALYSIS", based_on=based_on, confidence=conf, notes=notes)
 
 
 NM, JV, CH, GX, KCN = ("Nhà máy GEL-O&J", "Liên doanh Geleximco–Chery", "Chery Automobile (奇瑞汽车)",
                        "Tập đoàn Geleximco", "KCN Hưng Phú")
 
-# --- Nhà máy ---
-c1 = fact(NM, "Nhà máy sản xuất ô tô GEL-O&J (Omoda & Jaecoo) khánh thành sáng 29/11/2026 tại KCN Hưng Phú, tỉnh Hưng Yên",
-          "https://www.vietnam.vn/khanh-thanh-nha-may-san-xuat-o-to-tai-hung-yen-voi-tong-von-dau-tu-319-trieu-usd",
-          "Khánh thành nhà máy sản xuất ô tô tại Hưng Yên với tổng vốn đầu tư 319 triệu USD", "B",
-          "Tóm tắt WebSearch: Nhà máy ... khởi công vào tháng 10/2025 và sáng 29/11 được khánh thành tại Khu công nghiệp Hưng Phú, tỉnh Hưng Yên.",
-          value="29/11/2026", period="2026", conf="high", notes="Sự kiện diễn ra trong ngày nghiên cứu; nhiều báo đưa tin cùng ngày.")
-c2 = fact(NM, "Autopro đưa tin Omoda & Jaecoo khánh thành nhà máy 319 triệu USD tại Hưng Yên, công suất 120.000 xe/năm",
-          "https://autopro.com.vn/nha-may-omoda-jaecoo-319-trieu-usd-tai-hung-yen-chinh-thuc-hoat-dong-jaecoo-j5-va-icaur-v27-duoc-lap-rap-dau-tien-quy-mo-120000-xe-nam-177261129141923461.chn",
-          "Omoda & Jaecoo khánh thành nhà máy ô tô 319 triệu USD tại Hưng Yên, công suất 120.000 xe/năm", "B",
-          "Tiêu đề bài: Omoda & Jaecoo khánh thành nhà máy ô tô 319 triệu USD tại Hưng Yên, công suất 120.000 xe/năm",
-          value="120000", unit="xe/năm", period="2026", conf="high",
-          notes="Autopro và Soha cùng thuộc một hệ thống truyền thông → không coi là 2 nguồn độc lập với nhau.")
-c3 = fact(NM, "Lễ khởi công nhà máy GEL-O&J ngày 30/10/2025 tại KCN Hưng Phú; quy mô sử dụng đất 38,1 ha; tổng vốn 319 triệu USD; triển khai 2 giai đoạn 2025–2029",
-          "https://nhandan.vn/hung-yen-khoi-cong-nha-may-san-xuat-o-to-gel-oj-von-dau-tu-319-trieu-usd-post919289.html",
-          "Hưng Yên khởi công Nhà máy sản xuất ô-tô GEL-O&J vốn đầu tư 319 triệu USD", "B",
-          "Tóm tắt WebSearch: Ngày 30/10, tại Khu công nghiệp Hưng Phú (xã Hưng Phú, tỉnh Hưng Yên), Tập đoàn Geleximco và Tập đoàn Chery đã tổ chức Lễ khởi công Nhà máy sản xuất ô-tô GEL-O&J ... quy mô sử dụng đất 38,1ha, tổng vốn đầu tư 319 triệu USD ... hai giai đoạn từ năm 2025 đến 2029.",
-          value="319", unit="triệu USD", period="GĐ1+GĐ2 (2025–2029)", conf="high", corr=c1)
-c4 = fact(NM, "VOV đưa tin khởi công nhà máy 319 triệu USD của Geleximco và đối tác Trung Quốc tại Thái Bình, với ngày khác 30/10/2025",
-          "https://english.vov.vn/en/economy/work-begins-on-us319-million-auto-factory-by-geleximco-and-chinese-partners-in-thai-binh-post1198811.vov",
-          "Work begins on US$319 million auto factory by Geleximco and Chinese partners in Thai Binh", "B",
-          "Tóm tắt WebSearch (tiếng Trung): 越南VOV称项目于5月12日动工，而其他来源均为2025年10月30日。",
-          value="12/05/2025", period="2025", lang="en", conf="low",
-          notes="MÂU THUẪN với C-0003 về ngày khởi công. Chưa đọc được bài gốc để kiểm tra.")
-c5 = fact(JV, "Năm 2024, Geleximco và Chery/Omoda & Jaecoo công bố thỏa thuận nhà máy ô tô trị giá 800 triệu USD",
-          "https://theinvestor.vn/vietnamese-conglomerate-geleximco-chinas-chery-auto-sign-800-mln-auto-factory-deal-d7274.html",
-          "Vietnamese conglomerate Geleximco, China's Chery Auto sign $800 mln auto factory deal", "B",
-          "Tiêu đề bài: Vietnamese conglomerate Geleximco, China's Chery Auto sign $800 mln auto factory deal",
-          value="800", unit="triệu USD", period="2024 (thỏa thuận)", lang="en", conf="medium",
-          notes="MÂU THUẪN với C-0003 (319 triệu USD). Có thể khác phạm vi (tổng cam kết vs vốn nhà máy) — chưa xác minh.")
-c6 = fact(JV, "Baodautu đưa tin liên doanh Geleximco và Omoda & Jaecoo đầu tư nhà máy sản xuất ô tô trị giá hơn 800 triệu USD",
-          "https://baodautu.vn/lien-doanh-geleximco-va-omodajaecoo-dau-tu-nha-may-san-xuat-o-to-tri-gia-hon-800-trieu-usd-d212316.html",
-          "Liên doanh Geleximco và Omoda&Jaecoo đầu tư nhà máy sản xuất ô tô trị giá hơn 800 triệu USD", "B",
-          "Tiêu đề bài (theo URL): lien doanh geleximco va omodajaecoo dau tu nha may san xuat o to tri gia hon 800 trieu usd",
-          value="800", unit="triệu USD", period="2024 (thỏa thuận)", corr=c5,
-          notes="MÂU THUẪN với C-0003 (319 triệu USD).")
-c7 = fact(NM, "Kế hoạch ban đầu (thỏa thuận 04/2024): giai đoạn 1 đầu tư 220 triệu USD, công suất 50.000 xe/năm, dự kiến hoàn thành quý I/2026",
-          "https://www.marklines.com/cn/news/335167", "MarkLines (bản tiếng Trung)", "B",
-          "Tóm tắt WebSearch: 2024年4月的协议中，工厂原定一期投资2.2亿美元，预计2026年第一季度完工，年产能5万辆。",
-          value="220", unit="triệu USD", period="Kế hoạch GĐ1 (2024)", lang="zh-Hans", conf="medium")
-c8 = fact(NM, "Hai mẫu xe đầu tiên được lắp ráp tại nhà máy là Jaecoo J5 và iCAUR V27",
-          "https://soha.vn/nha-may-omoda-jaecoo-319-trieu-usd-tai-hung-yen-chinh-thuc-hoat-dong-jaecoo-j5-va-icaur-v27-duoc-lap-rap-dau-tien-quy-mo-120000-xe-nam-198261129174948693.htm",
-          "Nhà máy Omoda & Jaecoo 319 triệu USD tại Hưng Yên chính thức hoạt động: Jaecoo J5 và iCAUR V27 được lắp ráp đầu tiên", "B",
-          "Tiêu đề bài: ... Jaecoo J5 và iCAUR V27 được lắp ráp đầu tiên, quy mô 120.000 xe/năm",
-          period="2026", conf="high")
-c9 = fact(NM, "Nhà máy dự kiến nâng công suất lên 200.000 xe/năm",
-          "https://www.vietnam.vn/nha-may-san-xuat-o-to-cong-suat-120-nghin-xe-nam-tai-hung-yen",
-          "Nhà máy sản xuất ô tô công suất 120 nghìn xe/năm tại Hưng Yên", "B",
-          "Tóm tắt WebSearch: Một nguồn cho biết nhà máy dự kiến nâng công suất lên 200.000 xe/năm.",
-          value="200000", unit="xe/năm", period="Mục tiêu (chưa rõ năm)", conf="low",
-          notes="Công cụ tìm kiếm không chỉ rõ bài nào nêu con số này.")
-c10 = fact(NM, "Tại sự kiện khánh thành còn khởi công nhà máy chip bán dẫn, nhà máy robot và khánh thành Trung tâm R&D",
-           "https://www.vietnam.vn/khanh-thanh-nha-may-oto-khoi-cong-nha-may-chip-ban-dan-va-robot-tai-hung-yen",
-           "Khánh thành nhà máy ôtô, khởi công nhà máy chip bán dẫn và robot tại Hưng Yên", "B",
-           "Tiêu đề bài: Khánh thành nhà máy ôtô, khởi công nhà máy chip bán dẫn và robot tại Hưng Yên",
-           period="2026", conf="medium")
+# ===== Nhà máy: khánh thành, vốn, công suất =====
+f1 = page("P01", NM, "Ngày 29/11/2026 Omoda & Jaecoo Việt Nam khánh thành nhà máy sản xuất ô tô tại KCN Hưng Phú, tỉnh Hưng Yên",
+          "Ngày 29/11/2026, Omoda & Jaecoo Việt Nam đã khánh thành nhà máy sản xuất ô tô tại Khu công nghiệp Hưng Phú, tỉnh Hưng Yên",
+          value="29/11/2026", period="2026", confidence="high")
+f2 = page("P02", NM, "Autopro xác nhận lễ khánh thành ngày 29/11/2026 tại KCN Hưng Phú, Hưng Yên",
+          "Ngày 29/11/2026, Omoda & Jaecoo Việt Nam khánh thành nhà máy sản xuất ô tô tại Khu công nghiệp Hưng Phú, tỉnh Hưng Yên.",
+          value="29/11/2026", period="2026", confidence="high", status="VERIFIED", corr=f1)
+f3 = page("P01", NM, "Giai đoạn 1 và 2 (2025–2029): tổng vốn đầu tư 319 triệu USD, công suất thiết kế 120.000 xe/năm",
+          "Trong giai đoạn 1 và 2 (2025-2029), tổng vốn đầu tư đạt 319 triệu USD, với công suất thiết kế 120.000 xe/năm.",
+          value="319", unit="triệu USD", period="GĐ1+GĐ2 (2025–2029)", confidence="high")
+f4 = page("P03", NM, "Báo Nhân Dân (lễ khởi công): vốn 319 triệu USD triển khai 2 giai đoạn (2025–2026 và 2027–2029)",
+          "319 triệu USD sẽ được triển khai trong 2 giai đoạn (2025-2026 và 2027-2029)",
+          value="319", unit="triệu USD", period="GĐ1+GĐ2 (2025–2029)", confidence="high", status="VERIFIED", corr=f3)
+f5 = page("P10", JV, "Dự án của Công ty cổ phần ô tô GEL-O&J: tổng vốn 319 triệu USD, đất dự kiến trên 381.000 m², công suất khoảng 120.000 xe/năm",
+          "có tổng vốn đầu tư 319 triệu USD, quy mô diện tích đất dự kiến sử dụng trên 381.000 m2; công suất sản xuất, lắp ráp khoảng 120.000 xe ô tô/năm.",
+          value="319", unit="triệu USD", period="Theo GCN đăng ký đầu tư", confidence="high", status="VERIFIED", corr=f4)
+f6 = page("P02", NM, "Công suất thiết kế 120.000 xe/năm trong giai đoạn đầu; nhà máy rộng hơn 380.000 m²",
+          "Trong giai đoạn 1 và 2 (2025–2029), tổng vốn đầu tư là 319 triệu USD, công suất thiết kế đạt 120.000 xe/năm.",
+          value="120000", unit="xe/năm", period="GĐ1+GĐ2", confidence="high", status="VERIFIED", corr=f3)
+f7 = page("P03", NM, "Báo Nhân Dân ghi diện tích đất sử dụng 38 ha",
+          "tổ chức Lễ khởi công Nhà máy sản xuất ô-tô GEL-O&J trên diện tích đất sử dụng 38ha.",
+          value="38", unit="ha", period="2025", confidence="high",
+          notes="Lệch nhỏ với 381.000 m² (≈38,1 ha) ở C-0005: khác biệt do làm tròn, không trọng yếu. Tóm tắt WebSearch trước đó gán '38,1ha' cho Nhân Dân — sai so với trang gốc.")
+f8 = page("P01", NM, "Giai đoạn 3 (sau 2029): tổng vốn đầu tư dự kiến 875 triệu USD, công suất 200.000 xe/năm",
+          "875 triệu USD, với kỳ vọng nâng công suất thiết kế lên 200.000 xe/năm",
+          value="875", unit="triệu USD", period="Tổng dự kiến sau GĐ3 (sau 2029)", confidence="medium",
+          notes="Hai bài cùng một cơ quan (vietnam.vn: trang P01 và P06) → chưa coi là 2 nguồn độc lập.")
+f9 = page("P02", NM, "Autopro: nhà máy dự kiến nâng công suất lên 200.000 xe/năm",
+          "Nhà máy dự kiến nâng công suất lên 200.000 xe/năm",
+          value="200000", unit="xe/năm", period="Mục tiêu sau 2029", confidence="high", status="VERIFIED", corr=f8)
+f10 = page("P03", NM, "Lễ khởi công nhà máy tổ chức ngày 30/10/2025 (bài đăng Thứ Năm 30/10/2025)",
+           "Thứ Năm, ngày 30/10/2025",
+           value="30/10/2025", period="2025", confidence="high", status="VERIFIED", corr=f1,
+           notes="Vietnam.vn (C-0001) ghi 'lễ động thổ tháng 10/2025' — khớp tháng.")
+f11 = page("P02", NM, "Hai mẫu xe đầu tiên lắp ráp: Jaecoo J5 và iCAUR V27",
+           "Jaecoo J5 và iCAUR V27 là hai mẫu xe đầu tiên được lựa chọn lắp ráp tại đây.", period="2026", confidence="high")
+f12 = page("P07", NM, "Cùng sự kiện: khánh thành Trung tâm R&D, khánh thành giai đoạn 1 KCN Hưng Phú, khởi công 2 nhà máy chip bán dẫn và robot; Phó Thủ tướng Thường trực Phạm Gia Túc dự",
+           "Trung tâm Nghiên cứu và Phát triển (R&D), khánh thành giai đoạn 1 Khu công nghiệp Hưng Phú và khởi công Dự án thành phần giai đoạn 1 hai nhà máy sản xuất chip bán dẫn và robot.",
+           period="2026", confidence="medium", notes="Ảnh bài viết ghi nguồn TTXVN.")
+f13 = page("P06", JV, "Liên doanh Omoda & Jaecoo Việt Nam do ông Vũ Văn Tiền làm Chủ tịch",
+           "Nhà máy của Liên doanh Omoda & Jaecoo Việt Nam do ông Vũ Văn Tiền làm Chủ tịch", period="2026", confidence="medium")
 
-# --- Liên doanh & pháp lý ---
-c11 = fact(JV, "Geleximco và Công ty TNHH Ô tô Omoda & Jaecoo (thuộc Tập đoàn Chery) ký hợp đồng liên doanh tại Hà Nội ngày 04/04/2024",
-           "https://theleader.vn/geleximco-lien-doanh-voi-omoda-jaecoo-dau-tu-nha-may-o-to-tai-viet-nam-d5100.html",
-           "Geleximco liên doanh với Omoda & Jaecoo đầu tư nhà máy ô tô tại Việt Nam", "B",
-           "Tóm tắt WebSearch: Tập đoàn Geleximco và Công ty TNHH ô tô Omoda & Jaecoo (thuộc Tập đoàn Chery, Trung Quốc) vừa chính thức ký kết hợp đồng liên doanh tại Hà Nội ... ngày 4/4.",
-           value="04/04/2024", period="2024", conf="medium", notes="Năm 2024 suy ra từ ngữ cảnh các bài cùng thời điểm.")
-c12 = fact(JV, "Chủ tịch UBND tỉnh Thái Bình Nguyễn Khắc Thận trao giấy chứng nhận đăng ký đầu tư và đăng ký doanh nghiệp cho liên doanh Geleximco–Chery (khoảng 10/2024, tại Hội nghị người dùng toàn cầu của Chery ở Trung Quốc)",
-           "https://vcci.com.vn/tin-tuc/trao-giay-chung-nhan-dang-ky-dau-tu-cho-lien-doanh-geleximco-chery",
-           "Trao giấy chứng nhận đăng ký đầu tư cho liên doanh Geleximco - Chery", "B",
-           "Tóm tắt WebSearch: ông Nguyễn Khắc Thận, Chủ tịch UBND tỉnh Thái Bình đã trao giấy chứng nhận đăng ký đầu tư và đăng ký doanh nghiệp cho liên doanh Geleximco - Chery. Các báo đưa tin vào khoảng 22/10/2024.",
-           value="~22/10/2024", period="2024", conf="medium",
-           notes="Số GCN, ngày cấp chính xác, vốn đăng ký và tỷ lệ góp vốn CHƯA tìm thấy.")
-c13 = fact(JV, "Pháp nhân liên doanh được báo chí gọi là Công ty Cổ phần Ô tô GEL-O&J",
-           "https://baodautu.vn/cong-ty-co-phan-o-to-gel-oj-nhan-giay-chung-nhan-dau-tu-tai-thai-binh-d277499.html",
-           "Công ty Cổ phần Ô tô GEL-O&J nhận giấy chứng nhận đầu tư tại Thái Bình", "B",
-           "Tiêu đề bài (theo URL): cong ty co phan o to gel oj nhan giay chung nhan dau tu tai thai binh",
-           conf="medium", notes="Cần đối chiếu dangkykinhdoanh.gov.vn (hạng A) để có tên chính xác và mã số doanh nghiệp.")
-c14 = fact(KCN, "Tỉnh Thái Bình đã hợp nhất vào tỉnh Hưng Yên từ tháng 7/2025; KCN Hưng Phú trước thuộc Thái Bình nay thuộc Hưng Yên",
-           "https://www.marklines.com/cn/news/335167", "MarkLines (bản tiếng Trung)", "B",
-           "Tóm tắt WebSearch: 该项目位于前太平省的Hung Phu工业园区（太平省于7月与兴安省合并，现属兴安省）",
-           value="07/2025", period="2025", lang="zh-Hans", conf="medium",
-           notes="Giải thích việc nguồn 2023–2024 ghi 'Thái Bình' và nguồn 2025–2026 ghi 'Hưng Yên'. Cần văn bản gốc (Nghị quyết) để xác minh.")
-c15 = fact(KCN, "KCN Hưng Phú (xã Nam Hưng, huyện Tiền Hải, Thái Bình cũ) có tổng mức đầu tư hạ tầng gần 2.000 tỷ đồng, dự kiến khởi công 12/5/2025",
-           "https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html",
-           "Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công", "B",
-           "Tóm tắt WebSearch: Ngày 12/5 tới đây, tỉnh Thái Bình sẽ chính thức khởi công xây dựng Khu công nghiệp Hưng Phú tại xã Nam Hưng, huyện Tiền Hải với tổng mức đầu tư gần 2.000 tỷ đồng.",
-           value="~2000", unit="tỷ đồng", period="2025", conf="medium",
-           notes="Chủ đầu tư hạ tầng và tổng diện tích KCN CHƯA tìm thấy. Baodautu nêu ~1.940 tỷ đồng (chưa đọc bài).")
+# ===== Kế hoạch ban đầu 2024 =====
+f14 = page("P05", JV, "04/04/2024 ký hợp đồng liên doanh; kế hoạch 3 giai đoạn, tổng vốn ước tính hơn 800 triệu USD, công suất 200.000 xe/năm, GĐ1 hoàn thành quý I/2026",
+           "Việc xây dựng nhà máy sẽ được thực hiện theo ba giai đoạn, tổng vốn đầu tư ước tính hơn 800 triệu USD. Giai đoạn đầu tiên dự kiến sẽ hoàn thành vào quý I/2026.",
+           value="800", unit="triệu USD", period="Kế hoạch 04/2024 (3 giai đoạn)", confidence="high")
+f15 = page("P08", JV, "The Leader: ký hợp đồng liên doanh ngày 4/4; tổng vốn ước tính hơn 800 triệu USD cho 3 giai đoạn",
+           "tổng vốn đầu tư ước tính hơn 800 triệu USD. Giai đoạn đầu tiên dự kiến sẽ hoàn thành vào quý I/2026.",
+           value="800", unit="triệu USD", period="Kế hoạch 04/2024 (3 giai đoạn)", confidence="high", status="VERIFIED", corr=f14,
+           notes="Nội dung gần trùng nguyên văn với Báo Đầu tư → có thể cùng thông cáo báo chí; độc lập ở mức trung bình.")
+f16 = page("P04", JV, "The Investor: Omoda & Jaecoo Automobile — công ty con của Chery (doanh nghiệp nhà nước TQ) — ký thỏa thuận lập nhà máy 800 triệu USD tại Thái Bình",
+           "a subsidiary of Chinese state-owned automaker Chery Automobile, signed an agreement Thursday to establish an $800-million automobile plant in Thai Binh province.",
+           value="800", unit="triệu USD", period="Kế hoạch 04/2024", language="en", confidence="high", status="VERIFIED", corr=f14)
+f17 = page("P15", JV, "VietTimes: kế hoạch 2 giai đoạn, tổng 800 triệu USD, giai đoạn 1 là 300 triệu USD",
+           "tổng mức đầu tư giai đoạn 1 là 300 triệu USD", value="300", unit="triệu USD", period="Kế hoạch GĐ1 (2024)",
+           confidence="medium", notes="MÂU THUẪN với C-0018 (MarkLines: GĐ1 220 triệu USD) và với C-0014 (3 giai đoạn).")
+f18 = search(NM, "MarkLines: theo thỏa thuận 04/2024, GĐ1 đầu tư 220 triệu USD, 50.000 xe/năm, hoàn thành quý I/2026",
+             "https://www.marklines.com/cn/news/335167", "MarkLines (bản tiếng Trung)", "B",
+             "Tóm tắt WebSearch: 2024年4月的协议中，工厂原定一期投资2.2亿美元，预计2026年第一季度完工，年产能5万辆。",
+             value="220", unit="triệu USD", period="Kế hoạch GĐ1 (2024)", language="zh-Hans", confidence="low",
+             notes="MÂU THUẪN với C-0017 (300 triệu USD). marklines.com chưa được mở mạng → chưa đọc trang gốc.")
+f19 = page("P09", JV, "VCCI: Chủ tịch UBND tỉnh Thái Bình Nguyễn Khắc Thận trao GCN đăng ký đầu tư; dự kiến tổng mức đầu tư 800 triệu USD, công suất tới 50.000 xe/năm khi hoàn thiện năm 2026",
+           "Nhà máy sản xuất tại khu công nghiệp Hưng Phú dự kiến có tổng mức đầu tư 800 triệu USD, với công suất lên tới 50.000 xe/năm khi hoàn thiện vào năm 2026.",
+           value="50000", unit="xe/năm", period="Kế hoạch 2024", confidence="medium")
+f20 = page("P10", JV, "Pháp nhân dự án: Công ty cổ phần ô tô GEL-O&J, được cấp GCN đăng ký đầu tư lần đầu (cơ quan cấp: Ban Quản lý khu kinh tế và các KCN tỉnh Thái Bình)",
+           "Công ty cổ phần ô tô GEL-O&J vừa được cấp Giấy chứng nhận đăng ký đầu tư lần đầu", period="2024", confidence="medium",
+           notes="Số GCN, ngày cấp, vốn điều lệ, tỷ lệ góp vốn: Không tìm thấy dữ liệu. Cần tra dangkykinhdoanh.gov.vn (hạng A; tra cứu có biểu mẫu/captcha).")
 
-# --- Chery ---
-c16 = fact(CH, "Chery Automobile niêm yết trên Sàn chính HKEX ngày 25/09/2025, mã cổ phiếu 9973",
-           "https://www.thestandard.com.hk/finance/article/312522/Chery-Auto-Listed-on-HKEX-Backed-by-Cornerstone-Investors-Dual-Drivers-of-New-Energy-and-Globalization-Accelerate-Growth",
-           "Chery Auto Listed on HKEX Backed by Cornerstone Investors", "B",
-           "Tóm tắt WebSearch: Chery Automobile (stock code 9973) listed on the Hong Kong main board on September 25, 2025.",
-           value="9973.HK", period="2025", lang="en", conf="high")
-c17 = fact(CH, "SCMP đưa tin Chery – hãng ô tô lớn thứ 2 Trung Quốc – tăng giá ngày chào sàn Hồng Kông sau IPO 1,2 tỷ USD",
-           "https://www.scmp.com/business/banking-finance/article/3326761/chery-chinas-no-2-carmaker-soars-hong-kong-debut-after-us12-billion-ipo",
-           "Chery, China's No 2 carmaker, soars in Hong Kong debut after US$1.2 billion IPO", "B",
-           "Tiêu đề bài: chery chinas no 2 carmaker soars hong kong debut after us12 billion ipo",
-           value="1.2", unit="tỷ USD", period="IPO 09/2025", lang="en", conf="high", corr=c16)
-c18 = fact(CH, "IPO huy động khoảng 9,14 tỷ HKD (≈1,17 tỷ USD) với giá chào bán 30,75 HKD/cổ phiếu",
-           "https://www.thestandard.com.hk/finance/article/312466/Chinas-Chery-Automobile-shares-surge-in-Hong-Kong-after-US12-billion-IPO",
-           "China's Chery Automobile shares surge in Hong Kong after US$1.2 billion IPO", "B",
-           "Tóm tắt WebSearch: Chery raised about HK$9.14 billion (US$1.17 billion) at HK$30.75 per share.",
-           value="9.14", unit="tỷ HKD", period="IPO 09/2025", lang="en", conf="medium", corr=c17)
-c19 = fact(CH, "Doanh thu Chery tăng từ 92,618 tỷ NDT (2022) lên 269,897 tỷ NDT (2024), theo bản cáo bạch",
-           "https://technode.com/2025/09/25/chery-auto-raises-us1-2b-in-hong-kongs-largest-carmaker-ipo-of-2025/",
-           "Chery Auto raises US$1.2B in Hong Kong's largest carmaker IPO of 2025", "B",
-           "Tóm tắt WebSearch: Revenue rose from 92.618 billion yuan in 2022 to 269.897 billion yuan in 2024.",
-           value="269.897", unit="tỷ NDT", period="FY2024", lang="en", conf="medium",
-           notes="Số liệu tài chính phải đối chiếu bản cáo bạch/BCTC trên HKEXnews (hạng A) trước khi dùng. Công cụ không chỉ rõ trang nào nêu số này.")
-c20 = fact(CH, "Năm 2024 doanh thu nước ngoài của Chery đạt 97,87 tỷ NDT, chiếm 39,7% tổng doanh thu",
-           "https://www.acnnewswire.com/press-release/English/102743/Chery-Auto-Listed-on-HKEX:-Bac",
-           "Chery Auto Listed on HKEX (thông cáo báo chí, ACN Newswire)", "C",
-           "Tóm tắt WebSearch: In 2024, Chery Auto's overseas sales surged by 37.4% year-on-year, generating overseas revenue of RMB97.87 billion, accounting for 39.7% of its total revenue.",
-           value="97.87", unit="tỷ NDT", period="FY2024", lang="en", conf="low",
-           notes="Thông cáo báo chí phát hành qua dịch vụ newswire → hạng C cho đến khi đối chiếu HKEXnews.")
+# ===== KCN & địa giới =====
+f21 = page("P03", KCN, "KCN Hưng Phú do Công ty Cổ phần khu công nghiệp Geleximco Hưng Phú làm chủ đầu tư, tổng diện tích khoảng 200 ha, khởi công tháng 5/2025",
+           "do Công ty Cổ phần khu công nghiệp Geleximco Hưng Phú làm chủ đầu tư có tổng diện tích khoảng 200ha đã được khởi công vào tháng 5 vừa qua",
+           value="200", unit="ha", period="2025", confidence="medium")
+f22 = search(KCN, "Cafeland: KCN Hưng Phú (xã Nam Hưng, huyện Tiền Hải, Thái Bình) tổng mức đầu tư gần 2.000 tỷ đồng, dự kiến khởi công 12/5/2025",
+             "https://cafeland.vn/su-kien/khu-cong-nghiep-gan-2000-ty-dong-tai-thai-binh-sap-khoi-cong-138107.html",
+             "Khu công nghiệp gần 2.000 tỷ đồng tại Thái Bình sắp khởi công", "B",
+             "Tóm tắt WebSearch: Ngày 12/5 tới đây, tỉnh Thái Bình sẽ chính thức khởi công xây dựng Khu công nghiệp Hưng Phú tại xã Nam Hưng, huyện Tiền Hải với tổng mức đầu tư gần 2.000 tỷ đồng.",
+             value="~2000", unit="tỷ đồng", period="2025", confidence="medium", corroborated_by=f21)
+f23 = search(NM, "VOV đưa tin khởi công dự án 319 triệu USD tại Thái Bình với ngày 12/5/2025",
+             "https://english.vov.vn/en/economy/work-begins-on-us319-million-auto-factory-by-geleximco-and-chinese-partners-in-thai-binh-post1198811.vov",
+             "VOV — Work begins on US$319 million auto factory by Geleximco and Chinese partners in Thai Binh", "B",
+             "Tóm tắt WebSearch: 越南VOV称项目于5月12日动工，而其他来源均为2025年10月30日。",
+             value="12/05/2025", period="2025", language="en", confidence="low",
+             notes="MÂU THUẪN với C-0010 (khởi công nhà máy 30/10/2025). english.vov.vn chưa mở mạng.")
+f24 = search(KCN, "Tỉnh Thái Bình hợp nhất vào Hưng Yên từ 07/2025; KCN Hưng Phú nay thuộc Hưng Yên",
+             "https://www.marklines.com/cn/news/335167", "MarkLines (bản tiếng Trung)", "B",
+             "Tóm tắt WebSearch: 该项目位于前太平省的Hung Phu工业园区（太平省于7月与兴安省合并，现属兴安省）",
+             value="07/2025", period="2025", language="zh-Hans", confidence="medium",
+             notes="Phù hợp với việc bài 2024 ghi 'huyện Tiền Hải, tỉnh Thái Bình' (C-0020) và bài 10/2025 ghi 'xã Hưng Phú, tỉnh Hưng Yên' (C-0010). Cần Nghị quyết gốc (hạng A).")
 
-# --- Geleximco ---
-c21 = fact(GX, "Tên pháp nhân: Tập đoàn Geleximco – Công ty Cổ phần (Geleximco Group JSC), mã số thuế 0100514947; Chủ tịch HĐQT kiêm Tổng Giám đốc: ông Vũ Văn Tiền",
-           "https://thuvienphapluat.vn/ma-so-thue/tap-doan-geleximco-cong-ty-cp-mst-0100514947.html",
-           "Tập đoàn Geleximco - Công ty CP — MST 0100514947 (trang tổng hợp)", "C",
-           "Tóm tắt WebSearch: Theo dữ liệu đăng ký doanh nghiệp, tập đoàn hiện là công ty cổ phần, mã số thuế cấp năm 1998, tên quốc tế Geleximco Group Joint Stock Company ... ông giữ vai trò Chủ tịch HĐQT kiêm Tổng Giám đốc.",
-           value="0100514947", period="Hiện hành (tra cứu 29/11/2026)", conf="medium",
-           notes="Trang tổng hợp (hạng C). Phải đối chiếu dangkykinhdoanh.gov.vn (hạng A).")
-c22 = fact(GX, "Geleximco ra đời năm 1993 với vốn điều lệ ban đầu 3 tỷ đồng, tiền thân là Công ty TNHH Xuất nhập khẩu tổng hợp Hà Nội",
-           "https://viettimes.vn/tap-doan-geleximco-cua-dai-gia-vu-van-tien-kinh-doanh-the-nao-post176003.html",
-           "Tập đoàn Geleximco của đại gia Vũ Văn Tiền kinh doanh thế nào", "B",
-           "Tóm tắt WebSearch: doanh nghiệp này ra đời năm 1993 với vốn điều lệ ban đầu 3 tỷ đồng, tiền thân là Công ty TNHH Xuất nhập khẩu tổng hợp Hà Nội.",
-           value="1993", period="1993", conf="medium")
-c23 = fact(GX, "Geleximco báo lãi 66 tỷ đồng năm 2022, tổng tài sản gần 28.000 tỷ đồng",
-           "https://viettimes.vn/geleximco-bao-lai-66-ti-dong-nam-2022-tong-tai-san-dat-gan-28000-ti-dong-post168473.html",
-           "Geleximco báo lãi 66 tỉ đồng năm 2022, tổng tài sản đạt gần 28.000 tỉ đồng", "B",
-           "Tiêu đề bài: Geleximco báo lãi 66 tỉ đồng năm 2022, tổng tài sản đạt gần 28.000 tỉ đồng",
-           value="66", unit="tỷ đồng (lợi nhuận)", period="FY2022", conf="medium",
-           notes="Chưa rõ lợi nhuận trước/sau thuế, hợp nhất hay riêng lẻ. Số liệu 2025 xuất hiện trong tóm tắt tìm kiếm nhưng không xác định được bài nguồn → KHÔNG đưa vào sổ.")
-c24 = fact(GX, "Geleximco hoạt động đa ngành: công nghiệp, bất động sản, tài chính – ngân hàng, thương mại – dịch vụ, nông nghiệp công nghệ cao",
-           "https://thitruongtaichinhtiente.vn/geleximco-va-buc-tranh-he-sinh-thai-da-nganh-64368.html",
-           "Geleximco và bức tranh hệ sinh thái đa ngành", "B",
-           "Tóm tắt WebSearch: tập đoàn hoạt động trong lĩnh vực công nghiệp, bất động sản, tài chính - ngân hàng, thương mại - dịch vụ, và nông nghiệp công nghệ cao.",
-           conf="medium")
+# ===== Chery — nguồn hạng A: HKEXnews =====
+h1 = hkex(CH, "Chery Automobile Co., Ltd. (奇瑞汽車股份有限公司) — công ty cổ phần thành lập tại CHND Trung Hoa, mã cổ phiếu HKEX 9973",
+          "(Stock Code: 9973)", value="9973", period="2025")
+h2 = hkex(CH, "Doanh thu năm 2025: 300.287 triệu NDT, tăng 11,3% so với 269.897 triệu NDT năm 2024 (đã kiểm toán, hợp nhất)",
+          "Revenue 300,287 269,897 11.3", value="300287", unit="triệu NDT", period="FY2025")
+h3 = hkex(CH, "Lợi nhuận gộp năm 2025: 41.443 triệu NDT (2024: 36.308 triệu NDT)",
+          "Gross profit 41,443 36,308 14.1", value="41443", unit="triệu NDT", period="FY2025")
+h4 = hkex(CH, "Lợi nhuận năm 2025: 19.507 triệu NDT, tăng 36,1% (2024: 14.334 triệu NDT)",
+          "Profit for the year 19,507 14,334 36.1", value="19507", unit="triệu NDT", period="FY2025")
+h5 = hkex(CH, "Doanh thu từ khách hàng ngoài Trung Quốc (gồm cả HK, Macao, Đài Loan trong nhóm Trung Quốc): 157.419 triệu NDT năm 2025 (2024: 100.897 triệu NDT)",
+          "Other countries/regions 157,419 100,897", value="157419", unit="triệu NDT", period="FY2025")
+h6 = hkex(CH, "Vốn chủ sở hữu ngày 31/12/2025: 50.798 triệu NDT (31/12/2024: 25.924 triệu NDT)",
+          "Total equity 50,798 25,924", value="50798", unit="triệu NDT", period="31/12/2025")
+h7 = hkex(CH, "Tài sản ngắn hạn 190.612 triệu NDT; nợ ngắn hạn 180.944 triệu NDT (31/12/2025)",
+          "Total current assets 190,612 162,401", value="190612", unit="triệu NDT", period="31/12/2025")
+h8 = hkex(CH, "Nợ ngắn hạn ngày 31/12/2025: 180.944 triệu NDT",
+          "Total current liabilities 180,944 165,802", value="180944", unit="triệu NDT", period="31/12/2025")
+h9 = hkex(CH, "OMODA và JAECOO thuộc thương hiệu CHERY, chủ yếu nhắm thị trường nước ngoài",
+          "as well as OMODA and JAECOO mainly targeting overseas markets", period="FY2025")
+c1 = page("P11", CH, "Chery niêm yết HKEX ngày 25/09/2025, mã 9973.HK",
+          "On September 25, Chery Automobile Co., Ltd. (“Chery Auto,” stock code: 9973.HK)",
+          value="25/09/2025", period="2025", language="en", confidence="high",
+          notes="Ngày niêm yết chưa đối chiếu được với tài liệu HKEX (PDF kết quả năm không nêu ngày niêm yết).")
+c2 = page("P13", CH, "IPO: bán 297,4 triệu cổ phiếu giá 30,75 HKD; quy mô 1,2 tỷ USD (9,36 tỷ HKD)",
+          "Chery last week sold 297.4 million shares at HK$30.75 each", value="30.75", unit="HKD/cổ phiếu",
+          period="IPO 09/2025", language="en", confidence="high",
+          notes="Tóm tắt WebSearch ngày 29/11 ghi 9,14 tỷ HKD — SAI so với trang gốc (9,36 tỷ HKD). Lỗi đã được loại khỏi sổ.")
+c3 = search(CH, "Thông cáo báo chí: doanh thu nước ngoài 2024 đạt 97,87 tỷ NDT, chiếm 39,7% doanh thu",
+            "https://www.acnnewswire.com/press-release/English/102743/Chery-Auto-Listed-on-HKEX:-Bac",
+            "ACN Newswire — Chery Auto Listed on HKEX (thông cáo báo chí)", "C",
+            "Tóm tắt WebSearch: generating overseas revenue of RMB97.87 billion, accounting for 39.7% of its total revenue.",
+            value="97.87", unit="tỷ NDT", period="FY2024", language="en", confidence="low",
+            notes="MÂU THUẪN với C-0029 (HKEX: doanh thu 'Other countries/regions' 2024 = 100.897 triệu NDT). Có thể khác định nghĩa; ưu tiên số liệu HKEX.")
 
-# --- Nhận định phân tích ---
-a1 = analysis(JV, "Hai con số 319 và 800 triệu USD nhiều khả năng khác phạm vi (vốn nhà máy GĐ1+2 so với tổng cam kết dài hạn); cần giấy chứng nhận đầu tư để kết luận",
-              f"{c3};{c5};{c6}")
-a2 = analysis(NM, "Tiến độ thực tế chậm khoảng 3 quý so với kế hoạch ban đầu (Q1/2026 → khánh thành 29/11/2026), đồng thời quy mô được nâng (50.000 → 120.000 xe/năm)",
-              f"{c7};{c1};{c2}", conf="medium")
-a3 = analysis(KCN, "Ngày 12/5/2025 trùng với lịch khởi công hạ tầng KCN Hưng Phú, nên nhiều khả năng VOV đưa tin lễ khởi công KCN chứ không phải nhà máy",
-              f"{c4};{c15}")
-a4 = analysis(CH, "Chery là công ty niêm yết tại Hồng Kông nên có nguồn công bố hạng A (HKEXnews): báo cáo năm, cáo bạch, công bố giao dịch liên quan dự án Việt Nam — đây là nguồn cần ưu tiên mở",
-              f"{c16}", conf="high")
-a5 = analysis(GX, "Thông tin tài chính công khai của Geleximco mỏng (chỉ có số liệu 2022 qua báo chí); đánh giá năng lực tài chính đối tác Việt Nam cần BCTC kiểm toán hoặc nguồn dữ liệu trả phí",
-              f"{c23};{c21}", conf="medium")
+# ===== Geleximco =====
+g1 = page("P15", GX, "Geleximco tiền thân là Công ty TNHH Xuất nhập khẩu tổng hợp Hà Nội, thành lập năm 1993",
+          "Geleximco tiền thân là Công ty TNHH Xuất nhập khẩu tổng hợp Hà Nội, được thành lập từ năm 1993",
+          value="1993", period="1993", confidence="high")
+g2 = page("P05", GX, "Báo Đầu tư: Tập đoàn Geleximco được thành lập năm 1993",
+          "Tập đoàn Geleximco được thành lập vào năm 1993", value="1993", period="1993", confidence="high",
+          status="VERIFIED", corr=g1)
+g3 = search(GX, "Tên pháp nhân Tập đoàn Geleximco – Công ty Cổ phần, MST 0100514947; Chủ tịch HĐQT kiêm TGĐ: ông Vũ Văn Tiền",
+            "https://thuvienphapluat.vn/ma-so-thue/tap-doan-geleximco-cong-ty-cp-mst-0100514947.html",
+            "Tập đoàn Geleximco - Công ty CP — MST 0100514947 (trang tổng hợp)", "C",
+            "Tóm tắt WebSearch: tập đoàn hiện là công ty cổ phần, mã số thuế cấp năm 1998, tên quốc tế Geleximco Group Joint Stock Company ... Chủ tịch HĐQT kiêm Tổng Giám đốc.",
+            value="0100514947", period="Hiện hành (tra cứu 29/11/2026)", confidence="medium",
+            notes="Trang tổng hợp hạng C; cần đối chiếu dangkykinhdoanh.gov.vn.")
+g4 = page("P15", GX, "Năm 2022 Geleximco lãi sau thuế 66 tỷ đồng, giảm 86,4% so với năm trước",
+          "báo lãi sau thuế ở mức 66 tỉ đồng, giảm 86,4% so với cùng kỳ năm trước",
+          value="66", unit="tỷ đồng", period="FY2022", confidence="medium",
+          notes="Chưa rõ hợp nhất hay riêng lẻ; nguồn gốc số liệu có thể là công bố trái phiếu trên HNX.")
+g5 = page("P14", GX, "VietTimes: tổng tài sản Geleximco đạt 30.983 tỷ đồng",
+          "tổng tài sản của Geleximco đạt 30.983 tỷ đồng", value="30983", unit="tỷ đồng",
+          period="Không rõ kỳ (theo bài báo)", confidence="low",
+          notes="Bài viết không nêu rõ kỳ trong đoạn trích; không dùng để so sánh xu hướng.")
+
+# ===== Nhận định phân tích =====
+fin = {r["ratio"]: r for r in compute({"periods": {"FY2025": {
+    "revenue": [300287, h2], "gross_profit": [41443, h3], "net_income": [19507, h4], "equity": [50798, h6],
+    "current_assets": [190612, h7], "current_liabilities": [180944, h8]}}})}
+ov25, ov24 = 157419 / 300287, 100897 / 269897
+
+analysis(JV, "Mâu thuẫn 319 và 800 triệu USD được giải thích: 319 triệu USD là vốn GĐ1+GĐ2 (2025–2029); con số 'hơn 800 triệu USD' (2024) và 875 triệu USD (2026) là tổng dự kiến khi gồm cả GĐ3",
+         f"{f3};{f8};{f14}", conf="high")
+analysis(NM, "Tiến độ: GĐ1 dự kiến xong quý I/2026 theo kế hoạch 2024 nhưng khánh thành 29/11/2026 — chậm khoảng 3 quý; đồng thời công suất giai đoạn đầu được nâng từ 50.000 lên 120.000 xe/năm",
+         f"{f14};{f19};{f1};{f3}", conf="high")
+analysis(KCN, "Ngày 12/5/2025 trong bài VOV nhiều khả năng là lễ khởi công hạ tầng KCN Hưng Phú (khởi công tháng 5/2025), không phải nhà máy (khởi công 30/10/2025)",
+         f"{f23};{f21};{f22};{f10}", conf="medium")
+analysis(CH, f"Chery FY2025: biên lợi nhuận gộp {fin['gross_margin']['value']:.1%}, biên lợi nhuận ròng {fin['net_margin']['value']:.1%}, hệ số thanh toán hiện hành {fin['current_ratio']['value']:.2f} (tính bằng aiic.finance từ số liệu HKEX)",
+         f"{h2};{h3};{h4};{h7};{h8}", conf="high",
+         notes="ROE theo vốn chủ cuối kỳ không dùng vì vốn chủ tăng gấp đôi sau IPO 09/2025.")
+analysis(CH, f"Tỷ trọng doanh thu ngoài Trung Quốc tăng từ {ov24:.1%} (2024) lên {ov25:.1%} (2025): Chery đã phụ thuộc hơn một nửa vào thị trường nước ngoài; nhà máy Việt Nam (thương hiệu Omoda & Jaecoo hướng xuất khẩu) phù hợp chiến lược này",
+         f"{h2};{h5};{h9}", conf="high")
+analysis(GX, "Geleximco vừa là chủ đầu tư hạ tầng KCN Hưng Phú (qua công ty mang tên Geleximco Hưng Phú) vừa là đối tác liên doanh nhà máy: lợi thế chủ động mặt bằng, nhưng tập trung rủi ro vào một nhóm doanh nghiệp",
+         f"{f21};{f13}", conf="low", notes="Quan hệ sở hữu giữa Geleximco và CTCP KCN Geleximco Hưng Phú mới suy từ tên gọi — chưa xác minh.")
+analysis(GX, "Thông tin tài chính công khai của Geleximco mỏng và cũ (lợi nhuận 2022 giảm mạnh; tổng tài sản không rõ kỳ); đánh giá năng lực tài chính đối tác Việt Nam cần BCTC kiểm toán",
+         f"{g4};{g5}", conf="medium")
+from aiic.ledger import propagate_corroboration  # noqa: E402
+print(f"Đối chứng hai chiều: nâng {propagate_corroboration(LG)} claim lên VERIFIED")
 print(f"Đã ghi {n} claim vào {LG}")

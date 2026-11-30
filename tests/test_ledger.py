@@ -55,3 +55,16 @@ def test_ledger_roundtrip_and_dangling_reference(tmp_path):
 
 def test_websearch_summary_cannot_be_verified():
     assert any("tìm kiếm" in e for e in validate_row(fact(collected_via="websearch")))
+
+
+def test_corroboration_is_two_way(tmp_path):
+    from aiic.ledger import propagate_corroboration, read_ledger
+    p = tmp_path / "l.csv"
+    a = fact(claim_id="C-1", source_tier="B", status="UNVERIFIED", collected_via="capture")
+    b = fact(claim_id="C-2", source_tier="B", status="VERIFIED", corroborated_by="C-1", collected_via="capture")
+    s = fact(claim_id="C-3", source_tier="B", status="UNVERIFIED", collected_via="websearch")
+    v = fact(claim_id="C-4", source_tier="B", status="VERIFIED", corroborated_by="C-3", collected_via="capture")
+    write_ledger(p, [a, b, s, v])
+    assert propagate_corroboration(p) == 1
+    st = {c.claim_id: c.status for c in read_ledger(p)}
+    assert st["C-1"] == "VERIFIED" and st["C-3"] == "UNVERIFIED"

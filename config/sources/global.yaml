@@ -12,7 +12,7 @@ sources:
   - name: OFAC Sanctions List Search
     host: sanctionssearch.ofac.treas.gov
     tier: A
-    verified_domain: false
+    verified_domain: true  # truy cập OK 30/11/2026
   - name: World Bank Data
     host: data.worldbank.org
     tier: A
